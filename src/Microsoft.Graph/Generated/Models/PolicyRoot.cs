@@ -76,6 +76,22 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("appManagementPolicies", value); }
         }
 #endif
+        /// <summary>The authenticationFeatureTogglePolicy property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Microsoft.Graph.Beta.Models.AuthenticationFeatureTogglePolicy? AuthenticationFeatureTogglePolicy
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.AuthenticationFeatureTogglePolicy?>("authenticationFeatureTogglePolicy"); }
+            set { BackingStore?.Set("authenticationFeatureTogglePolicy", value); }
+        }
+#nullable restore
+#else
+        public global::Microsoft.Graph.Beta.Models.AuthenticationFeatureTogglePolicy AuthenticationFeatureTogglePolicy
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.AuthenticationFeatureTogglePolicy>("authenticationFeatureTogglePolicy"); }
+            set { BackingStore?.Set("authenticationFeatureTogglePolicy", value); }
+        }
+#endif
         /// <summary>The policy configuration of the self-service sign-up experience of guests.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -562,6 +578,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "activityBasedTimeoutPolicies", n => { ActivityBasedTimeoutPolicies = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ActivityBasedTimeoutPolicy>(global::Microsoft.Graph.Beta.Models.ActivityBasedTimeoutPolicy.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "adminConsentRequestPolicy", n => { AdminConsentRequestPolicy = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.AdminConsentRequestPolicy>(global::Microsoft.Graph.Beta.Models.AdminConsentRequestPolicy.CreateFromDiscriminatorValue); } },
                 { "appManagementPolicies", n => { AppManagementPolicies = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.AppManagementPolicy>(global::Microsoft.Graph.Beta.Models.AppManagementPolicy.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "authenticationFeatureTogglePolicy", n => { AuthenticationFeatureTogglePolicy = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.AuthenticationFeatureTogglePolicy>(global::Microsoft.Graph.Beta.Models.AuthenticationFeatureTogglePolicy.CreateFromDiscriminatorValue); } },
                 { "authenticationFlowsPolicy", n => { AuthenticationFlowsPolicy = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.AuthenticationFlowsPolicy>(global::Microsoft.Graph.Beta.Models.AuthenticationFlowsPolicy.CreateFromDiscriminatorValue); } },
                 { "authenticationMethodsPolicy", n => { AuthenticationMethodsPolicy = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.AuthenticationMethodsPolicy>(global::Microsoft.Graph.Beta.Models.AuthenticationMethodsPolicy.CreateFromDiscriminatorValue); } },
                 { "authenticationStrengthPolicies", n => { AuthenticationStrengthPolicies = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.AuthenticationStrengthPolicy>(global::Microsoft.Graph.Beta.Models.AuthenticationStrengthPolicy.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -605,6 +622,7 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ActivityBasedTimeoutPolicy>("activityBasedTimeoutPolicies", ActivityBasedTimeoutPolicies);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.AdminConsentRequestPolicy>("adminConsentRequestPolicy", AdminConsentRequestPolicy);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.AppManagementPolicy>("appManagementPolicies", AppManagementPolicies);
+            writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.AuthenticationFeatureTogglePolicy>("authenticationFeatureTogglePolicy", AuthenticationFeatureTogglePolicy);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.AuthenticationFlowsPolicy>("authenticationFlowsPolicy", AuthenticationFlowsPolicy);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.AuthenticationMethodsPolicy>("authenticationMethodsPolicy", AuthenticationMethodsPolicy);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.AuthenticationStrengthPolicy>("authenticationStrengthPolicies", AuthenticationStrengthPolicies);

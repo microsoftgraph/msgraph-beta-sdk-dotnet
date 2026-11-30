@@ -236,6 +236,22 @@ namespace Microsoft.Graph.Beta.Models.Networkaccess
             set { BackingStore?.Set("tlsInspectionPolicies", value); }
         }
 #endif
+        /// <summary>The web filtering policies that define how Global Secure Access allows or blocks web traffic.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Microsoft.Graph.Beta.Models.Networkaccess.WebFilteringPolicy>? WebFilteringPolicies
+        {
+            get { return BackingStore?.Get<List<global::Microsoft.Graph.Beta.Models.Networkaccess.WebFilteringPolicy>?>("webFilteringPolicies"); }
+            set { BackingStore?.Set("webFilteringPolicies", value); }
+        }
+#nullable restore
+#else
+        public List<global::Microsoft.Graph.Beta.Models.Networkaccess.WebFilteringPolicy> WebFilteringPolicies
+        {
+            get { return BackingStore?.Get<List<global::Microsoft.Graph.Beta.Models.Networkaccess.WebFilteringPolicy>>("webFilteringPolicies"); }
+            set { BackingStore?.Set("webFilteringPolicies", value); }
+        }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -268,6 +284,7 @@ namespace Microsoft.Graph.Beta.Models.Networkaccess
                 { "threatIntelligencePolicies", n => { ThreatIntelligencePolicies = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.Networkaccess.ThreatIntelligencePolicy>(global::Microsoft.Graph.Beta.Models.Networkaccess.ThreatIntelligencePolicy.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "tls", n => { Tls = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.Networkaccess.TlsTermination>(global::Microsoft.Graph.Beta.Models.Networkaccess.TlsTermination.CreateFromDiscriminatorValue); } },
                 { "tlsInspectionPolicies", n => { TlsInspectionPolicies = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.Networkaccess.TlsInspectionPolicy>(global::Microsoft.Graph.Beta.Models.Networkaccess.TlsInspectionPolicy.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "webFilteringPolicies", n => { WebFilteringPolicies = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.Networkaccess.WebFilteringPolicy>(global::Microsoft.Graph.Beta.Models.Networkaccess.WebFilteringPolicy.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -292,6 +309,7 @@ namespace Microsoft.Graph.Beta.Models.Networkaccess
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.Networkaccess.ThreatIntelligencePolicy>("threatIntelligencePolicies", ThreatIntelligencePolicies);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.Networkaccess.TlsTermination>("tls", Tls);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.Networkaccess.TlsInspectionPolicy>("tlsInspectionPolicies", TlsInspectionPolicies);
+            writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.Networkaccess.WebFilteringPolicy>("webFilteringPolicies", WebFilteringPolicies);
         }
     }
 }

@@ -19,7 +19,7 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
-        /// <summary>The allocatedStorageSizeCategory property</summary>
+        /// <summary>Specifies the allocated storage size category for user settings persistence. The possible values are: fourGB, eightGB, sixteenGB, thirtyTwoGB, sixtyFourGB, unknownFutureValue. The default value is fourGB.</summary>
         public global::Microsoft.Graph.Beta.Models.CloudPcUserSettingsPersistenceStorageSizeCategory? AllocatedStorageSizeCategory
         {
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.CloudPcUserSettingsPersistenceStorageSizeCategory?>("allocatedStorageSizeCategory"); }
@@ -43,7 +43,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("@odata.type", value); }
         }
 #endif
-        /// <summary>The storageSizingType property</summary>
+        /// <summary>Indicates the storage sizing type for user settings persistence. Specifies how per-profile storage is assigned. The possible values are: dynamic, fixed, unknownFutureValue. The default value is fixed.</summary>
         public global::Microsoft.Graph.Beta.Models.CloudPcStorageSizingType? StorageSizingType
         {
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.CloudPcStorageSizingType?>("storageSizingType"); }

@@ -19,7 +19,7 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
-        /// <summary>The applicabilityEvaluationError property</summary>
+        /// <summary>The applicability check error, if any, truncated to 256 characters.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ApplicabilityEvaluationError
@@ -41,7 +41,7 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.PolicyEffect?>("appliedPolicyEffects"); }
             set { BackingStore?.Set("appliedPolicyEffects", value); }
         }
-        /// <summary>The assignedPolicyDisplayName property</summary>
+        /// <summary>The display name of the assigned policy.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AssignedPolicyDisplayName
@@ -57,7 +57,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("assignedPolicyDisplayName", value); }
         }
 #endif
-        /// <summary>The assignmentUniqueName property</summary>
+        /// <summary>The unique name of the policy assignment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AssignmentUniqueName
@@ -75,7 +75,7 @@ namespace Microsoft.Graph.Beta.Models
 #endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The evaluationError property</summary>
+        /// <summary>The effect evaluation error, if any, truncated to 256 characters.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? EvaluationError
@@ -91,7 +91,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("evaluationError", value); }
         }
 #endif
-        /// <summary>The fetchDetails property</summary>
+        /// <summary>The details of side-channel Microsoft Graph reads performed during evaluation. Currently emitted as an empty collection.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Microsoft.Graph.Beta.Models.FetchDetail>? FetchDetails
@@ -107,19 +107,19 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("fetchDetails", value); }
         }
 #endif
-        /// <summary>The isApplicable property</summary>
+        /// <summary>When true, the policy applies to the request. Not nullable.</summary>
         public bool? IsApplicable
         {
             get { return BackingStore?.Get<bool?>("isApplicable"); }
             set { BackingStore?.Set("isApplicable", value); }
         }
-        /// <summary>The isCompliant property</summary>
+        /// <summary>When true, the request complies with the policy. Not nullable.</summary>
         public bool? IsCompliant
         {
             get { return BackingStore?.Get<bool?>("isCompliant"); }
             set { BackingStore?.Set("isCompliant", value); }
         }
-        /// <summary>The isEnforced property</summary>
+        /// <summary>When true, the policy assignment uses the Enforce enforcement mode. This value doesn&apos;t indicate whether the request was denied. Not nullable.</summary>
         public bool? IsEnforced
         {
             get { return BackingStore?.Get<bool?>("isEnforced"); }
@@ -141,7 +141,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("@odata.type", value); }
         }
 #endif
-        /// <summary>The policyLoadingError property</summary>
+        /// <summary>The policy loading error, if any, truncated to 256 characters.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PolicyLoadingError
@@ -157,7 +157,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("policyLoadingError", value); }
         }
 #endif
-        /// <summary>The policyMessage property</summary>
+        /// <summary>The policy message, such as a deny reason, truncated to 256 characters.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PolicyMessage
@@ -173,7 +173,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("policyMessage", value); }
         }
 #endif
-        /// <summary>The policyVersion property</summary>
+        /// <summary>The version of the policy, in major.minor.patch format.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PolicyVersion

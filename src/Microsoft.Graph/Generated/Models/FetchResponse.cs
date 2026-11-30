@@ -21,13 +21,13 @@ namespace Microsoft.Graph.Beta.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The code property</summary>
+        /// <summary>The HTTP status code returned by the simulated fetch.</summary>
         public int? Code
         {
             get { return BackingStore?.Get<int?>("code"); }
             set { BackingStore?.Set("code", value); }
         }
-        /// <summary>The data property</summary>
+        /// <summary>The simulated JSON response data. If omitted, the simulated response data is null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? Data
@@ -59,7 +59,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("@odata.type", value); }
         }
 #endif
-        /// <summary>The relativePathUri property</summary>
+        /// <summary>The exact relative URI used to match a simulated fetch call.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? RelativePathUri

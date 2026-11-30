@@ -54,7 +54,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.BuiltInDefinitions.Item.Prev
         {
         }
         /// <summary>
-        /// Get previousVersions from admin
+        /// The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.ResourcePolicyDefinitionVersionCollectionResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -102,7 +102,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.BuiltInDefinitions.Item.Prev
             return await RequestAdapter.SendAsync<global::Microsoft.Graph.Beta.Models.ResourcePolicyDefinitionVersion>(requestInfo, global::Microsoft.Graph.Beta.Models.ResourcePolicyDefinitionVersion.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get previousVersions from admin
+        /// The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -152,7 +152,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.BuiltInDefinitions.Item.Prev
             return new global::Microsoft.Graph.Beta.Admin.ResourcePolicy.BuiltInDefinitions.Item.PreviousVersions.PreviousVersionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get previousVersions from admin
+        /// The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PreviousVersionsRequestBuilderGetQueryParameters 

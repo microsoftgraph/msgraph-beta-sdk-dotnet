@@ -58,7 +58,8 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.Configuration
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get configuration from admin
+        /// Read the tenant-wide resourcePolicyConfiguration singleton.
+        /// Find more info here <see href="https://learn.microsoft.com/graph/api/resourcepolicyconfiguration-get?view=graph-rest-beta" />
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.ResourcePolicyConfiguration"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -91,7 +92,8 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.Configuration
             return new global::Microsoft.Graph.Beta.Admin.ResourcePolicy.Configuration.GetFederatedIdentityCredentialSubjectWithAppId.GetFederatedIdentityCredentialSubjectWithAppIdRequestBuilder(PathParameters, RequestAdapter, appId);
         }
         /// <summary>
-        /// Update the navigation property configuration in admin
+        /// Update the tenant-wide resourcePolicyConfiguration singleton. Retrieve the current configuration and supply its @odata.etag value in the If-Match header to protect against concurrent changes. A stale ETag causes 412 Precondition Failed; retrieve the latest configuration before retrying the update. When configuring the singleton for the first time, the initial GET response represents the default configuration and has no ETag.
+        /// Find more info here <see href="https://learn.microsoft.com/graph/api/resourcepolicyconfiguration-update?view=graph-rest-beta" />
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.ResourcePolicyConfiguration"/></returns>
         /// <param name="body">The request body</param>
@@ -135,7 +137,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.Configuration
             return requestInfo;
         }
         /// <summary>
-        /// Get configuration from admin
+        /// Read the tenant-wide resourcePolicyConfiguration singleton.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -154,7 +156,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.Configuration
             return requestInfo;
         }
         /// <summary>
-        /// Update the navigation property configuration in admin
+        /// Update the tenant-wide resourcePolicyConfiguration singleton. Retrieve the current configuration and supply its @odata.etag value in the If-Match header to protect against concurrent changes. A stale ETag causes 412 Precondition Failed; retrieve the latest configuration before retrying the update. When configuring the singleton for the first time, the initial GET response represents the default configuration and has no ETag.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -193,7 +195,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.Configuration
         {
         }
         /// <summary>
-        /// Get configuration from admin
+        /// Read the tenant-wide resourcePolicyConfiguration singleton.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ConfigurationRequestBuilderGetQueryParameters 

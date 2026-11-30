@@ -54,7 +54,8 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.DeletedItems.Definitions
         {
         }
         /// <summary>
-        /// Get definitions from admin
+        /// Get the deleted resourcePolicyDefinition objects retained in the tenant.
+        /// Find more info here <see href="https://learn.microsoft.com/graph/api/resourcepolicydeletableroot-list-definitions?view=graph-rest-beta" />
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.ResourcePolicyDefinitionCollectionResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -102,7 +103,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.DeletedItems.Definitions
             return await RequestAdapter.SendAsync<global::Microsoft.Graph.Beta.Models.ResourcePolicyDefinition>(requestInfo, global::Microsoft.Graph.Beta.Models.ResourcePolicyDefinition.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get definitions from admin
+        /// Get the deleted resourcePolicyDefinition objects retained in the tenant.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -152,7 +153,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.DeletedItems.Definitions
             return new global::Microsoft.Graph.Beta.Admin.ResourcePolicy.DeletedItems.Definitions.DefinitionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get definitions from admin
+        /// Get the deleted resourcePolicyDefinition objects retained in the tenant.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class DefinitionsRequestBuilderGetQueryParameters 

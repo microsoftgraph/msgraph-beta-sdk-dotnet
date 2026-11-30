@@ -215,7 +215,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("reportSettings", value); }
         }
 #endif
-        /// <summary>The resourcePolicy property</summary>
+        /// <summary>The resource policy definitions, assignments, configuration, and evaluation functionality.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Microsoft.Graph.Beta.Models.ResourcePolicyRoot? ResourcePolicy

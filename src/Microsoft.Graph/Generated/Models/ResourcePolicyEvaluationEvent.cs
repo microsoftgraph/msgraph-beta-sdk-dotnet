@@ -12,7 +12,7 @@ namespace Microsoft.Graph.Beta.Models
     public partial class ResourcePolicyEvaluationEvent : global::Microsoft.Graph.Beta.Models.Entity, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>The apiVersion property</summary>
+        /// <summary>The Microsoft Graph API version of the request: v1.0 or beta. Supports $filter (eq).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ApiVersion
@@ -28,7 +28,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("apiVersion", value); }
         }
 #endif
-        /// <summary>The appDisplayName property</summary>
+        /// <summary>The display name of the calling application, resolved when the event is read rather than stored in the raw event.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AppDisplayName
@@ -44,7 +44,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("appDisplayName", value); }
         }
 #endif
-        /// <summary>The appId property</summary>
+        /// <summary>The application (client) ID of the caller. Supports $filter (eq).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AppId
@@ -60,19 +60,19 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("appId", value); }
         }
 #endif
-        /// <summary>The applicablePoliciesCount property</summary>
+        /// <summary>The number of policies that applied to the request.</summary>
         public int? ApplicablePoliciesCount
         {
             get { return BackingStore?.Get<int?>("applicablePoliciesCount"); }
             set { BackingStore?.Set("applicablePoliciesCount", value); }
         }
-        /// <summary>The auditPoliciesCount property</summary>
+        /// <summary>The number of policies that triggered an audit.</summary>
         public int? AuditPoliciesCount
         {
             get { return BackingStore?.Get<int?>("auditPoliciesCount"); }
             set { BackingStore?.Set("auditPoliciesCount", value); }
         }
-        /// <summary>The clientRequestId property</summary>
+        /// <summary>The optional client-provided correlation ID from the client-request-id header, expressed as a GUID. Supports $filter (eq).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ClientRequestId
@@ -88,37 +88,37 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("clientRequestId", value); }
         }
 #endif
-        /// <summary>The denyPoliciesCount property</summary>
+        /// <summary>The number of policies that triggered a deny decision.</summary>
         public int? DenyPoliciesCount
         {
             get { return BackingStore?.Get<int?>("denyPoliciesCount"); }
             set { BackingStore?.Set("denyPoliciesCount", value); }
         }
-        /// <summary>The durationMs property</summary>
+        /// <summary>The total request duration, in milliseconds.</summary>
         public int? DurationMs
         {
             get { return BackingStore?.Get<int?>("durationMs"); }
             set { BackingStore?.Set("durationMs", value); }
         }
-        /// <summary>The errorPoliciesCount property</summary>
+        /// <summary>The number of policies with evaluation, applicability, or loading errors.</summary>
         public int? ErrorPoliciesCount
         {
             get { return BackingStore?.Get<int?>("errorPoliciesCount"); }
             set { BackingStore?.Set("errorPoliciesCount", value); }
         }
-        /// <summary>The evaluatedDateTime property</summary>
+        /// <summary>The date and time of policy evaluation, in UTC. Supports $filter (eq, ge, le) and $orderby. The default sort order is descending.</summary>
         public DateTimeOffset? EvaluatedDateTime
         {
             get { return BackingStore?.Get<DateTimeOffset?>("evaluatedDateTime"); }
             set { BackingStore?.Set("evaluatedDateTime", value); }
         }
-        /// <summary>The evaluatedPoliciesCount property</summary>
+        /// <summary>The number of policies evaluated.</summary>
         public int? EvaluatedPoliciesCount
         {
             get { return BackingStore?.Get<int?>("evaluatedPoliciesCount"); }
             set { BackingStore?.Set("evaluatedPoliciesCount", value); }
         }
-        /// <summary>The location property</summary>
+        /// <summary>The Azure region or datacenter of the Microsoft Graph instance that served the request.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Location
@@ -134,7 +134,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("location", value); }
         }
 #endif
-        /// <summary>The operationId property</summary>
+        /// <summary>The parent operation ID for request correlation, expressed as a GUID. Shared across all child operations of a $batch request. Supports $filter (eq).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? OperationId
@@ -156,7 +156,7 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.ResourcePolicyDecision?>("policyDecision"); }
             set { BackingStore?.Set("policyDecision", value); }
         }
-        /// <summary>The policyDetails property</summary>
+        /// <summary>The per-policy evaluation results. Not returned by default; request with $select=policyDetails or include policyDetails with other selected properties.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Microsoft.Graph.Beta.Models.PolicyEvaluationDetail>? PolicyDetails
@@ -172,7 +172,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("policyDetails", value); }
         }
 #endif
-        /// <summary>The requestId property</summary>
+        /// <summary>The server-generated Microsoft Graph request ID, expressed as a GUID, for correlation with directory audit logs and support logs. Supports $filter (eq).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? RequestId
@@ -188,7 +188,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("requestId", value); }
         }
 #endif
-        /// <summary>The requestMethod property</summary>
+        /// <summary>The HTTP method of the request, such as GET, POST, PATCH, or DELETE. Supports $filter (eq).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? RequestMethod
@@ -204,7 +204,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("requestMethod", value); }
         }
 #endif
-        /// <summary>The requestUri property</summary>
+        /// <summary>The Microsoft Graph request URI with personal data redacted. User identifiers, email addresses, and query parameter values are replaced with {redacted}.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? RequestUri
@@ -220,7 +220,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("requestUri", value); }
         }
 #endif
-        /// <summary>The servicePrincipalId property</summary>
+        /// <summary>The service principal object ID for an app-only request. Supports $filter (eq).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ServicePrincipalId
@@ -236,7 +236,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("servicePrincipalId", value); }
         }
 #endif
-        /// <summary>The targetResourceId property</summary>
+        /// <summary>The target resource identifier from the request URI key segment, expressed as a GUID or key=value for an alternate key. Not set when targetResourceName identifies an OData action. Supports $filter (eq).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TargetResourceId
@@ -252,7 +252,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("targetResourceId", value); }
         }
 #endif
-        /// <summary>The targetResourceName property</summary>
+        /// <summary>The resource type short name for a CRUD operation, such as user or application, or the binding type and action name for a bound action, such as application/addKey. Supports $filter (eq).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TargetResourceName
@@ -268,7 +268,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("targetResourceName", value); }
         }
 #endif
-        /// <summary>The tenantId property</summary>
+        /// <summary>The Microsoft Entra tenant ID of the organization that owns the resource, expressed as a GUID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TenantId
@@ -284,19 +284,19 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("tenantId", value); }
         }
 #endif
-        /// <summary>The totalFetchDurationMs property</summary>
+        /// <summary>The time spent on side-channel Microsoft Graph reads during evaluation, in milliseconds. This metric isn&apos;t currently populated.</summary>
         public int? TotalFetchDurationMs
         {
             get { return BackingStore?.Get<int?>("totalFetchDurationMs"); }
             set { BackingStore?.Set("totalFetchDurationMs", value); }
         }
-        /// <summary>The totalPolicyEvaluationDurationMs property</summary>
+        /// <summary>The end-to-end policy evaluation time, including side-channel reads, in milliseconds.</summary>
         public int? TotalPolicyEvaluationDurationMs
         {
             get { return BackingStore?.Get<int?>("totalPolicyEvaluationDurationMs"); }
             set { BackingStore?.Set("totalPolicyEvaluationDurationMs", value); }
         }
-        /// <summary>The userId property</summary>
+        /// <summary>The user object ID for a delegated request. Supports $filter (eq).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? UserId

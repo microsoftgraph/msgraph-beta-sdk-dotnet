@@ -56,5 +56,9 @@ namespace Microsoft.Graph.Beta.Models
         #pragma warning disable CS1591
         ReportOnlyNotAppliedAllAppsExclusion,
         #pragma warning restore CS1591
+        [EnumMember(Value = "notEnoughInformation")]
+        #pragma warning disable CS1591
+        NotEnoughInformation,
+        #pragma warning restore CS1591
     }
 }

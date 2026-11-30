@@ -21,7 +21,7 @@ namespace Microsoft.Graph.Beta.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The lastModifiedDateTime property</summary>
+        /// <summary>The date and time the object was last modified, in ISO 8601 format and UTC. Read-only.</summary>
         public DateTimeOffset? LastModifiedDateTime
         {
             get { return BackingStore?.Get<DateTimeOffset?>("lastModifiedDateTime"); }
@@ -43,7 +43,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("@odata.type", value); }
         }
 #endif
-        /// <summary>The paramsSchema property</summary>
+        /// <summary>The JSON parameter schema extracted from this version&apos;s Rego metadata, or null if none was declared. Supports $select. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? ParamsSchema
@@ -59,7 +59,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("paramsSchema", value); }
         }
 #endif
-        /// <summary>The policy property</summary>
+        /// <summary>The Rego policy for this version, represented as a JSON-escaped string in JSON responses. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Policy
@@ -75,7 +75,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("policy", value); }
         }
 #endif
-        /// <summary>The version property</summary>
+        /// <summary>The three-part semantic version extracted from this version&apos;s Rego package name and its primary key. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Version

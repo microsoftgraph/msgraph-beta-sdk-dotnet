@@ -12,13 +12,13 @@ namespace Microsoft.Graph.Beta.Models
     public partial class ResourcePolicyConfiguration : global::Microsoft.Graph.Beta.Models.Entity, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>The lastModifiedDateTime property</summary>
+        /// <summary>The date and time the object was last modified, in ISO 8601 format and UTC. Read-only.</summary>
         public DateTimeOffset? LastModifiedDateTime
         {
             get { return BackingStore?.Get<DateTimeOffset?>("lastModifiedDateTime"); }
             set { BackingStore?.Set("lastModifiedDateTime", value); }
         }
-        /// <summary>The privilegedReadSetting property</summary>
+        /// <summary>The customer-owned application configuration for fetchAsPolicy().</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Microsoft.Graph.Beta.Models.PrivilegedReadSetting? PrivilegedReadSetting

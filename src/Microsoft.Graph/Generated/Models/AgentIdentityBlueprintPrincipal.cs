@@ -12,19 +12,19 @@ namespace Microsoft.Graph.Beta.Models
     public partial class AgentIdentityBlueprintPrincipal : global::Microsoft.Graph.Beta.Models.ServicePrincipal, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>The lifecyclePolicyComplianceState property</summary>
+        /// <summary>The current lifecycle policy compliance state of the agent identity blueprint principal. Read-only. Returned only on $select.</summary>
         public global::Microsoft.Graph.Beta.Models.LifecyclePolicyComplianceState? LifecyclePolicyComplianceState
         {
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.LifecyclePolicyComplianceState?>("lifecyclePolicyComplianceState"); }
             set { BackingStore?.Set("lifecyclePolicyComplianceState", value); }
         }
-        /// <summary>The lifecyclePolicyComplianceStateLastModifiedDateTime property</summary>
+        /// <summary>The date and time when the lifecycle policy compliance state was last updated. Read-only. Returned only on $select.</summary>
         public DateTimeOffset? LifecyclePolicyComplianceStateLastModifiedDateTime
         {
             get { return BackingStore?.Get<DateTimeOffset?>("lifecyclePolicyComplianceStateLastModifiedDateTime"); }
             set { BackingStore?.Set("lifecyclePolicyComplianceStateLastModifiedDateTime", value); }
         }
-        /// <summary>The lifecyclePolicyComplianceStateReason property</summary>
+        /// <summary>The reason for the current lifecycle policy compliance state. Read-only. Returned only on $select.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LifecyclePolicyComplianceStateReason
@@ -40,7 +40,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("lifecyclePolicyComplianceStateReason", value); }
         }
 #endif
-        /// <summary>The lifecyclePolicyNonComplianceDisablementDateTime property</summary>
+        /// <summary>The date and time when the agent identity blueprint principal was disabled because it was noncompliant with a lifecycle policy. Nullable. Read-only. Returned only on $select.</summary>
         public DateTimeOffset? LifecyclePolicyNonComplianceDisablementDateTime
         {
             get { return BackingStore?.Get<DateTimeOffset?>("lifecyclePolicyNonComplianceDisablementDateTime"); }

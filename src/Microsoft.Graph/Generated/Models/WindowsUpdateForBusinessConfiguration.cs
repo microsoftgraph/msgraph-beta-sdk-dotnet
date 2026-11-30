@@ -50,6 +50,18 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<int?>("deadlineForQualityUpdatesInDays"); }
             set { BackingStore?.Set("deadlineForQualityUpdatesInDays", value); }
         }
+        /// <summary>Number of days after the feature update deadline until restarts occur automatically, with valid range from 0 to 7 days. Returned by default. Query parameters are not supported.</summary>
+        public int? DeadlineGracePeriodForFeatureUpdatesInDays
+        {
+            get { return BackingStore?.Get<int?>("deadlineGracePeriodForFeatureUpdatesInDays"); }
+            set { BackingStore?.Set("deadlineGracePeriodForFeatureUpdatesInDays", value); }
+        }
+        /// <summary>Number of days after the quality update deadline until restarts occur automatically, with valid range from 0 to 7 days. Returned by default. Query parameters are not supported.</summary>
+        public int? DeadlineGracePeriodForQualityUpdatesInDays
+        {
+            get { return BackingStore?.Get<int?>("deadlineGracePeriodForQualityUpdatesInDays"); }
+            set { BackingStore?.Set("deadlineGracePeriodForQualityUpdatesInDays", value); }
+        }
         /// <summary>Number of days after deadline until restarts occur automatically with valid range from 0 to 7 days. Returned by default. Query parameters are not supported.</summary>
         public int? DeadlineGracePeriodInDays
         {
@@ -155,6 +167,18 @@ namespace Microsoft.Graph.Beta.Models
         {
             get { return BackingStore?.Get<bool?>("postponeRebootUntilAfterDeadline"); }
             set { BackingStore?.Set("postponeRebootUntilAfterDeadline", value); }
+        }
+        /// <summary>Possible values of a property</summary>
+        public global::Microsoft.Graph.Beta.Models.Enablement? PostponeRebootUntilAfterDeadlineForFeatureUpdates
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.Enablement?>("postponeRebootUntilAfterDeadlineForFeatureUpdates"); }
+            set { BackingStore?.Set("postponeRebootUntilAfterDeadlineForFeatureUpdates", value); }
+        }
+        /// <summary>Possible values of a property</summary>
+        public global::Microsoft.Graph.Beta.Models.Enablement? PostponeRebootUntilAfterDeadlineForQualityUpdates
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.Enablement?>("postponeRebootUntilAfterDeadlineForQualityUpdates"); }
+            set { BackingStore?.Set("postponeRebootUntilAfterDeadlineForQualityUpdates", value); }
         }
         /// <summary>Possible values for pre-release features.</summary>
         public global::Microsoft.Graph.Beta.Models.PrereleaseFeatures? PrereleaseFeatures
@@ -271,6 +295,8 @@ namespace Microsoft.Graph.Beta.Models
                 { "businessReadyUpdatesOnly", n => { BusinessReadyUpdatesOnly = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.WindowsUpdateType>(); } },
                 { "deadlineForFeatureUpdatesInDays", n => { DeadlineForFeatureUpdatesInDays = n.GetIntValue(); } },
                 { "deadlineForQualityUpdatesInDays", n => { DeadlineForQualityUpdatesInDays = n.GetIntValue(); } },
+                { "deadlineGracePeriodForFeatureUpdatesInDays", n => { DeadlineGracePeriodForFeatureUpdatesInDays = n.GetIntValue(); } },
+                { "deadlineGracePeriodForQualityUpdatesInDays", n => { DeadlineGracePeriodForQualityUpdatesInDays = n.GetIntValue(); } },
                 { "deadlineGracePeriodInDays", n => { DeadlineGracePeriodInDays = n.GetIntValue(); } },
                 { "deliveryOptimizationMode", n => { DeliveryOptimizationMode = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.WindowsDeliveryOptimizationMode>(); } },
                 { "driversExcluded", n => { DriversExcluded = n.GetBoolValue(); } },
@@ -287,6 +313,8 @@ namespace Microsoft.Graph.Beta.Models
                 { "installationSchedule", n => { InstallationSchedule = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.WindowsUpdateInstallScheduleType>(global::Microsoft.Graph.Beta.Models.WindowsUpdateInstallScheduleType.CreateFromDiscriminatorValue); } },
                 { "microsoftUpdateServiceAllowed", n => { MicrosoftUpdateServiceAllowed = n.GetBoolValue(); } },
                 { "postponeRebootUntilAfterDeadline", n => { PostponeRebootUntilAfterDeadline = n.GetBoolValue(); } },
+                { "postponeRebootUntilAfterDeadlineForFeatureUpdates", n => { PostponeRebootUntilAfterDeadlineForFeatureUpdates = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.Enablement>(); } },
+                { "postponeRebootUntilAfterDeadlineForQualityUpdates", n => { PostponeRebootUntilAfterDeadlineForQualityUpdates = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.Enablement>(); } },
                 { "prereleaseFeatures", n => { PrereleaseFeatures = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.PrereleaseFeatures>(); } },
                 { "qualityUpdatesDeferralPeriodInDays", n => { QualityUpdatesDeferralPeriodInDays = n.GetIntValue(); } },
                 { "qualityUpdatesPauseExpiryDateTime", n => { QualityUpdatesPauseExpiryDateTime = n.GetDateTimeOffsetValue(); } },
@@ -317,6 +345,8 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.WindowsUpdateType>("businessReadyUpdatesOnly", BusinessReadyUpdatesOnly);
             writer.WriteIntValue("deadlineForFeatureUpdatesInDays", DeadlineForFeatureUpdatesInDays);
             writer.WriteIntValue("deadlineForQualityUpdatesInDays", DeadlineForQualityUpdatesInDays);
+            writer.WriteIntValue("deadlineGracePeriodForFeatureUpdatesInDays", DeadlineGracePeriodForFeatureUpdatesInDays);
+            writer.WriteIntValue("deadlineGracePeriodForQualityUpdatesInDays", DeadlineGracePeriodForQualityUpdatesInDays);
             writer.WriteIntValue("deadlineGracePeriodInDays", DeadlineGracePeriodInDays);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.WindowsDeliveryOptimizationMode>("deliveryOptimizationMode", DeliveryOptimizationMode);
             writer.WriteBoolValue("driversExcluded", DriversExcluded);
@@ -332,6 +362,8 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.WindowsUpdateInstallScheduleType>("installationSchedule", InstallationSchedule);
             writer.WriteBoolValue("microsoftUpdateServiceAllowed", MicrosoftUpdateServiceAllowed);
             writer.WriteBoolValue("postponeRebootUntilAfterDeadline", PostponeRebootUntilAfterDeadline);
+            writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.Enablement>("postponeRebootUntilAfterDeadlineForFeatureUpdates", PostponeRebootUntilAfterDeadlineForFeatureUpdates);
+            writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.Enablement>("postponeRebootUntilAfterDeadlineForQualityUpdates", PostponeRebootUntilAfterDeadlineForQualityUpdates);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.PrereleaseFeatures>("prereleaseFeatures", PrereleaseFeatures);
             writer.WriteIntValue("qualityUpdatesDeferralPeriodInDays", QualityUpdatesDeferralPeriodInDays);
             writer.WriteBoolValue("qualityUpdatesPaused", QualityUpdatesPaused);

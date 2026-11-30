@@ -25,7 +25,7 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.PolicyEffects?>("appliedPolicyEffects"); }
             set { BackingStore?.Set("appliedPolicyEffects", value); }
         }
-        /// <summary>The assignedPolicyDisplayName property</summary>
+        /// <summary>The display name of the evaluated policy definition. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AssignedPolicyDisplayName
@@ -41,7 +41,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("assignedPolicyDisplayName", value); }
         }
 #endif
-        /// <summary>The assignmentUniqueName property</summary>
+        /// <summary>The unique name of the evaluated assignment. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AssignmentUniqueName
@@ -59,13 +59,13 @@ namespace Microsoft.Graph.Beta.Models
 #endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The enforcementMode property</summary>
+        /// <summary>The enforcement mode of the evaluated assignment. Null for inline policy evaluations. Read-only. The possible values are: doNotEnforce, enforce, unknownFutureValue.</summary>
         public global::Microsoft.Graph.Beta.Models.EnforcementMode? EnforcementMode
         {
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.EnforcementMode?>("enforcementMode"); }
             set { BackingStore?.Set("enforcementMode", value); }
         }
-        /// <summary>The errorDetails property</summary>
+        /// <summary>The loading or evaluation errors for this policy, or null when there are no errors. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Microsoft.Graph.Beta.Models.PolicyEvaluationErrorDetail? ErrorDetails
@@ -97,7 +97,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("@odata.type", value); }
         }
 #endif
-        /// <summary>The reasons property</summary>
+        /// <summary>The client-facing reasons supplied by a successfully evaluated noncompliant policy. Returned only when detailed results are requested and the policy supplies reasons. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Reasons

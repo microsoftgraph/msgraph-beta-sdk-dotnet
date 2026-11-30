@@ -35,13 +35,25 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("customSubjectAlternativeNames", value); }
         }
 #endif
+        /// <summary>Elliptic curve requested when keyAlgorithm is ecc. The property must be null for RSA certificates.</summary>
+        public global::Microsoft.Graph.Beta.Models.EccCurve? EccCurve
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.EccCurve?>("eccCurve"); }
+            set { BackingStore?.Set("eccCurve", value); }
+        }
         /// <summary>Hash Algorithm Options.</summary>
         public global::Microsoft.Graph.Beta.Models.HashAlgorithms? HashAlgorithm
         {
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.HashAlgorithms?>("hashAlgorithm"); }
             set { BackingStore?.Set("hashAlgorithm", value); }
         }
-        /// <summary>Key Size Options.</summary>
+        /// <summary>Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.</summary>
+        public global::Microsoft.Graph.Beta.Models.CertificateProfileKeyAlgorithm? KeyAlgorithm
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.CertificateProfileKeyAlgorithm?>("keyAlgorithm"); }
+            set { BackingStore?.Set("keyAlgorithm", value); }
+        }
+        /// <summary>SCEP Key Size. Possible values are: size1024, size2048, size4096.</summary>
         public global::Microsoft.Graph.Beta.Models.KeySize? KeySize
         {
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.KeySize?>("keySize"); }
@@ -144,7 +156,9 @@ namespace Microsoft.Graph.Beta.Models
             {
                 { "certificateStore", n => { CertificateStore = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.CertificateStore>(); } },
                 { "customSubjectAlternativeNames", n => { CustomSubjectAlternativeNames = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.CustomSubjectAlternativeName>(global::Microsoft.Graph.Beta.Models.CustomSubjectAlternativeName.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "eccCurve", n => { EccCurve = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.EccCurve>(); } },
                 { "hashAlgorithm", n => { HashAlgorithm = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.HashAlgorithms>(); } },
+                { "keyAlgorithm", n => { KeyAlgorithm = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.CertificateProfileKeyAlgorithm>(); } },
                 { "keySize", n => { KeySize = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.KeySize>(); } },
                 { "keyUsage", n => { KeyUsage = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.KeyUsages>(); } },
                 { "managedDeviceCertificateStates", n => { ManagedDeviceCertificateStates = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ManagedDeviceCertificateState>(global::Microsoft.Graph.Beta.Models.ManagedDeviceCertificateState.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -163,7 +177,9 @@ namespace Microsoft.Graph.Beta.Models
             base.Serialize(writer);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.CertificateStore>("certificateStore", CertificateStore);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.CustomSubjectAlternativeName>("customSubjectAlternativeNames", CustomSubjectAlternativeNames);
+            writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.EccCurve>("eccCurve", EccCurve);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.HashAlgorithms>("hashAlgorithm", HashAlgorithm);
+            writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.CertificateProfileKeyAlgorithm>("keyAlgorithm", KeyAlgorithm);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.KeySize>("keySize", KeySize);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.KeyUsages>("keyUsage", KeyUsage);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ManagedDeviceCertificateState>("managedDeviceCertificateStates", ManagedDeviceCertificateStates);
