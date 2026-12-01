@@ -148,12 +148,60 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("parameters", value); }
         }
 #endif
+        /// <summary>The runningOnBehalfOf property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Microsoft.Graph.Beta.Models.IdentitySet? RunningOnBehalfOf
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.IdentitySet?>("runningOnBehalfOf"); }
+            set { BackingStore?.Set("runningOnBehalfOf", value); }
+        }
+#nullable restore
+#else
+        public global::Microsoft.Graph.Beta.Models.IdentitySet RunningOnBehalfOf
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.IdentitySet>("runningOnBehalfOf"); }
+            set { BackingStore?.Set("runningOnBehalfOf", value); }
+        }
+#endif
         /// <summary>The status property</summary>
         public global::Microsoft.Graph.Beta.Models.MonitorStatus? Status
         {
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.MonitorStatus?>("status"); }
             set { BackingStore?.Set("status", value); }
         }
+        /// <summary>The template version referenced by the monitor. Supply templateId and version inline when creating a template-linked monitor. Supports $expand; cross-tenant expansion requires $select=version,templateId. Direct writes to the /template navigation endpoint aren&apos;t supported.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Microsoft.Graph.Beta.Models.ConfigurationTemplateVersion? Template
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.ConfigurationTemplateVersion?>("template"); }
+            set { BackingStore?.Set("template", value); }
+        }
+#nullable restore
+#else
+        public global::Microsoft.Graph.Beta.Models.ConfigurationTemplateVersion Template
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.ConfigurationTemplateVersion>("template"); }
+            set { BackingStore?.Set("template", value); }
+        }
+#endif
+        /// <summary>The identifier of the tenant that owns the referenced template. For a template in the same tenant, the service populates this property automatically. Supports $filter.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TemplateOwnerTenantId
+        {
+            get { return BackingStore?.Get<string?>("templateOwnerTenantId"); }
+            set { BackingStore?.Set("templateOwnerTenantId", value); }
+        }
+#nullable restore
+#else
+        public string TemplateOwnerTenantId
+        {
+            get { return BackingStore?.Get<string>("templateOwnerTenantId"); }
+            set { BackingStore?.Set("templateOwnerTenantId", value); }
+        }
+#endif
         /// <summary>Globally unique identifier (GUID) of the tenant for which the monitor runs. Fetched automatically by the system. Supports $filter (eq, ne).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -199,7 +247,10 @@ namespace Microsoft.Graph.Beta.Models
                 { "mode", n => { Mode = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.MonitorMode>(); } },
                 { "monitorRunFrequencyInHours", n => { MonitorRunFrequencyInHours = n.GetIntValue(); } },
                 { "parameters", n => { Parameters = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.OpenComplexDictionaryType>(global::Microsoft.Graph.Beta.Models.OpenComplexDictionaryType.CreateFromDiscriminatorValue); } },
+                { "runningOnBehalfOf", n => { RunningOnBehalfOf = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.IdentitySet>(global::Microsoft.Graph.Beta.Models.IdentitySet.CreateFromDiscriminatorValue); } },
                 { "status", n => { Status = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.MonitorStatus>(); } },
+                { "template", n => { Template = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.ConfigurationTemplateVersion>(global::Microsoft.Graph.Beta.Models.ConfigurationTemplateVersion.CreateFromDiscriminatorValue); } },
+                { "templateOwnerTenantId", n => { TemplateOwnerTenantId = n.GetStringValue(); } },
                 { "tenantId", n => { TenantId = n.GetStringValue(); } },
             };
         }
@@ -218,7 +269,10 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.IdentitySet>("lastModifiedBy", LastModifiedBy);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.MonitorMode>("mode", Mode);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.OpenComplexDictionaryType>("parameters", Parameters);
+            writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.IdentitySet>("runningOnBehalfOf", RunningOnBehalfOf);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.MonitorStatus>("status", Status);
+            writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.ConfigurationTemplateVersion>("template", Template);
+            writer.WriteStringValue("templateOwnerTenantId", TemplateOwnerTenantId);
         }
     }
 }

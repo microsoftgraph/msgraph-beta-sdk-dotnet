@@ -53,7 +53,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.BuiltInDefinitions.Item
         {
         }
         /// <summary>
-        /// Get builtInDefinitions from admin
+        /// The read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can&apos;t be created, updated, or deleted by callers.
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.ResourcePolicyDefinition"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -76,7 +76,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.BuiltInDefinitions.Item
             return await RequestAdapter.SendAsync<global::Microsoft.Graph.Beta.Models.ResourcePolicyDefinition>(requestInfo, global::Microsoft.Graph.Beta.Models.ResourcePolicyDefinition.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get builtInDefinitions from admin
+        /// The read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can&apos;t be created, updated, or deleted by callers.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -104,7 +104,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.BuiltInDefinitions.Item
             return new global::Microsoft.Graph.Beta.Admin.ResourcePolicy.BuiltInDefinitions.Item.ResourcePolicyDefinitionUniqueNameItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get builtInDefinitions from admin
+        /// The read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can&apos;t be created, updated, or deleted by callers.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ResourcePolicyDefinitionUniqueNameItemRequestBuilderGetQueryParameters 

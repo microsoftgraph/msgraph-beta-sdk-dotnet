@@ -12,7 +12,7 @@ namespace Microsoft.Graph.Beta.Models
     public partial class ResourcePolicyDeletableRoot : global::Microsoft.Graph.Beta.Models.Entity, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>The assignments property</summary>
+        /// <summary>The deleted assignments retained for 30 days, during which they can be restored.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Microsoft.Graph.Beta.Models.ResourcePolicyAssignment>? Assignments
@@ -28,7 +28,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("assignments", value); }
         }
 #endif
-        /// <summary>The definitions property</summary>
+        /// <summary>The deleted definitions retained for 30 days, during which they can be restored.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Microsoft.Graph.Beta.Models.ResourcePolicyDefinition>? Definitions

@@ -54,7 +54,8 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.BuiltInDefinitions
         {
         }
         /// <summary>
-        /// Get builtInDefinitions from admin
+        /// Get the read-only, Microsoft-authored built-in resourcePolicyDefinition objects available to the tenant.
+        /// Find more info here <see href="https://learn.microsoft.com/graph/api/resourcepolicyroot-list-builtindefinitions?view=graph-rest-beta" />
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.ResourcePolicyDefinitionCollectionResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -77,7 +78,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.BuiltInDefinitions
             return await RequestAdapter.SendAsync<global::Microsoft.Graph.Beta.Models.ResourcePolicyDefinitionCollectionResponse>(requestInfo, global::Microsoft.Graph.Beta.Models.ResourcePolicyDefinitionCollectionResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get builtInDefinitions from admin
+        /// Get the read-only, Microsoft-authored built-in resourcePolicyDefinition objects available to the tenant.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -105,7 +106,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.BuiltInDefinitions
             return new global::Microsoft.Graph.Beta.Admin.ResourcePolicy.BuiltInDefinitions.BuiltInDefinitionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get builtInDefinitions from admin
+        /// Get the read-only, Microsoft-authored built-in resourcePolicyDefinition objects available to the tenant.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BuiltInDefinitionsRequestBuilderGetQueryParameters 

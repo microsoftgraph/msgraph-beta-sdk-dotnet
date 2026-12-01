@@ -35,7 +35,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.Definitions.Item.Assignments
         {
         }
         /// <summary>
-        /// Get assignments from admin
+        /// The assignments for this definition. Read-only. Supports $expand.
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.ResourcePolicyAssignment"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -58,7 +58,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.Definitions.Item.Assignments
             return await RequestAdapter.SendAsync<global::Microsoft.Graph.Beta.Models.ResourcePolicyAssignment>(requestInfo, global::Microsoft.Graph.Beta.Models.ResourcePolicyAssignment.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get assignments from admin
+        /// The assignments for this definition. Read-only. Supports $expand.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -86,7 +86,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.Definitions.Item.Assignments
             return new global::Microsoft.Graph.Beta.Admin.ResourcePolicy.Definitions.Item.Assignments.Item.ResourcePolicyAssignmentUniqueNameItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get assignments from admin
+        /// The assignments for this definition. Read-only. Supports $expand.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ResourcePolicyAssignmentUniqueNameItemRequestBuilderGetQueryParameters 

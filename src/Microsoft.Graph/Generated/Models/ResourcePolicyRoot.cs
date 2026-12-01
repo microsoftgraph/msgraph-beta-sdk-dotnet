@@ -12,7 +12,7 @@ namespace Microsoft.Graph.Beta.Models
     public partial class ResourcePolicyRoot : global::Microsoft.Graph.Beta.Models.Entity, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>The assignments property</summary>
+        /// <summary>The policy assignments in the tenant.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Microsoft.Graph.Beta.Models.ResourcePolicyAssignment>? Assignments
@@ -28,7 +28,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("assignments", value); }
         }
 #endif
-        /// <summary>The builtInDefinitions property</summary>
+        /// <summary>The read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can&apos;t be created, updated, or deleted by callers.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Microsoft.Graph.Beta.Models.ResourcePolicyDefinition>? BuiltInDefinitions
@@ -44,7 +44,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("builtInDefinitions", value); }
         }
 #endif
-        /// <summary>The configuration property</summary>
+        /// <summary>The tenant-wide resource policy configuration singleton.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Microsoft.Graph.Beta.Models.ResourcePolicyConfiguration? Configuration
@@ -60,7 +60,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("configuration", value); }
         }
 #endif
-        /// <summary>The definitions property</summary>
+        /// <summary>The customer-authored policy definitions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Microsoft.Graph.Beta.Models.ResourcePolicyDefinition>? Definitions
@@ -76,7 +76,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("definitions", value); }
         }
 #endif
-        /// <summary>The deletedItems property</summary>
+        /// <summary>The container for deleted definitions and assignments.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Microsoft.Graph.Beta.Models.ResourcePolicyDeletableRoot? DeletedItems

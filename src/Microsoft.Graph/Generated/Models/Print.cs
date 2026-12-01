@@ -101,6 +101,22 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("printerShares", value); }
         }
 #endif
+        /// <summary>The list of pull print printers registered in the tenant.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Microsoft.Graph.Beta.Models.PullPrintPrinter>? PullPrintPrinters
+        {
+            get { return BackingStore?.Get<List<global::Microsoft.Graph.Beta.Models.PullPrintPrinter>?>("pullPrintPrinters"); }
+            set { BackingStore?.Set("pullPrintPrinters", value); }
+        }
+#nullable restore
+#else
+        public List<global::Microsoft.Graph.Beta.Models.PullPrintPrinter> PullPrintPrinters
+        {
+            get { return BackingStore?.Get<List<global::Microsoft.Graph.Beta.Models.PullPrintPrinter>>("pullPrintPrinters"); }
+            set { BackingStore?.Set("pullPrintPrinters", value); }
+        }
+#endif
         /// <summary>The list of available Universal Print service endpoints.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -196,6 +212,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "operations", n => { Operations = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.PrintOperation>(global::Microsoft.Graph.Beta.Models.PrintOperation.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "printerShares", n => { PrinterShares = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.PrinterShare>(global::Microsoft.Graph.Beta.Models.PrinterShare.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "printers", n => { Printers = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.Printer>(global::Microsoft.Graph.Beta.Models.Printer.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "pullPrintPrinters", n => { PullPrintPrinters = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.PullPrintPrinter>(global::Microsoft.Graph.Beta.Models.PullPrintPrinter.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "services", n => { Services = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.PrintService>(global::Microsoft.Graph.Beta.Models.PrintService.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "settings", n => { Settings = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.PrintSettings>(global::Microsoft.Graph.Beta.Models.PrintSettings.CreateFromDiscriminatorValue); } },
                 { "shares", n => { Shares = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.PrinterShare>(global::Microsoft.Graph.Beta.Models.PrinterShare.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -214,6 +231,7 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.PrintOperation>("operations", Operations);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.Printer>("printers", Printers);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.PrinterShare>("printerShares", PrinterShares);
+            writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.PullPrintPrinter>("pullPrintPrinters", PullPrintPrinters);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.PrintService>("services", Services);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.PrintSettings>("settings", Settings);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.PrinterShare>("shares", Shares);

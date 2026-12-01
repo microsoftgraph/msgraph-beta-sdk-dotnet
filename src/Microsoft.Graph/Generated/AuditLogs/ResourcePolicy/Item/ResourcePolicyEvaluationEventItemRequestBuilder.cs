@@ -35,7 +35,8 @@ namespace Microsoft.Graph.Beta.AuditLogs.ResourcePolicy.Item
         {
         }
         /// <summary>
-        /// Get resourcePolicy from auditLogs
+        /// Get a resourcePolicyEvaluationEvent object that represents an Entra Resource Policy (ERP) evaluation audit event. Events are retained for seven days with Microsoft Entra ID Free and 30 days with Microsoft Entra ID P1 or P2.
+        /// Find more info here <see href="https://learn.microsoft.com/graph/api/resourcepolicyevaluationevent-get?view=graph-rest-beta" />
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.ResourcePolicyEvaluationEvent"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -58,7 +59,7 @@ namespace Microsoft.Graph.Beta.AuditLogs.ResourcePolicy.Item
             return await RequestAdapter.SendAsync<global::Microsoft.Graph.Beta.Models.ResourcePolicyEvaluationEvent>(requestInfo, global::Microsoft.Graph.Beta.Models.ResourcePolicyEvaluationEvent.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get resourcePolicy from auditLogs
+        /// Get a resourcePolicyEvaluationEvent object that represents an Entra Resource Policy (ERP) evaluation audit event. Events are retained for seven days with Microsoft Entra ID Free and 30 days with Microsoft Entra ID P1 or P2.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -86,7 +87,7 @@ namespace Microsoft.Graph.Beta.AuditLogs.ResourcePolicy.Item
             return new global::Microsoft.Graph.Beta.AuditLogs.ResourcePolicy.Item.ResourcePolicyEvaluationEventItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get resourcePolicy from auditLogs
+        /// Get a resourcePolicyEvaluationEvent object that represents an Entra Resource Policy (ERP) evaluation audit event. Events are retained for seven days with Microsoft Entra ID Free and 30 days with Microsoft Entra ID P1 or P2.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ResourcePolicyEvaluationEventItemRequestBuilderGetQueryParameters 

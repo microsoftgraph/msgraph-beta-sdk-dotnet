@@ -21,7 +21,7 @@ namespace Microsoft.Graph.Beta.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The includeDerivedTypes property</summary>
+        /// <summary>Indicates whether applicability includes derived resource types. The default is true for resource targets. Action targets use exact matching; omit includeDerivedTypes from the metadata selector for action targets. Read-only.</summary>
         public bool? IncludeDerivedTypes
         {
             get { return BackingStore?.Get<bool?>("includeDerivedTypes"); }
@@ -49,7 +49,7 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.PolicyApplicableOperations?>("operations"); }
             set { BackingStore?.Set("operations", value); }
         }
-        /// <summary>The resourceName property</summary>
+        /// <summary>The entity type name or fully qualified action name extracted from metadata.selector.resourceName, such as microsoft.graph.application or microsoft.graph.application/microsoft.graph.addPassword. Supports $filter (eq) through rule/appliesTo/resourceName on policy definitions. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ResourceName

@@ -129,6 +129,12 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<bool?>("vpnEnableAlwaysOnLockdownMode"); }
             set { BackingStore?.Set("vpnEnableAlwaysOnLockdownMode", value); }
         }
+        /// <summary>Indicates the authentication requirement for the user&apos;s Google Workspace account on an Android Work Profile device.</summary>
+        public global::Microsoft.Graph.Beta.Models.AndroidWorkProfileWorkAccountSetupConfigAuthenticationType? WorkAccountSetupConfigAuthenticationType
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.AndroidWorkProfileWorkAccountSetupConfigAuthenticationType?>("workAccountSetupConfigAuthenticationType"); }
+            set { BackingStore?.Set("workAccountSetupConfigAuthenticationType", value); }
+        }
         /// <summary>An enum representing possible values for account use in work profile.</summary>
         public global::Microsoft.Graph.Beta.Models.AndroidWorkProfileAccountUse? WorkProfileAccountUse
         {
@@ -362,6 +368,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "securityRequireVerifyApps", n => { SecurityRequireVerifyApps = n.GetBoolValue(); } },
                 { "vpnAlwaysOnPackageIdentifier", n => { VpnAlwaysOnPackageIdentifier = n.GetStringValue(); } },
                 { "vpnEnableAlwaysOnLockdownMode", n => { VpnEnableAlwaysOnLockdownMode = n.GetBoolValue(); } },
+                { "workAccountSetupConfigAuthenticationType", n => { WorkAccountSetupConfigAuthenticationType = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.AndroidWorkProfileWorkAccountSetupConfigAuthenticationType>(); } },
                 { "workProfileAccountUse", n => { WorkProfileAccountUse = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.AndroidWorkProfileAccountUse>(); } },
                 { "workProfileAllowAppInstallsFromUnknownSources", n => { WorkProfileAllowAppInstallsFromUnknownSources = n.GetBoolValue(); } },
                 { "workProfileAllowWidgets", n => { WorkProfileAllowWidgets = n.GetBoolValue(); } },
@@ -420,6 +427,7 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteBoolValue("securityRequireVerifyApps", SecurityRequireVerifyApps);
             writer.WriteStringValue("vpnAlwaysOnPackageIdentifier", VpnAlwaysOnPackageIdentifier);
             writer.WriteBoolValue("vpnEnableAlwaysOnLockdownMode", VpnEnableAlwaysOnLockdownMode);
+            writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.AndroidWorkProfileWorkAccountSetupConfigAuthenticationType>("workAccountSetupConfigAuthenticationType", WorkAccountSetupConfigAuthenticationType);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.AndroidWorkProfileAccountUse>("workProfileAccountUse", WorkProfileAccountUse);
             writer.WriteBoolValue("workProfileAllowAppInstallsFromUnknownSources", WorkProfileAllowAppInstallsFromUnknownSources);
             writer.WriteBoolValue("workProfileAllowWidgets", WorkProfileAllowWidgets);

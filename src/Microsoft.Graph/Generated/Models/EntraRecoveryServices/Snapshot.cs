@@ -50,6 +50,12 @@ namespace Microsoft.Graph.Beta.Models.EntraRecoveryServices
             set { BackingStore?.Set("recoveryPreviewJobs", value); }
         }
 #endif
+        /// <summary>The servicePlan property</summary>
+        public global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.SnapshotTier? ServicePlan
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.SnapshotTier?>("servicePlan"); }
+            set { BackingStore?.Set("servicePlan", value); }
+        }
         /// <summary>The total number of changed objects identified in this snapshot.</summary>
         public int? TotalChangedObjects
         {
@@ -77,6 +83,7 @@ namespace Microsoft.Graph.Beta.Models.EntraRecoveryServices
                 { "createdDateTime", n => { CreatedDateTime = n.GetDateTimeOffsetValue(); } },
                 { "recoveryJobs", n => { RecoveryJobs = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryJob>(global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryJob.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "recoveryPreviewJobs", n => { RecoveryPreviewJobs = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryPreviewJob>(global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryPreviewJob.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "servicePlan", n => { ServicePlan = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.SnapshotTier>(); } },
                 { "totalChangedObjects", n => { TotalChangedObjects = n.GetIntValue(); } },
             };
         }
@@ -91,6 +98,7 @@ namespace Microsoft.Graph.Beta.Models.EntraRecoveryServices
             writer.WriteDateTimeOffsetValue("createdDateTime", CreatedDateTime);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryJob>("recoveryJobs", RecoveryJobs);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryPreviewJob>("recoveryPreviewJobs", RecoveryPreviewJobs);
+            writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.SnapshotTier>("servicePlan", ServicePlan);
             writer.WriteIntValue("totalChangedObjects", TotalChangedObjects);
         }
     }

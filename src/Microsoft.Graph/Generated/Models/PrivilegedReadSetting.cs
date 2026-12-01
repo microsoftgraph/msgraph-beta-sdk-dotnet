@@ -19,7 +19,7 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
-        /// <summary>The appId property</summary>
+        /// <summary>The customer-owned application&apos;s client ID used for fetchAsPolicy() calls. Setting this value activates privileged reads for the tenant. When absent or null, privileged reads are disabled and fetchAsPolicy() fails with HTTP 403.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AppId

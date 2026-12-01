@@ -19,7 +19,7 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
-        /// <summary>The autoSnapshotFrequencyInDays property</summary>
+        /// <summary>Indicates how often automatic snapshots are taken, in days. Allowed range is 7 to 30. Default value is 30. Nullable.</summary>
         public int? AutoSnapshotFrequencyInDays
         {
             get { return BackingStore?.Get<int?>("autoSnapshotFrequencyInDays"); }

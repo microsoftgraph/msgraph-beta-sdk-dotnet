@@ -35,7 +35,8 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.EvaluateAssignedPolicies
         {
         }
         /// <summary>
-        /// Invoke action evaluateAssignedPolicies
+        /// Evaluate the applicable assigned policies for a supplied API request using resourcePolicyRoot. This action doesn&apos;t perform the simulated API request. The reported effect and whether the request would be blocked are returned separately. Policy loading or evaluation errors can appear in the errorDetails property of entries in the details collection even when isResultDetailed is false.
+        /// Find more info here <see href="https://learn.microsoft.com/graph/api/resourcepolicyroot-evaluateassignedpolicies?view=graph-rest-beta" />
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.PoliciesEvaluationResult"/></returns>
         /// <param name="body">The request body</param>
@@ -60,7 +61,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.EvaluateAssignedPolicies
             return await RequestAdapter.SendAsync<global::Microsoft.Graph.Beta.Models.PoliciesEvaluationResult>(requestInfo, global::Microsoft.Graph.Beta.Models.PoliciesEvaluationResult.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Invoke action evaluateAssignedPolicies
+        /// Evaluate the applicable assigned policies for a supplied API request using resourcePolicyRoot. This action doesn&apos;t perform the simulated API request. The reported effect and whether the request would be blocked are returned separately. Policy loading or evaluation errors can appear in the errorDetails property of entries in the details collection even when isResultDetailed is false.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

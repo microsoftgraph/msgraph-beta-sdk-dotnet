@@ -4,6 +4,8 @@ using Microsoft.Graph.Beta.Models.ODataErrors;
 using Microsoft.Graph.Beta.Models;
 using Microsoft.Graph.Beta.Print.Printers.Item.Jobs.Count;
 using Microsoft.Graph.Beta.Print.Printers.Item.Jobs.Item;
+using Microsoft.Graph.Beta.Print.Printers.Item.Jobs.Release;
+using Microsoft.Graph.Beta.Print.Printers.Item.Jobs.ReleaseWait;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
@@ -24,6 +26,16 @@ namespace Microsoft.Graph.Beta.Print.Printers.Item.Jobs
         public global::Microsoft.Graph.Beta.Print.Printers.Item.Jobs.Count.CountRequestBuilder Count
         {
             get => new global::Microsoft.Graph.Beta.Print.Printers.Item.Jobs.Count.CountRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Provides operations to call the release method.</summary>
+        public global::Microsoft.Graph.Beta.Print.Printers.Item.Jobs.Release.ReleaseRequestBuilder Release
+        {
+            get => new global::Microsoft.Graph.Beta.Print.Printers.Item.Jobs.Release.ReleaseRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Provides operations to call the releaseWait method.</summary>
+        public global::Microsoft.Graph.Beta.Print.Printers.Item.Jobs.ReleaseWait.ReleaseWaitRequestBuilder ReleaseWait
+        {
+            get => new global::Microsoft.Graph.Beta.Print.Printers.Item.Jobs.ReleaseWait.ReleaseWaitRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Provides operations to manage the jobs property of the microsoft.graph.printerBase entity.</summary>
         /// <param name="position">The unique identifier of printJob</param>

@@ -46,6 +46,7 @@ namespace Microsoft.Graph.Beta.Models
             return mappingValue switch
             {
                 "#microsoft.graph.printerCreateOperation" => new global::Microsoft.Graph.Beta.Models.PrinterCreateOperation(),
+                "#microsoft.graph.pullPrintPrinterCreateOperation" => new global::Microsoft.Graph.Beta.Models.PullPrintPrinterCreateOperation(),
                 _ => new global::Microsoft.Graph.Beta.Models.PrintOperation(),
             };
         }
