@@ -6,6 +6,7 @@ using Microsoft.Graph.Beta.Policies.AccessReviewPolicy;
 using Microsoft.Graph.Beta.Policies.ActivityBasedTimeoutPolicies;
 using Microsoft.Graph.Beta.Policies.AdminConsentRequestPolicy;
 using Microsoft.Graph.Beta.Policies.AppManagementPolicies;
+using Microsoft.Graph.Beta.Policies.AuthenticationFeatureTogglePolicy;
 using Microsoft.Graph.Beta.Policies.AuthenticationFlowsPolicy;
 using Microsoft.Graph.Beta.Policies.AuthenticationMethodsPolicy;
 using Microsoft.Graph.Beta.Policies.AuthenticationStrengthPolicies;
@@ -70,6 +71,11 @@ namespace Microsoft.Graph.Beta.Policies
         public global::Microsoft.Graph.Beta.Policies.AppManagementPolicies.AppManagementPoliciesRequestBuilder AppManagementPolicies
         {
             get => new global::Microsoft.Graph.Beta.Policies.AppManagementPolicies.AppManagementPoliciesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Provides operations to manage the authenticationFeatureTogglePolicy property of the microsoft.graph.policyRoot entity.</summary>
+        public global::Microsoft.Graph.Beta.Policies.AuthenticationFeatureTogglePolicy.AuthenticationFeatureTogglePolicyRequestBuilder AuthenticationFeatureTogglePolicy
+        {
+            get => new global::Microsoft.Graph.Beta.Policies.AuthenticationFeatureTogglePolicy.AuthenticationFeatureTogglePolicyRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Provides operations to manage the authenticationFlowsPolicy property of the microsoft.graph.policyRoot entity.</summary>
         public global::Microsoft.Graph.Beta.Policies.AuthenticationFlowsPolicy.AuthenticationFlowsPolicyRequestBuilder AuthenticationFlowsPolicy

@@ -12,6 +12,22 @@ namespace Microsoft.Graph.Beta.Models
     public partial class Chat : global::Microsoft.Graph.Beta.Models.Entity, IParsable
     #pragma warning restore CS1591
     {
+        /// <summary>The channelMigrationDetails property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Microsoft.Graph.Beta.Models.ChatToChannelMigrationDetails? ChannelMigrationDetails
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.ChatToChannelMigrationDetails?>("channelMigrationDetails"); }
+            set { BackingStore?.Set("channelMigrationDetails", value); }
+        }
+#nullable restore
+#else
+        public global::Microsoft.Graph.Beta.Models.ChatToChannelMigrationDetails ChannelMigrationDetails
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.ChatToChannelMigrationDetails>("channelMigrationDetails"); }
+            set { BackingStore?.Set("channelMigrationDetails", value); }
+        }
+#endif
         /// <summary>The chatType property</summary>
         public global::Microsoft.Graph.Beta.Models.ChatType? ChatType
         {
@@ -306,6 +322,7 @@ namespace Microsoft.Graph.Beta.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
+                { "channelMigrationDetails", n => { ChannelMigrationDetails = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.ChatToChannelMigrationDetails>(global::Microsoft.Graph.Beta.Models.ChatToChannelMigrationDetails.CreateFromDiscriminatorValue); } },
                 { "chatType", n => { ChatType = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.ChatType>(); } },
                 { "createdBy", n => { CreatedBy = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.IdentitySet>(global::Microsoft.Graph.Beta.Models.IdentitySet.CreateFromDiscriminatorValue); } },
                 { "createdDateTime", n => { CreatedDateTime = n.GetDateTimeOffsetValue(); } },
@@ -337,6 +354,7 @@ namespace Microsoft.Graph.Beta.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
+            writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.ChatToChannelMigrationDetails>("channelMigrationDetails", ChannelMigrationDetails);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.ChatType>("chatType", ChatType);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.IdentitySet>("createdBy", CreatedBy);
             writer.WriteDateTimeOffsetValue("createdDateTime", CreatedDateTime);

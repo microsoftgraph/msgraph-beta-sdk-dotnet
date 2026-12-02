@@ -28,7 +28,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("policyDefinition", value); }
         }
 #endif
-        /// <summary>The policyUniqueName property</summary>
+        /// <summary>The unique name of the referenced policy definition.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PolicyUniqueName
@@ -44,7 +44,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("policyUniqueName", value); }
         }
 #endif
-        /// <summary>The version property</summary>
+        /// <summary>The semantic version of the policy definition to assign.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Version

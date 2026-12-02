@@ -53,6 +53,22 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.AndroidManagedStoreAccountEnrollmentTarget?>("enrollmentTarget"); }
             set { BackingStore?.Set("enrollmentTarget", value); }
         }
+        /// <summary>The Google enterprise identifier associated with the tenant&apos;s Managed Google Play binding. Read-only.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? GoogleEnterpriseId
+        {
+            get { return BackingStore?.Get<string?>("googleEnterpriseId"); }
+            set { BackingStore?.Set("googleEnterpriseId", value); }
+        }
+#nullable restore
+#else
+        public string GoogleEnterpriseId
+        {
+            get { return BackingStore?.Get<string>("googleEnterpriseId"); }
+            set { BackingStore?.Set("googleEnterpriseId", value); }
+        }
+#endif
         /// <summary>Last completion time for app sync</summary>
         public DateTimeOffset? LastAppSyncDateTime
         {
@@ -164,6 +180,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "companyCodes", n => { CompanyCodes = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.AndroidEnrollmentCompanyCode>(global::Microsoft.Graph.Beta.Models.AndroidEnrollmentCompanyCode.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "deviceOwnerManagementEnabled", n => { DeviceOwnerManagementEnabled = n.GetBoolValue(); } },
                 { "enrollmentTarget", n => { EnrollmentTarget = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.AndroidManagedStoreAccountEnrollmentTarget>(); } },
+                { "googleEnterpriseId", n => { GoogleEnterpriseId = n.GetStringValue(); } },
                 { "lastAppSyncDateTime", n => { LastAppSyncDateTime = n.GetDateTimeOffsetValue(); } },
                 { "lastAppSyncStatus", n => { LastAppSyncStatus = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.AndroidManagedStoreAccountAppSyncStatus>(); } },
                 { "lastModifiedDateTime", n => { LastModifiedDateTime = n.GetDateTimeOffsetValue(); } },

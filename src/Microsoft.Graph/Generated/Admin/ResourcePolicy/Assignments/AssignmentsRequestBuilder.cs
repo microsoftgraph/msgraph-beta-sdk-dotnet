@@ -54,7 +54,8 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.Assignments
         {
         }
         /// <summary>
-        /// Get assignments from admin
+        /// Get the resourcePolicyAssignment objects in the tenant.
+        /// Find more info here <see href="https://learn.microsoft.com/graph/api/resourcepolicyroot-list-assignments?view=graph-rest-beta" />
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.ResourcePolicyAssignmentCollectionResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -77,7 +78,8 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.Assignments
             return await RequestAdapter.SendAsync<global::Microsoft.Graph.Beta.Models.ResourcePolicyAssignmentCollectionResponse>(requestInfo, global::Microsoft.Graph.Beta.Models.ResourcePolicyAssignmentCollectionResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create new navigation property to assignments for admin
+        /// Create a new resourcePolicyAssignment object.
+        /// Find more info here <see href="https://learn.microsoft.com/graph/api/resourcepolicyassignment-create?view=graph-rest-beta" />
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.ResourcePolicyAssignment"/></returns>
         /// <param name="body">The request body</param>
@@ -102,7 +104,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.Assignments
             return await RequestAdapter.SendAsync<global::Microsoft.Graph.Beta.Models.ResourcePolicyAssignment>(requestInfo, global::Microsoft.Graph.Beta.Models.ResourcePolicyAssignment.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get assignments from admin
+        /// Get the resourcePolicyAssignment objects in the tenant.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -121,7 +123,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.Assignments
             return requestInfo;
         }
         /// <summary>
-        /// Create new navigation property to assignments for admin
+        /// Create a new resourcePolicyAssignment object.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -152,7 +154,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.Assignments
             return new global::Microsoft.Graph.Beta.Admin.ResourcePolicy.Assignments.AssignmentsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get assignments from admin
+        /// Get the resourcePolicyAssignment objects in the tenant.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AssignmentsRequestBuilderGetQueryParameters 

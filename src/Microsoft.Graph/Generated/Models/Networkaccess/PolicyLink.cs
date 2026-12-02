@@ -66,6 +66,7 @@ namespace Microsoft.Graph.Beta.Models.Networkaccess
                 "#microsoft.graph.networkaccess.forwardingPolicyLink" => new global::Microsoft.Graph.Beta.Models.Networkaccess.ForwardingPolicyLink(),
                 "#microsoft.graph.networkaccess.threatIntelligencePolicyLink" => new global::Microsoft.Graph.Beta.Models.Networkaccess.ThreatIntelligencePolicyLink(),
                 "#microsoft.graph.networkaccess.tlsInspectionPolicyLink" => new global::Microsoft.Graph.Beta.Models.Networkaccess.TlsInspectionPolicyLink(),
+                "#microsoft.graph.networkaccess.webFilteringPolicyLink" => new global::Microsoft.Graph.Beta.Models.Networkaccess.WebFilteringPolicyLink(),
                 _ => new global::Microsoft.Graph.Beta.Models.Networkaccess.PolicyLink(),
             };
         }

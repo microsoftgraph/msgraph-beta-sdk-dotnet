@@ -27,7 +27,7 @@ namespace Microsoft.Graph.Beta.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The details property</summary>
+        /// <summary>The per-policy evaluation results. Entries with errorDetails can be returned even when detailed successful results weren&apos;t requested. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Microsoft.Graph.Beta.Models.PoliciesEvaluationDetail>? Details
@@ -49,13 +49,13 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.RequestHttpMethod?>("httpMethod"); }
             set { BackingStore?.Set("httpMethod", value); }
         }
-        /// <summary>The isBlocked property</summary>
+        /// <summary>Indicates whether the resource policy service would block the simulated request. Evaluation actions don&apos;t perform the simulated request. Read-only.</summary>
         public bool? IsBlocked
         {
             get { return BackingStore?.Get<bool?>("isBlocked"); }
             set { BackingStore?.Set("isBlocked", value); }
         }
-        /// <summary>The message property</summary>
+        /// <summary>A human-readable evaluation outcome or reason evaluation was skipped. A noncompliance message names at most four policy assignments and can append &apos;and others&apos;. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Message
@@ -71,7 +71,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("message", value); }
         }
 #endif
-        /// <summary>The normalizedRequestInput property</summary>
+        /// <summary>The input document passed to the policy engine, including request context and resource data. Populated only when includeNormalizedRequestInput is true and evaluation isn&apos;t skipped. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? NormalizedRequestInput
@@ -103,7 +103,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("@odata.type", value); }
         }
 #endif
-        /// <summary>The resourceUri property</summary>
+        /// <summary>The URI of the request or resource that was evaluated. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ResourceUri

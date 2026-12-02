@@ -6,6 +6,7 @@ using Microsoft.Graph.Beta.Print.Connectors;
 using Microsoft.Graph.Beta.Print.Operations;
 using Microsoft.Graph.Beta.Print.PrinterShares;
 using Microsoft.Graph.Beta.Print.Printers;
+using Microsoft.Graph.Beta.Print.PullPrintPrinters;
 using Microsoft.Graph.Beta.Print.Services;
 using Microsoft.Graph.Beta.Print.Shares;
 using Microsoft.Graph.Beta.Print.TaskDefinitions;
@@ -45,6 +46,11 @@ namespace Microsoft.Graph.Beta.Print
         public global::Microsoft.Graph.Beta.Print.PrinterShares.PrinterSharesRequestBuilder PrinterShares
         {
             get => new global::Microsoft.Graph.Beta.Print.PrinterShares.PrinterSharesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Provides operations to manage the pullPrintPrinters property of the microsoft.graph.print entity.</summary>
+        public global::Microsoft.Graph.Beta.Print.PullPrintPrinters.PullPrintPrintersRequestBuilder PullPrintPrinters
+        {
+            get => new global::Microsoft.Graph.Beta.Print.PullPrintPrinters.PullPrintPrintersRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Provides operations to manage the services property of the microsoft.graph.print entity.</summary>
         public global::Microsoft.Graph.Beta.Print.Services.ServicesRequestBuilder Services

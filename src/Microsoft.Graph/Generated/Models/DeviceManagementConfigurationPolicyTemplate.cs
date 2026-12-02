@@ -135,6 +135,22 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.DeviceManagementConfigurationTemplateFamily?>("templateFamily"); }
             set { BackingStore?.Set("templateFamily", value); }
         }
+        /// <summary>Indicates the publisher of the template.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TemplatePublisher
+        {
+            get { return BackingStore?.Get<string?>("templatePublisher"); }
+            set { BackingStore?.Set("templatePublisher", value); }
+        }
+#nullable restore
+#else
+        public string TemplatePublisher
+        {
+            get { return BackingStore?.Get<string>("templatePublisher"); }
+            set { BackingStore?.Set("templatePublisher", value); }
+        }
+#endif
         /// <summary>Template version. Valid values 1 to 2147483647. This property is read-only.</summary>
         public int? Version
         {
@@ -171,6 +187,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "settingTemplates", n => { SettingTemplates = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.DeviceManagementConfigurationSettingTemplate>(global::Microsoft.Graph.Beta.Models.DeviceManagementConfigurationSettingTemplate.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "technologies", n => { Technologies = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.DeviceManagementConfigurationTechnologies>(); } },
                 { "templateFamily", n => { TemplateFamily = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.DeviceManagementConfigurationTemplateFamily>(); } },
+                { "templatePublisher", n => { TemplatePublisher = n.GetStringValue(); } },
                 { "version", n => { Version = n.GetIntValue(); } },
             };
         }
@@ -193,6 +210,7 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.DeviceManagementConfigurationSettingTemplate>("settingTemplates", SettingTemplates);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.DeviceManagementConfigurationTechnologies>("technologies", Technologies);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.DeviceManagementConfigurationTemplateFamily>("templateFamily", TemplateFamily);
+            writer.WriteStringValue("templatePublisher", TemplatePublisher);
         }
     }
 }

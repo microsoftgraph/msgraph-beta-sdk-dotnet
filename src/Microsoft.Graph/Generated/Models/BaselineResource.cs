@@ -85,6 +85,12 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("resourceType", value); }
         }
 #endif
+        /// <summary>The processing framework for this resource. A missing value or 0 identifies a DSC-based resource; 1 identifies a V2-framework resource. Set this property to 1 for resources that require the V2 framework.</summary>
+        public int? ResourceVersion
+        {
+            get { return BackingStore?.Get<int?>("resourceVersion"); }
+            set { BackingStore?.Set("resourceVersion", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Microsoft.Graph.Beta.Models.BaselineResource"/> and sets the default values.
         /// </summary>
@@ -115,6 +121,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "@odata.type", n => { OdataType = n.GetStringValue(); } },
                 { "properties", n => { Properties = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.OpenComplexDictionaryType>(global::Microsoft.Graph.Beta.Models.OpenComplexDictionaryType.CreateFromDiscriminatorValue); } },
                 { "resourceType", n => { ResourceType = n.GetStringValue(); } },
+                { "resourceVersion", n => { ResourceVersion = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -128,6 +135,7 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteStringValue("@odata.type", OdataType);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.OpenComplexDictionaryType>("properties", Properties);
             writer.WriteStringValue("resourceType", ResourceType);
+            writer.WriteIntValue("resourceVersion", ResourceVersion);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

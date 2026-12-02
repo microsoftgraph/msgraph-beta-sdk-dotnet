@@ -54,7 +54,8 @@ namespace Microsoft.Graph.Beta.DeviceManagement.VirtualEndpoint.ProvisioningPoli
         {
         }
         /// <summary>
-        /// Get userProfileSnapshots from deviceManagement
+        /// List all snapshots for a cloudPCUserSettingsPersistenceDetail resource through the userProfileSnapshots navigation property.
+        /// Find more info here <see href="https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-list-userprofilesnapshots?view=graph-rest-beta" />
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.CloudPcUserProfileSnapshotCollectionResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -102,7 +103,7 @@ namespace Microsoft.Graph.Beta.DeviceManagement.VirtualEndpoint.ProvisioningPoli
             return await RequestAdapter.SendAsync<global::Microsoft.Graph.Beta.Models.CloudPcUserProfileSnapshot>(requestInfo, global::Microsoft.Graph.Beta.Models.CloudPcUserProfileSnapshot.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get userProfileSnapshots from deviceManagement
+        /// List all snapshots for a cloudPCUserSettingsPersistenceDetail resource through the userProfileSnapshots navigation property.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -152,7 +153,7 @@ namespace Microsoft.Graph.Beta.DeviceManagement.VirtualEndpoint.ProvisioningPoli
             return new global::Microsoft.Graph.Beta.DeviceManagement.VirtualEndpoint.ProvisioningPolicies.Item.Assignments.Item.UserSettingsPersistenceDetail.UserProfileSnapshots.UserProfileSnapshotsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get userProfileSnapshots from deviceManagement
+        /// List all snapshots for a cloudPCUserSettingsPersistenceDetail resource through the userProfileSnapshots navigation property.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class UserProfileSnapshotsRequestBuilderGetQueryParameters 

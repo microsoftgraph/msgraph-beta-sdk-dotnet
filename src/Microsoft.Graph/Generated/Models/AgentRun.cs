@@ -85,22 +85,6 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<DateTimeOffset?>("lastModifiedDateTime"); }
             set { BackingStore?.Set("lastModifiedDateTime", value); }
         }
-        /// <summary>Read-only investigation messages contained by this run; id maps backend messageId. Supports collection and keyed reads. Message creation is not supported. Collection overflow requires an @odata.nextLink preserving tenant, caller, parent and query context; this schema requirement does not attest runtime implementation.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<global::Microsoft.Graph.Beta.Models.InvestigationMessage>? Messages
-        {
-            get { return BackingStore?.Get<List<global::Microsoft.Graph.Beta.Models.InvestigationMessage>?>("messages"); }
-            set { BackingStore?.Set("messages", value); }
-        }
-#nullable restore
-#else
-        public List<global::Microsoft.Graph.Beta.Models.InvestigationMessage> Messages
-        {
-            get { return BackingStore?.Get<List<global::Microsoft.Graph.Beta.Models.InvestigationMessage>>("messages"); }
-            set { BackingStore?.Set("messages", value); }
-        }
-#endif
         /// <summary>The UTC start timestamp, in ISO 8601 format. Currently reflects creation time, not a distinct execution-start measurement. Read-only.</summary>
         public DateTimeOffset? StartedDateTime
         {
@@ -154,7 +138,6 @@ namespace Microsoft.Graph.Beta.Models
                 { "failureInfo", n => { FailureInfo = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.AgentRunFailureInfo>(global::Microsoft.Graph.Beta.Models.AgentRunFailureInfo.CreateFromDiscriminatorValue); } },
                 { "initiatedBy", n => { InitiatedBy = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.InvestigationIdentitySet>(global::Microsoft.Graph.Beta.Models.InvestigationIdentitySet.CreateFromDiscriminatorValue); } },
                 { "lastModifiedDateTime", n => { LastModifiedDateTime = n.GetDateTimeOffsetValue(); } },
-                { "messages", n => { Messages = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.InvestigationMessage>(global::Microsoft.Graph.Beta.Models.InvestigationMessage.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "startedDateTime", n => { StartedDateTime = n.GetDateTimeOffsetValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.LongRunningOperationStatus>(); } },
                 { "statusDetail", n => { StatusDetail = n.GetStringValue(); } },
@@ -169,7 +152,6 @@ namespace Microsoft.Graph.Beta.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.AgentInfo>("agent", Agent);
-            writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.InvestigationMessage>("messages", Messages);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.LongRunningOperationStatus>("status", Status);
         }
     }

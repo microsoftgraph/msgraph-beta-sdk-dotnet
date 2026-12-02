@@ -92,6 +92,7 @@ namespace Microsoft.Graph.Beta.Models.Networkaccess
                 "#microsoft.graph.networkaccess.forwardingPolicy" => new global::Microsoft.Graph.Beta.Models.Networkaccess.ForwardingPolicy(),
                 "#microsoft.graph.networkaccess.threatIntelligencePolicy" => new global::Microsoft.Graph.Beta.Models.Networkaccess.ThreatIntelligencePolicy(),
                 "#microsoft.graph.networkaccess.tlsInspectionPolicy" => new global::Microsoft.Graph.Beta.Models.Networkaccess.TlsInspectionPolicy(),
+                "#microsoft.graph.networkaccess.webFilteringPolicy" => new global::Microsoft.Graph.Beta.Models.Networkaccess.WebFilteringPolicy(),
                 _ => new global::Microsoft.Graph.Beta.Models.Networkaccess.Policy(),
             };
         }

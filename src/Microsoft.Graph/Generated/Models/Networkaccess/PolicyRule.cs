@@ -50,6 +50,7 @@ namespace Microsoft.Graph.Beta.Models.Networkaccess
                 "#microsoft.graph.networkaccess.tlsInspectionRule" => new global::Microsoft.Graph.Beta.Models.Networkaccess.TlsInspectionRule(),
                 "#microsoft.graph.networkaccess.urlDestinationFilteringRule" => new global::Microsoft.Graph.Beta.Models.Networkaccess.UrlDestinationFilteringRule(),
                 "#microsoft.graph.networkaccess.webCategoryFilteringRule" => new global::Microsoft.Graph.Beta.Models.Networkaccess.WebCategoryFilteringRule(),
+                "#microsoft.graph.networkaccess.webFilteringRule" => new global::Microsoft.Graph.Beta.Models.Networkaccess.WebFilteringRule(),
                 _ => new global::Microsoft.Graph.Beta.Models.Networkaccess.PolicyRule(),
             };
         }

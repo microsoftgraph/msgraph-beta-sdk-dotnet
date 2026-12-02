@@ -44,5 +44,9 @@ namespace Microsoft.Graph.Beta.Models
         #pragma warning disable CS1591
         RiskRemediation,
         #pragma warning restore CS1591
+        [EnumMember(Value = "verifiedID")]
+        #pragma warning disable CS1591
+        VerifiedID,
+        #pragma warning restore CS1591
     }
 }

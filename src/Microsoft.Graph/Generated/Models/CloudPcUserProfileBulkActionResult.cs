@@ -21,7 +21,7 @@ namespace Microsoft.Graph.Beta.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The failedCount property</summary>
+        /// <summary>Indicates the number of input IDs that the backend service rejected during input validation, which prevented the corresponding operations from starting. Read-only.</summary>
         public int? FailedCount
         {
             get { return BackingStore?.Get<int?>("failedCount"); }
@@ -43,7 +43,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("@odata.type", value); }
         }
 #endif
-        /// <summary>The totalCount property</summary>
+        /// <summary>Indicates the total number of distinct input IDs the service attempted to act on. Read-Only.</summary>
         public int? TotalCount
         {
             get { return BackingStore?.Get<int?>("totalCount"); }

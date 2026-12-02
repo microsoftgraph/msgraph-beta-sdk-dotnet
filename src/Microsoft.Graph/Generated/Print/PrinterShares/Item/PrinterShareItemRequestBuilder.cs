@@ -6,6 +6,7 @@ using Microsoft.Graph.Beta.Print.PrinterShares.Item.AllowedGroups;
 using Microsoft.Graph.Beta.Print.PrinterShares.Item.AllowedUsers;
 using Microsoft.Graph.Beta.Print.PrinterShares.Item.Jobs;
 using Microsoft.Graph.Beta.Print.PrinterShares.Item.Printer;
+using Microsoft.Graph.Beta.Print.PrinterShares.Item.PullPrintPrinter;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
@@ -45,6 +46,12 @@ namespace Microsoft.Graph.Beta.Print.PrinterShares.Item
         public global::Microsoft.Graph.Beta.Print.PrinterShares.Item.Printer.PrinterRequestBuilder Printer
         {
             get => new global::Microsoft.Graph.Beta.Print.PrinterShares.Item.Printer.PrinterRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Provides operations to manage the pullPrintPrinter property of the microsoft.graph.printerShare entity.</summary>
+        [Obsolete("The printerShares navigation property is deprecated and will stop returning data on July 31, 2023. Please use the shares navigation property instead of this. as of 2023-06/Tasks_And_Plans on 2023-06-13 and will be removed 2023-07-31")]
+        public global::Microsoft.Graph.Beta.Print.PrinterShares.Item.PullPrintPrinter.PullPrintPrinterRequestBuilder PullPrintPrinter
+        {
+            get => new global::Microsoft.Graph.Beta.Print.PrinterShares.Item.PullPrintPrinter.PullPrintPrinterRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Microsoft.Graph.Beta.Print.PrinterShares.Item.PrinterShareItemRequestBuilder"/> and sets the default values.

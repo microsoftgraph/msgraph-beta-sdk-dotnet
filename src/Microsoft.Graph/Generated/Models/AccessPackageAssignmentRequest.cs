@@ -228,6 +228,22 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("requestType", value); }
         }
 #endif
+        /// <summary>Risk analysis results grouped by resource role for this request. Inclusion depends on the caller and read operation. Read-only. Not nullable when included.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Microsoft.Graph.Beta.Models.ResourceRoleRiskAnalysisResult>? ResourceRoleRiskAnalysisResults
+        {
+            get { return BackingStore?.Get<List<global::Microsoft.Graph.Beta.Models.ResourceRoleRiskAnalysisResult>?>("resourceRoleRiskAnalysisResults"); }
+            set { BackingStore?.Set("resourceRoleRiskAnalysisResults", value); }
+        }
+#nullable restore
+#else
+        public List<global::Microsoft.Graph.Beta.Models.ResourceRoleRiskAnalysisResult> ResourceRoleRiskAnalysisResults
+        {
+            get { return BackingStore?.Get<List<global::Microsoft.Graph.Beta.Models.ResourceRoleRiskAnalysisResult>>("resourceRoleRiskAnalysisResults"); }
+            set { BackingStore?.Set("resourceRoleRiskAnalysisResults", value); }
+        }
+#endif
         /// <summary>The range of dates that access is to be assigned to the requestor. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -294,6 +310,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "requestStatus", n => { RequestStatus = n.GetStringValue(); } },
                 { "requestType", n => { RequestType = n.GetStringValue(); } },
                 { "requestor", n => { Requestor = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.AccessPackageSubject>(global::Microsoft.Graph.Beta.Models.AccessPackageSubject.CreateFromDiscriminatorValue); } },
+                { "resourceRoleRiskAnalysisResults", n => { ResourceRoleRiskAnalysisResults = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ResourceRoleRiskAnalysisResult>(global::Microsoft.Graph.Beta.Models.ResourceRoleRiskAnalysisResult.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "schedule", n => { Schedule = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.RequestSchedule>(global::Microsoft.Graph.Beta.Models.RequestSchedule.CreateFromDiscriminatorValue); } },
                 { "verifiedCredentialsData", n => { VerifiedCredentialsData = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.VerifiedCredentialData>(global::Microsoft.Graph.Beta.Models.VerifiedCredentialData.CreateFromDiscriminatorValue)?.AsList(); } },
             };
@@ -322,6 +339,7 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteStringValue("requestState", RequestState);
             writer.WriteStringValue("requestStatus", RequestStatus);
             writer.WriteStringValue("requestType", RequestType);
+            writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ResourceRoleRiskAnalysisResult>("resourceRoleRiskAnalysisResults", ResourceRoleRiskAnalysisResults);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.RequestSchedule>("schedule", Schedule);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.VerifiedCredentialData>("verifiedCredentialsData", VerifiedCredentialsData);
         }

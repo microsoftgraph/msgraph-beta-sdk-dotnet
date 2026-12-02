@@ -12,7 +12,7 @@ namespace Microsoft.Graph.Beta.Models
     public partial class AgentIdentity : global::Microsoft.Graph.Beta.Models.ServicePrincipal, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>The appId of the agent identity blueprint that defines the configuration for this agent identity.</summary>
+        /// <summary>The appId of the agent identity blueprint that defines the configuration for this agent identity. For a CIMD-backed identity, this value is derived from the CIMD URL; creating the identity doesn&apos;t create a separate agent identity blueprint object.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AgentIdentityBlueprintId
@@ -26,6 +26,22 @@ namespace Microsoft.Graph.Beta.Models
         {
             get { return BackingStore?.Get<string>("agentIdentityBlueprintId"); }
             set { BackingStore?.Set("agentIdentityBlueprintId", value); }
+        }
+#endif
+        /// <summary>The canonical HTTPS URL of the client ID metadata document (CIMD) that identifies this agent identity. Set when creating a CIMD-backed agent identity; can&apos;t be changed afterward. The URL must be absolute, include a host and a path with no . or .. segments, and contain no user information, query, or fragment. An explicit port is allowed and preserved; URLs that differ only by an explicit port are distinct. Microsoft Entra ID validates and canonicalizes the URL but doesn&apos;t retrieve the document. Supports $filter (eq) with $count=true and the ConsistencyLevel header set to eventual.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ClientIdMetadataDocumentUrl
+        {
+            get { return BackingStore?.Get<string?>("clientIdMetadataDocumentUrl"); }
+            set { BackingStore?.Set("clientIdMetadataDocumentUrl", value); }
+        }
+#nullable restore
+#else
+        public string ClientIdMetadataDocumentUrl
+        {
+            get { return BackingStore?.Get<string>("clientIdMetadataDocumentUrl"); }
+            set { BackingStore?.Set("clientIdMetadataDocumentUrl", value); }
         }
 #endif
         /// <summary>The effective communication configuration for this agent identity. Represents the agent identity-level override that resolves on top of the configuration inherited from the agent identity blueprint.</summary>
@@ -49,6 +65,12 @@ namespace Microsoft.Graph.Beta.Models
         {
             get { return BackingStore?.Get<DateTimeOffset?>("createdDateTime"); }
             set { BackingStore?.Set("createdDateTime", value); }
+        }
+        /// <summary>true if this agent identity is backed by a client ID metadata document (CIMD); otherwise, false. Read-only. Not nullable. If the service returns null, Microsoft Graph returns false. Supports $filter (eq) with $count=true and the ConsistencyLevel header set to eventual.</summary>
+        public bool? HasClientIdMetadataDocument
+        {
+            get { return BackingStore?.Get<bool?>("hasClientIdMetadataDocument"); }
+            set { BackingStore?.Set("hasClientIdMetadataDocument", value); }
         }
         /// <summary>Application role assignments that this agent identity inherits from its parent Agent Identity Blueprint service principal. Read-only. Nullable.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -82,19 +104,25 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("inheritedOauth2PermissionGrants", value); }
         }
 #endif
-        /// <summary>The lifecyclePolicyComplianceState property</summary>
+        /// <summary>The instanceMode property</summary>
+        public global::Microsoft.Graph.Beta.Models.InstanceMode? InstanceMode
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.InstanceMode?>("instanceMode"); }
+            set { BackingStore?.Set("instanceMode", value); }
+        }
+        /// <summary>The current lifecycle policy compliance state of the agent identity. Read-only. Returned only on $select.</summary>
         public global::Microsoft.Graph.Beta.Models.LifecyclePolicyComplianceState? LifecyclePolicyComplianceState
         {
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.LifecyclePolicyComplianceState?>("lifecyclePolicyComplianceState"); }
             set { BackingStore?.Set("lifecyclePolicyComplianceState", value); }
         }
-        /// <summary>The lifecyclePolicyComplianceStateLastModifiedDateTime property</summary>
+        /// <summary>The date and time when the lifecycle policy compliance state was last updated. Read-only. Returned only on $select.</summary>
         public DateTimeOffset? LifecyclePolicyComplianceStateLastModifiedDateTime
         {
             get { return BackingStore?.Get<DateTimeOffset?>("lifecyclePolicyComplianceStateLastModifiedDateTime"); }
             set { BackingStore?.Set("lifecyclePolicyComplianceStateLastModifiedDateTime", value); }
         }
-        /// <summary>The lifecyclePolicyComplianceStateReason property</summary>
+        /// <summary>The reason for the current lifecycle policy compliance state. Read-only. Returned only on $select.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LifecyclePolicyComplianceStateReason
@@ -110,7 +138,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("lifecyclePolicyComplianceStateReason", value); }
         }
 #endif
-        /// <summary>The lifecyclePolicyNonComplianceDisablementDateTime property</summary>
+        /// <summary>The date and time when the agent identity was disabled because it was noncompliant with a lifecycle policy. Nullable. Read-only. Returned only on $select.</summary>
         public DateTimeOffset? LifecyclePolicyNonComplianceDisablementDateTime
         {
             get { return BackingStore?.Get<DateTimeOffset?>("lifecyclePolicyNonComplianceDisablementDateTime"); }
@@ -174,10 +202,13 @@ namespace Microsoft.Graph.Beta.Models
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
                 { "agentIdentityBlueprintId", n => { AgentIdentityBlueprintId = n.GetStringValue(); } },
+                { "clientIdMetadataDocumentUrl", n => { ClientIdMetadataDocumentUrl = n.GetStringValue(); } },
                 { "communicationConfiguration", n => { CommunicationConfiguration = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.AgentCommunicationConfiguration>(global::Microsoft.Graph.Beta.Models.AgentCommunicationConfiguration.CreateFromDiscriminatorValue); } },
                 { "createdDateTime", n => { CreatedDateTime = n.GetDateTimeOffsetValue(); } },
+                { "hasClientIdMetadataDocument", n => { HasClientIdMetadataDocument = n.GetBoolValue(); } },
                 { "inheritedAppRoleAssignments", n => { InheritedAppRoleAssignments = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.AppRoleAssignment>(global::Microsoft.Graph.Beta.Models.AppRoleAssignment.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "inheritedOauth2PermissionGrants", n => { InheritedOauth2PermissionGrants = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.OAuth2PermissionGrant>(global::Microsoft.Graph.Beta.Models.OAuth2PermissionGrant.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "instanceMode", n => { InstanceMode = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.InstanceMode>(); } },
                 { "lifecyclePolicyComplianceState", n => { LifecyclePolicyComplianceState = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.LifecyclePolicyComplianceState>(); } },
                 { "lifecyclePolicyComplianceStateLastModifiedDateTime", n => { LifecyclePolicyComplianceStateLastModifiedDateTime = n.GetDateTimeOffsetValue(); } },
                 { "lifecyclePolicyComplianceStateReason", n => { LifecyclePolicyComplianceStateReason = n.GetStringValue(); } },
@@ -195,10 +226,12 @@ namespace Microsoft.Graph.Beta.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
             writer.WriteStringValue("agentIdentityBlueprintId", AgentIdentityBlueprintId);
+            writer.WriteStringValue("clientIdMetadataDocumentUrl", ClientIdMetadataDocumentUrl);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.AgentCommunicationConfiguration>("communicationConfiguration", CommunicationConfiguration);
             writer.WriteDateTimeOffsetValue("createdDateTime", CreatedDateTime);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.AppRoleAssignment>("inheritedAppRoleAssignments", InheritedAppRoleAssignments);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.OAuth2PermissionGrant>("inheritedOauth2PermissionGrants", InheritedOauth2PermissionGrants);
+            writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.InstanceMode>("instanceMode", InstanceMode);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.LifecyclePolicyComplianceState>("lifecyclePolicyComplianceState", LifecyclePolicyComplianceState);
             writer.WriteDateTimeOffsetValue("lifecyclePolicyComplianceStateLastModifiedDateTime", LifecyclePolicyComplianceStateLastModifiedDateTime);
             writer.WriteStringValue("lifecyclePolicyComplianceStateReason", LifecyclePolicyComplianceStateReason);

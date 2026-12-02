@@ -36,7 +36,8 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.Configuration.GetFederatedId
         {
         }
         /// <summary>
-        /// Invoke function getFederatedIdentityCredentialSubject
+        /// Compute the federated identity credential subject for a candidate application. This function is side-effect-free. It doesn&apos;t set the configured application ID, activate privileged reads, or persist or enumerate applications. Configure the application&apos;s federated identity credential with the returned subject, then update privilegedReadSetting.appId separately to activate it.
+        /// Find more info here <see href="https://learn.microsoft.com/graph/api/resourcepolicyconfiguration-getfederatedidentitycredentialsubject?view=graph-rest-beta" />
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Admin.ResourcePolicy.Configuration.GetFederatedIdentityCredentialSubjectWithAppId.GetFederatedIdentityCredentialSubjectWithAppIdGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +60,8 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.Configuration.GetFederatedId
             return await RequestAdapter.SendAsync<global::Microsoft.Graph.Beta.Admin.ResourcePolicy.Configuration.GetFederatedIdentityCredentialSubjectWithAppId.GetFederatedIdentityCredentialSubjectWithAppIdGetResponse>(requestInfo, global::Microsoft.Graph.Beta.Admin.ResourcePolicy.Configuration.GetFederatedIdentityCredentialSubjectWithAppId.GetFederatedIdentityCredentialSubjectWithAppIdGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Invoke function getFederatedIdentityCredentialSubject
+        /// Compute the federated identity credential subject for a candidate application. This function is side-effect-free. It doesn&apos;t set the configured application ID, activate privileged reads, or persist or enumerate applications. Configure the application&apos;s federated identity credential with the returned subject, then update privilegedReadSetting.appId separately to activate it.
+        /// Find more info here <see href="https://learn.microsoft.com/graph/api/resourcepolicyconfiguration-getfederatedidentitycredentialsubject?view=graph-rest-beta" />
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Admin.ResourcePolicy.Configuration.GetFederatedIdentityCredentialSubjectWithAppId.GetFederatedIdentityCredentialSubjectWithAppIdResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -83,7 +85,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.Configuration.GetFederatedId
             return await RequestAdapter.SendAsync<global::Microsoft.Graph.Beta.Admin.ResourcePolicy.Configuration.GetFederatedIdentityCredentialSubjectWithAppId.GetFederatedIdentityCredentialSubjectWithAppIdResponse>(requestInfo, global::Microsoft.Graph.Beta.Admin.ResourcePolicy.Configuration.GetFederatedIdentityCredentialSubjectWithAppId.GetFederatedIdentityCredentialSubjectWithAppIdResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Invoke function getFederatedIdentityCredentialSubject
+        /// Compute the federated identity credential subject for a candidate application. This function is side-effect-free. It doesn&apos;t set the configured application ID, activate privileged reads, or persist or enumerate applications. Configure the application&apos;s federated identity credential with the returned subject, then update privilegedReadSetting.appId separately to activate it.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
