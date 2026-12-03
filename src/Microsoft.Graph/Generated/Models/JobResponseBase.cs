@@ -121,6 +121,7 @@ namespace Microsoft.Graph.Beta.Models
             var mappingValue = parseNode.GetChildNode("@odata.type")?.GetStringValue();
             return mappingValue switch
             {
+                "#microsoft.graph.classificationGradingJobResponse" => new global::Microsoft.Graph.Beta.Models.ClassificationGradingJobResponse(),
                 "#microsoft.graph.classificationJobResponse" => new global::Microsoft.Graph.Beta.Models.ClassificationJobResponse(),
                 "#microsoft.graph.dlpEvaluatePoliciesJobResponse" => new global::Microsoft.Graph.Beta.Models.DlpEvaluatePoliciesJobResponse(),
                 "#microsoft.graph.evaluateLabelJobResponse" => new global::Microsoft.Graph.Beta.Models.EvaluateLabelJobResponse(),

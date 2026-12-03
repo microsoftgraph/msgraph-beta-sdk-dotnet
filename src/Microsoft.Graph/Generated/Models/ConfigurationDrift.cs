@@ -98,6 +98,12 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("resourceType", value); }
         }
 #endif
+        /// <summary>The processing framework for the baseline resource. A missing value or 0 identifies a DSC-based resource; 1 identifies a V2-framework resource.</summary>
+        public int? ResourceVersion
+        {
+            get { return BackingStore?.Get<int?>("resourceVersion"); }
+            set { BackingStore?.Set("resourceVersion", value); }
+        }
         /// <summary>The status property</summary>
         public global::Microsoft.Graph.Beta.Models.DriftStatus? Status
         {
@@ -144,6 +150,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "monitorId", n => { MonitorId = n.GetStringValue(); } },
                 { "resourceInstanceIdentifier", n => { ResourceInstanceIdentifier = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.OpenComplexDictionaryType>(global::Microsoft.Graph.Beta.Models.OpenComplexDictionaryType.CreateFromDiscriminatorValue); } },
                 { "resourceType", n => { ResourceType = n.GetStringValue(); } },
+                { "resourceVersion", n => { ResourceVersion = n.GetIntValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.DriftStatus>(); } },
                 { "tenantId", n => { TenantId = n.GetStringValue(); } },
             };

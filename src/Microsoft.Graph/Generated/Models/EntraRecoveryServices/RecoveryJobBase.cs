@@ -40,6 +40,12 @@ namespace Microsoft.Graph.Beta.Models.EntraRecoveryServices
             get { return BackingStore?.Get<DateTimeOffset?>("jobStartDateTime"); }
             set { BackingStore?.Set("jobStartDateTime", value); }
         }
+        /// <summary>The servicePlan property</summary>
+        public global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.SnapshotTier? ServicePlan
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.SnapshotTier?>("servicePlan"); }
+            set { BackingStore?.Set("servicePlan", value); }
+        }
         /// <summary>The status property</summary>
         public global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryStatus? Status
         {
@@ -91,6 +97,7 @@ namespace Microsoft.Graph.Beta.Models.EntraRecoveryServices
                 { "filteringCriteria", n => { FilteringCriteria = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryJobFilteringCriteriaBase>(global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryJobFilteringCriteriaBase.CreateFromDiscriminatorValue); } },
                 { "jobCompletionDateTime", n => { JobCompletionDateTime = n.GetDateTimeOffsetValue(); } },
                 { "jobStartDateTime", n => { JobStartDateTime = n.GetDateTimeOffsetValue(); } },
+                { "servicePlan", n => { ServicePlan = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.SnapshotTier>(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryStatus>(); } },
                 { "targetStateDateTime", n => { TargetStateDateTime = n.GetDateTimeOffsetValue(); } },
                 { "totalChangedLinksCalculated", n => { TotalChangedLinksCalculated = n.GetIntValue(); } },
@@ -108,6 +115,7 @@ namespace Microsoft.Graph.Beta.Models.EntraRecoveryServices
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryJobFilteringCriteriaBase>("filteringCriteria", FilteringCriteria);
             writer.WriteDateTimeOffsetValue("jobCompletionDateTime", JobCompletionDateTime);
             writer.WriteDateTimeOffsetValue("jobStartDateTime", JobStartDateTime);
+            writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.SnapshotTier>("servicePlan", ServicePlan);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryStatus>("status", Status);
             writer.WriteDateTimeOffsetValue("targetStateDateTime", TargetStateDateTime);
             writer.WriteIntValue("totalChangedLinksCalculated", TotalChangedLinksCalculated);

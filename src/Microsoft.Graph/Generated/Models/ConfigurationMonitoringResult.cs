@@ -18,6 +18,12 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<int?>("driftsCount"); }
             set { BackingStore?.Set("driftsCount", value); }
         }
+        /// <summary>The number of drifts fixed during a monitor run. Read-only.</summary>
+        public int? DriftsFixed
+        {
+            get { return BackingStore?.Get<int?>("driftsFixed"); }
+            set { BackingStore?.Set("driftsFixed", value); }
+        }
         /// <summary>All the error details that prevent the monitor from running successfully. The error details are a contained entity. Requires $select to retrieve.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -103,6 +109,7 @@ namespace Microsoft.Graph.Beta.Models
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
                 { "driftsCount", n => { DriftsCount = n.GetIntValue(); } },
+                { "driftsFixed", n => { DriftsFixed = n.GetIntValue(); } },
                 { "errorDetails", n => { ErrorDetails = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ErrorDetail>(global::Microsoft.Graph.Beta.Models.ErrorDetail.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "monitorId", n => { MonitorId = n.GetStringValue(); } },
                 { "runCompletionDateTime", n => { RunCompletionDateTime = n.GetDateTimeOffsetValue(); } },

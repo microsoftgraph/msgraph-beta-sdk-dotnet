@@ -2,7 +2,6 @@
 #pragma warning disable CS0618
 using Microsoft.Graph.Beta.Models.ODataErrors;
 using Microsoft.Graph.Beta.Models;
-using Microsoft.Graph.Beta.Security.AgenticSecurity.Sessions.Item.AgentRuns.Item.Messages;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
@@ -19,11 +18,6 @@ namespace Microsoft.Graph.Beta.Security.AgenticSecurity.Sessions.Item.AgentRuns.
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AgentRunItemRequestBuilder : BaseRequestBuilder
     {
-        /// <summary>Provides operations to manage the messages property of the microsoft.graph.agentRun entity.</summary>
-        public global::Microsoft.Graph.Beta.Security.AgenticSecurity.Sessions.Item.AgentRuns.Item.Messages.MessagesRequestBuilder Messages
-        {
-            get => new global::Microsoft.Graph.Beta.Security.AgenticSecurity.Sessions.Item.AgentRuns.Item.Messages.MessagesRequestBuilder(PathParameters, RequestAdapter);
-        }
         /// <summary>
         /// Instantiates a new <see cref="global::Microsoft.Graph.Beta.Security.AgenticSecurity.Sessions.Item.AgentRuns.Item.AgentRunItemRequestBuilder"/> and sets the default values.
         /// </summary>

@@ -25,5 +25,8 @@ namespace Microsoft.Graph.Beta.Models
         /// <summary>Evolvable enumeration sentinel value. Do not use.</summary>
         [EnumMember(Value = "unknownFutureValue")]
         UnknownFutureValue,
+        /// <summary>Indicates Android Wi-Fi Security Type is set to WPA3-Enterprise 192-bit mode. Must use AndroidWorkProfileEnterpriseWifiConfiguration type to configure enterprise options.</summary>
+        [EnumMember(Value = "wpa3Enterprise192Bit")]
+        Wpa3Enterprise192Bit,
     }
 }

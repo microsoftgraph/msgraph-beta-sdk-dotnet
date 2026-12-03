@@ -17,5 +17,8 @@ namespace Microsoft.Graph.Beta.Models
         /// <summary>This will help in making this enum evolable and adding more values in the future-</summary>
         [EnumMember(Value = "unknownFutureValue")]
         UnknownFutureValue,
+        /// <summary>Represents a Microsoft Entra directory role that is assigned to the application&apos;s service principal in the governed tenant. The permission id is the Entra role template id.</summary>
+        [EnumMember(Value = "entraRole")]
+        EntraRole,
     }
 }

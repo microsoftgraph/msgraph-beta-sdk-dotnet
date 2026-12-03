@@ -378,6 +378,12 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<bool?>("isHardDeleteProtectionEnabled"); }
             set { BackingStore?.Set("isHardDeleteProtectionEnabled", value); }
         }
+        /// <summary>Specifies whether an agentIdentityBlueprint supports a single agent identity per tenant without an agent identity blueprint principal. Defaults to false. Immutable after creation, whether set to true or false. Not nullable. Supports $filter (eq) with the ConsistencyLevel: eventual header and $count=true.</summary>
+        public bool? IsSingleInstance
+        {
+            get { return BackingStore?.Get<bool?>("isSingleInstance"); }
+            set { BackingStore?.Set("isSingleInstance", value); }
+        }
         /// <summary>The collection of key credentials associated with the application. Not nullable. Supports $filter (eq, not, ge, le).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -656,7 +662,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("signInAudience", value); }
         }
 #endif
-        /// <summary>The signInAudienceRestrictions property</summary>
+        /// <summary>Specifies restrictions on the supported account types where signInAudience is AzureADMultipleOrgs. The value type determines the restrictions that can be applied:unrestrictedAudience: There are no additional restrictions on the supported account types allowed by signInAudience.allowedTenantsAudience: The application can only be used in the specified Entra tenants. Only supported when signInAudience is AzureADMultipleOrgs. Default is a value of type unrestrictedAudience. Requires $select to retrieve.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Microsoft.Graph.Beta.Models.SignInAudienceRestrictionsBase? SignInAudienceRestrictions
@@ -878,6 +884,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "isDisabled", n => { IsDisabled = n.GetBoolValue(); } },
                 { "isFallbackPublicClient", n => { IsFallbackPublicClient = n.GetBoolValue(); } },
                 { "isHardDeleteProtectionEnabled", n => { IsHardDeleteProtectionEnabled = n.GetBoolValue(); } },
+                { "isSingleInstance", n => { IsSingleInstance = n.GetBoolValue(); } },
                 { "keyCredentials", n => { KeyCredentials = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.KeyCredential>(global::Microsoft.Graph.Beta.Models.KeyCredential.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "logo", n => { Logo = n.GetByteArrayValue(); } },
                 { "managerApplications", n => { ManagerApplications = n.GetCollectionOfPrimitiveValues<Guid?>()?.AsList(); } },
@@ -943,6 +950,7 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteBoolValue("isDisabled", IsDisabled);
             writer.WriteBoolValue("isFallbackPublicClient", IsFallbackPublicClient);
             writer.WriteBoolValue("isHardDeleteProtectionEnabled", IsHardDeleteProtectionEnabled);
+            writer.WriteBoolValue("isSingleInstance", IsSingleInstance);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.KeyCredential>("keyCredentials", KeyCredentials);
             writer.WriteByteArrayValue("logo", Logo);
             writer.WriteCollectionOfPrimitiveValues<Guid?>("managerApplications", ManagerApplications);

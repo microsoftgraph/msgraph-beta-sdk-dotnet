@@ -35,5 +35,45 @@ namespace Microsoft.Graph.Beta.Models
         #pragma warning disable CS1591
         UnknownFutureValue,
         #pragma warning restore CS1591
+        [EnumMember(Value = "defenderTriageAlertId")]
+        #pragma warning disable CS1591
+        DefenderTriageAlertId,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "entraUserId")]
+        #pragma warning disable CS1591
+        EntraUserId,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "target")]
+        #pragma warning disable CS1591
+        Target,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "targetExclusions")]
+        #pragma warning disable CS1591
+        TargetExclusions,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "breakGlassExclusions")]
+        #pragma warning disable CS1591
+        BreakGlassExclusions,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "attackCategory")]
+        #pragma warning disable CS1591
+        AttackCategory,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "actionApproval")]
+        #pragma warning disable CS1591
+        ActionApproval,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "codeAnalysis")]
+        #pragma warning disable CS1591
+        CodeAnalysis,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "authentication")]
+        #pragma warning disable CS1591
+        Authentication,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "customHeader")]
+        #pragma warning disable CS1591
+        CustomHeader,
+        #pragma warning restore CS1591
     }
 }

@@ -35,7 +35,8 @@ namespace Microsoft.Graph.Beta.DeviceManagement.VirtualEndpoint.ProvisioningPoli
         {
         }
         /// <summary>
-        /// Invoke action bulkCreateUserProfileSnapshot
+        /// Trigger a manual snapshot for selected user settings persistence profiles as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. The created snapshots have snapshotType set to manual.
+        /// Find more info here <see href="https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-bulkcreateuserprofilesnapshot?view=graph-rest-beta" />
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.CloudPcUserProfileBulkActionResult"/></returns>
         /// <param name="body">The request body</param>
@@ -60,7 +61,7 @@ namespace Microsoft.Graph.Beta.DeviceManagement.VirtualEndpoint.ProvisioningPoli
             return await RequestAdapter.SendAsync<global::Microsoft.Graph.Beta.Models.CloudPcUserProfileBulkActionResult>(requestInfo, global::Microsoft.Graph.Beta.Models.CloudPcUserProfileBulkActionResult.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Invoke action bulkCreateUserProfileSnapshot
+        /// Trigger a manual snapshot for selected user settings persistence profiles as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. The created snapshots have snapshotType set to manual.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

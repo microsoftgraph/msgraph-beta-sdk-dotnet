@@ -22,6 +22,38 @@ namespace Microsoft.Graph.Beta.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>The data platform entity used to source the property.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DataSourceEntity
+        {
+            get { return BackingStore?.Get<string?>("dataSourceEntity"); }
+            set { BackingStore?.Set("dataSourceEntity", value); }
+        }
+#nullable restore
+#else
+        public string DataSourceEntity
+        {
+            get { return BackingStore?.Get<string>("dataSourceEntity"); }
+            set { BackingStore?.Set("dataSourceEntity", value); }
+        }
+#endif
+        /// <summary>The data platform property or expression used to source the property.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DataSourceProperty
+        {
+            get { return BackingStore?.Get<string?>("dataSourceProperty"); }
+            set { BackingStore?.Set("dataSourceProperty", value); }
+        }
+#nullable restore
+#else
+        public string DataSourceProperty
+        {
+            get { return BackingStore?.Get<string>("dataSourceProperty"); }
+            set { BackingStore?.Set("dataSourceProperty", value); }
+        }
+#endif
         /// <summary>The data type of the property.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -156,6 +188,8 @@ namespace Microsoft.Graph.Beta.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "dataSourceEntity", n => { DataSourceEntity = n.GetStringValue(); } },
+                { "dataSourceProperty", n => { DataSourceProperty = n.GetStringValue(); } },
                 { "dataType", n => { DataType = n.GetStringValue(); } },
                 { "evaluationSource", n => { EvaluationSource = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.AssignmentFilterPropertyEvaluationSource>(); } },
                 { "isCollection", n => { IsCollection = n.GetBoolValue(); } },

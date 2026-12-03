@@ -69,7 +69,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.DeletedItems
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get deletedItems from admin
+        /// The container for deleted definitions and assignments.
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.ResourcePolicyDeletableRoot"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -136,7 +136,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.DeletedItems
             return requestInfo;
         }
         /// <summary>
-        /// Get deletedItems from admin
+        /// The container for deleted definitions and assignments.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -194,7 +194,7 @@ namespace Microsoft.Graph.Beta.Admin.ResourcePolicy.DeletedItems
         {
         }
         /// <summary>
-        /// Get deletedItems from admin
+        /// The container for deleted definitions and assignments.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class DeletedItemsRequestBuilderGetQueryParameters 

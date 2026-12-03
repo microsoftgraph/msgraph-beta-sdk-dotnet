@@ -152,12 +152,6 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("from", value); }
         }
 #endif
-        /// <summary>The hasReplies property</summary>
-        public bool? HasReplies
-        {
-            get { return BackingStore?.Get<bool?>("hasReplies"); }
-            set { BackingStore?.Set("hasReplies", value); }
-        }
         /// <summary>Content in a message hosted by Microsoft Teams - for example, images or code snippets.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -246,6 +240,22 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.ChatMessageType?>("messageType"); }
             set { BackingStore?.Set("messageType", value); }
         }
+        /// <summary>The migrationDetails property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Microsoft.Graph.Beta.Models.MigrationDetails? MigrationDetails
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.MigrationDetails?>("migrationDetails"); }
+            set { BackingStore?.Set("migrationDetails", value); }
+        }
+#nullable restore
+#else
+        public global::Microsoft.Graph.Beta.Models.MigrationDetails MigrationDetails
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.MigrationDetails>("migrationDetails"); }
+            set { BackingStore?.Set("migrationDetails", value); }
+        }
+#endif
         /// <summary>User attribution of the message when bot sends a message on behalf of a user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -407,7 +417,6 @@ namespace Microsoft.Graph.Beta.Models
                 { "etag", n => { Etag = n.GetStringValue(); } },
                 { "eventDetail", n => { EventDetail = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.EventMessageDetail>(global::Microsoft.Graph.Beta.Models.EventMessageDetail.CreateFromDiscriminatorValue); } },
                 { "from", n => { From = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.ChatMessageFromIdentitySet>(global::Microsoft.Graph.Beta.Models.ChatMessageFromIdentitySet.CreateFromDiscriminatorValue); } },
-                { "hasReplies", n => { HasReplies = n.GetBoolValue(); } },
                 { "hostedContents", n => { HostedContents = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ChatMessageHostedContent>(global::Microsoft.Graph.Beta.Models.ChatMessageHostedContent.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "importance", n => { Importance = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.ChatMessageImportance>(); } },
                 { "lastEditedDateTime", n => { LastEditedDateTime = n.GetDateTimeOffsetValue(); } },
@@ -416,6 +425,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "mentions", n => { Mentions = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ChatMessageMention>(global::Microsoft.Graph.Beta.Models.ChatMessageMention.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "messageHistory", n => { MessageHistory = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ChatMessageHistoryItem>(global::Microsoft.Graph.Beta.Models.ChatMessageHistoryItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "messageType", n => { MessageType = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.ChatMessageType>(); } },
+                { "migrationDetails", n => { MigrationDetails = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.MigrationDetails>(global::Microsoft.Graph.Beta.Models.MigrationDetails.CreateFromDiscriminatorValue); } },
                 { "onBehalfOf", n => { OnBehalfOf = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.ChatMessageFromIdentitySet>(global::Microsoft.Graph.Beta.Models.ChatMessageFromIdentitySet.CreateFromDiscriminatorValue); } },
                 { "policyViolation", n => { PolicyViolation = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.ChatMessagePolicyViolation>(global::Microsoft.Graph.Beta.Models.ChatMessagePolicyViolation.CreateFromDiscriminatorValue); } },
                 { "reactions", n => { Reactions = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ChatMessageReaction>(global::Microsoft.Graph.Beta.Models.ChatMessageReaction.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -444,7 +454,6 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteStringValue("etag", Etag);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.EventMessageDetail>("eventDetail", EventDetail);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.ChatMessageFromIdentitySet>("from", From);
-            writer.WriteBoolValue("hasReplies", HasReplies);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ChatMessageHostedContent>("hostedContents", HostedContents);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.ChatMessageImportance>("importance", Importance);
             writer.WriteDateTimeOffsetValue("lastEditedDateTime", LastEditedDateTime);
@@ -453,6 +462,7 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ChatMessageMention>("mentions", Mentions);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ChatMessageHistoryItem>("messageHistory", MessageHistory);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.ChatMessageType>("messageType", MessageType);
+            writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.MigrationDetails>("migrationDetails", MigrationDetails);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.ChatMessageFromIdentitySet>("onBehalfOf", OnBehalfOf);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.ChatMessagePolicyViolation>("policyViolation", PolicyViolation);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ChatMessageReaction>("reactions", Reactions);

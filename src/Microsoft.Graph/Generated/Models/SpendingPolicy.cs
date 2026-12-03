@@ -13,6 +13,22 @@ namespace Microsoft.Graph.Beta.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SpendingPolicy : global::Microsoft.Graph.Beta.Models.Entity, IParsable
     {
+        /// <summary>The complete provisioning target for pay-as-you-go billing. Optional at creation; omissionpreserves the existing billing behavior. A supplied object must contain all three billingcoordinates. Null, empty, and partial objects do not select defaults or clear the instrument.Applies only when the resulting billingMethods includes payAsYouGo; otherwise the coordinatesare ignored after schema validation. Required when PATCH changes stored funding fromnon-pay-as-you-go to pay-as-you-go, including combined prepaid and pay-as-you-go funding.Supplying this object does not define a partial-update or already-pay-as-you-go replacement API.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Microsoft.Graph.Beta.Models.CostManagementBillingInstrument? BillingInstrument
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.CostManagementBillingInstrument?>("billingInstrument"); }
+            set { BackingStore?.Set("billingInstrument", value); }
+        }
+#nullable restore
+#else
+        public global::Microsoft.Graph.Beta.Models.CostManagementBillingInstrument BillingInstrument
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.CostManagementBillingInstrument>("billingInstrument"); }
+            set { BackingStore?.Set("billingInstrument", value); }
+        }
+#endif
         /// <summary>How Copilot consumption is billed when more than one method may apply. This is a flags enum,so combined values such as prepaidCredits,payAsYouGo are valid.</summary>
         public global::Microsoft.Graph.Beta.Models.CostManagementBillingMethods? BillingMethods
         {
@@ -173,6 +189,7 @@ namespace Microsoft.Graph.Beta.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
+                { "billingInstrument", n => { BillingInstrument = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.CostManagementBillingInstrument>(global::Microsoft.Graph.Beta.Models.CostManagementBillingInstrument.CreateFromDiscriminatorValue); } },
                 { "billingMethods", n => { BillingMethods = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.CostManagementBillingMethods>(); } },
                 { "createdBy", n => { CreatedBy = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.IdentitySet>(global::Microsoft.Graph.Beta.Models.IdentitySet.CreateFromDiscriminatorValue); } },
                 { "createdDateTime", n => { CreatedDateTime = n.GetDateTimeOffsetValue(); } },
@@ -194,6 +211,7 @@ namespace Microsoft.Graph.Beta.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
+            writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.CostManagementBillingInstrument>("billingInstrument", BillingInstrument);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.CostManagementBillingMethods>("billingMethods", BillingMethods);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.IdentitySet>("createdBy", CreatedBy);
             writer.WriteStringValue("displayName", DisplayName);

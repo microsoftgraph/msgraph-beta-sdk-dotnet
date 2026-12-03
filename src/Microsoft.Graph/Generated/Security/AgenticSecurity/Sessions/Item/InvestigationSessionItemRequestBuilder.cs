@@ -5,7 +5,6 @@ using Microsoft.Graph.Beta.Models;
 using Microsoft.Graph.Beta.Security.AgenticSecurity.Sessions.Item.AgentRuns;
 using Microsoft.Graph.Beta.Security.AgenticSecurity.Sessions.Item.Cancel;
 using Microsoft.Graph.Beta.Security.AgenticSecurity.Sessions.Item.Inputs;
-using Microsoft.Graph.Beta.Security.AgenticSecurity.Sessions.Item.Messages;
 using Microsoft.Graph.Beta.Security.AgenticSecurity.Sessions.Item.Outputs;
 using Microsoft.Graph.Beta.Security.AgenticSecurity.Sessions.Item.PlaybookDefinition;
 using Microsoft.Kiota.Abstractions.Extensions;
@@ -38,11 +37,6 @@ namespace Microsoft.Graph.Beta.Security.AgenticSecurity.Sessions.Item
         public global::Microsoft.Graph.Beta.Security.AgenticSecurity.Sessions.Item.Inputs.InputsRequestBuilder Inputs
         {
             get => new global::Microsoft.Graph.Beta.Security.AgenticSecurity.Sessions.Item.Inputs.InputsRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>Provides operations to manage the messages property of the microsoft.graph.investigationSession entity.</summary>
-        public global::Microsoft.Graph.Beta.Security.AgenticSecurity.Sessions.Item.Messages.MessagesRequestBuilder Messages
-        {
-            get => new global::Microsoft.Graph.Beta.Security.AgenticSecurity.Sessions.Item.Messages.MessagesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Provides operations to manage the outputs property of the microsoft.graph.investigationSession entity.</summary>
         public global::Microsoft.Graph.Beta.Security.AgenticSecurity.Sessions.Item.Outputs.OutputsRequestBuilder Outputs

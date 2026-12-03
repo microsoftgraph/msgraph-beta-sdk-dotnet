@@ -56,7 +56,13 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<DateTimeOffset?>("createdDateTime"); }
             set { BackingStore?.Set("createdDateTime", value); }
         }
-        /// <summary>The printer that this printer share is related to.</summary>
+        /// <summary>Indicates whether print jobs that are sent to this printer share are held in the cloud until a user releases them at the printer.</summary>
+        public bool? HoldJobsForSecureRelease
+        {
+            get { return BackingStore?.Get<bool?>("holdJobsForSecureRelease"); }
+            set { BackingStore?.Set("holdJobsForSecureRelease", value); }
+        }
+        /// <summary>The printer associated with this printer share.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Microsoft.Graph.Beta.Models.Printer? Printer
@@ -70,6 +76,22 @@ namespace Microsoft.Graph.Beta.Models
         {
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.Printer>("printer"); }
             set { BackingStore?.Set("printer", value); }
+        }
+#endif
+        /// <summary>The pull print printer that is associated with this printer share.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Microsoft.Graph.Beta.Models.PullPrintPrinter? PullPrintPrinter
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.PullPrintPrinter?>("pullPrintPrinter"); }
+            set { BackingStore?.Set("pullPrintPrinter", value); }
+        }
+#nullable restore
+#else
+        public global::Microsoft.Graph.Beta.Models.PullPrintPrinter PullPrintPrinter
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.PullPrintPrinter>("pullPrintPrinter"); }
+            set { BackingStore?.Set("pullPrintPrinter", value); }
         }
 #endif
         /// <summary>More data for a printer share as viewed by the signed-in user.</summary>
@@ -117,7 +139,9 @@ namespace Microsoft.Graph.Beta.Models
                 { "allowedGroups", n => { AllowedGroups = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.Group>(global::Microsoft.Graph.Beta.Models.Group.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "allowedUsers", n => { AllowedUsers = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.User>(global::Microsoft.Graph.Beta.Models.User.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "createdDateTime", n => { CreatedDateTime = n.GetDateTimeOffsetValue(); } },
+                { "holdJobsForSecureRelease", n => { HoldJobsForSecureRelease = n.GetBoolValue(); } },
                 { "printer", n => { Printer = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.Printer>(global::Microsoft.Graph.Beta.Models.Printer.CreateFromDiscriminatorValue); } },
+                { "pullPrintPrinter", n => { PullPrintPrinter = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.PullPrintPrinter>(global::Microsoft.Graph.Beta.Models.PullPrintPrinter.CreateFromDiscriminatorValue); } },
                 { "viewPoint", n => { ViewPoint = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.PrinterShareViewpoint>(global::Microsoft.Graph.Beta.Models.PrinterShareViewpoint.CreateFromDiscriminatorValue); } },
             };
         }
@@ -133,7 +157,9 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.Group>("allowedGroups", AllowedGroups);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.User>("allowedUsers", AllowedUsers);
             writer.WriteDateTimeOffsetValue("createdDateTime", CreatedDateTime);
+            writer.WriteBoolValue("holdJobsForSecureRelease", HoldJobsForSecureRelease);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.Printer>("printer", Printer);
+            writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.PullPrintPrinter>("pullPrintPrinter", PullPrintPrinter);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.PrinterShareViewpoint>("viewPoint", ViewPoint);
         }
     }

@@ -117,7 +117,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("provisioning", value); }
         }
 #endif
-        /// <summary>The resourcePolicy property</summary>
+        /// <summary>Represents Entra Resource Policy evaluation audit events for Microsoft Graph requests. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Microsoft.Graph.Beta.Models.ResourcePolicyEvaluationEvent>? ResourcePolicy

@@ -17,6 +17,7 @@ using Microsoft.Graph.Beta.Security.DataSecurityAndGovernance;
 using Microsoft.Graph.Beta.Security.DomainSecurityProfiles;
 using Microsoft.Graph.Beta.Security.FileSecurityProfiles;
 using Microsoft.Graph.Beta.Security.HostSecurityProfiles;
+using Microsoft.Graph.Beta.Security.HuntingSavedFunctions;
 using Microsoft.Graph.Beta.Security.Identities;
 using Microsoft.Graph.Beta.Security.IncidentTasks;
 using Microsoft.Graph.Beta.Security.Incidents;
@@ -138,6 +139,11 @@ namespace Microsoft.Graph.Beta.Security
         public global::Microsoft.Graph.Beta.Security.HostSecurityProfiles.HostSecurityProfilesRequestBuilder HostSecurityProfiles
         {
             get => new global::Microsoft.Graph.Beta.Security.HostSecurityProfiles.HostSecurityProfilesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Provides operations to manage the huntingSavedFunctions property of the microsoft.graph.security entity.</summary>
+        public global::Microsoft.Graph.Beta.Security.HuntingSavedFunctions.HuntingSavedFunctionsRequestBuilder HuntingSavedFunctions
+        {
+            get => new global::Microsoft.Graph.Beta.Security.HuntingSavedFunctions.HuntingSavedFunctionsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Provides operations to manage the identities property of the microsoft.graph.security entity.</summary>
         public global::Microsoft.Graph.Beta.Security.Identities.IdentitiesRequestBuilder Identities

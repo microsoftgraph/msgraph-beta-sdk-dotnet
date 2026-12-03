@@ -19,7 +19,7 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
-        /// <summary>The assignedPolicy property</summary>
+        /// <summary>The reference to the policy definition and version to assign. Supply a policyDefinitionReference and its @odata.type discriminator.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Microsoft.Graph.Beta.Models.AssignedPolicyReference? AssignedPolicy
@@ -37,13 +37,13 @@ namespace Microsoft.Graph.Beta.Models
 #endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The createdDateTime property</summary>
+        /// <summary>The date and time the object was created, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).</summary>
         public DateTimeOffset? CreatedDateTime
         {
             get { return BackingStore?.Get<DateTimeOffset?>("createdDateTime"); }
             set { BackingStore?.Set("createdDateTime", value); }
         }
-        /// <summary>The deletedDateTime property</summary>
+        /// <summary>The date and time the object was deleted, in ISO 8601 format and UTC. Null for an active object. Read-only.</summary>
         public DateTimeOffset? DeletedDateTime
         {
             get { return BackingStore?.Get<DateTimeOffset?>("deletedDateTime"); }
@@ -55,13 +55,13 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.EnforcementMode?>("enforcementMode"); }
             set { BackingStore?.Set("enforcementMode", value); }
         }
-        /// <summary>The isEnabled property</summary>
+        /// <summary>Indicates whether the assignment is evaluated. The default is true. Supports $filter (eq).</summary>
         public bool? IsEnabled
         {
             get { return BackingStore?.Get<bool?>("isEnabled"); }
             set { BackingStore?.Set("isEnabled", value); }
         }
-        /// <summary>The lastModifiedDateTime property</summary>
+        /// <summary>The date and time the object was last modified, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).</summary>
         public DateTimeOffset? LastModifiedDateTime
         {
             get { return BackingStore?.Get<DateTimeOffset?>("lastModifiedDateTime"); }
@@ -83,7 +83,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("@odata.type", value); }
         }
 #endif
-        /// <summary>The params property</summary>
+        /// <summary>The JSON parameter values for the assignment. Values are validated against the referenced definition&apos;s paramsSchema; declared defaults are applied.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? Params
@@ -99,7 +99,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("params", value); }
         }
 #endif
-        /// <summary>The scope property</summary>
+        /// <summary>The scope of the assignment. Currently, only tenant-wide scope (/) is supported. The default is /.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Scope
@@ -115,7 +115,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("scope", value); }
         }
 #endif
-        /// <summary>The uniqueName property</summary>
+        /// <summary>The user-supplied, immutable unique name and primary key. Required on creation. Must start with an ASCII letter, contain only ASCII letters, digits, or underscores, and have at most 128 characters. The prefixes microsoft and ms (including msft) are reserved, regardless of case. This is the assignment&apos;s name, not the referenced definition&apos;s name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? UniqueName

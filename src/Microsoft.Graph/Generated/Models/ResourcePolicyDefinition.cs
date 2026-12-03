@@ -19,7 +19,7 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
-        /// <summary>The assignments property</summary>
+        /// <summary>The assignments for this definition. Read-only. Supports $expand.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Microsoft.Graph.Beta.Models.ResourcePolicyAssignment>? Assignments
@@ -43,19 +43,19 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.PolicyCategory?>("category"); }
             set { BackingStore?.Set("category", value); }
         }
-        /// <summary>The createdDateTime property</summary>
+        /// <summary>The date and time the object was created, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).</summary>
         public DateTimeOffset? CreatedDateTime
         {
             get { return BackingStore?.Get<DateTimeOffset?>("createdDateTime"); }
             set { BackingStore?.Set("createdDateTime", value); }
         }
-        /// <summary>The deletedDateTime property</summary>
+        /// <summary>The date and time the object was deleted, in ISO 8601 format and UTC. Null for an active object. Read-only.</summary>
         public DateTimeOffset? DeletedDateTime
         {
             get { return BackingStore?.Get<DateTimeOffset?>("deletedDateTime"); }
             set { BackingStore?.Set("deletedDateTime", value); }
         }
-        /// <summary>The description property</summary>
+        /// <summary>The description extracted from the Rego policy metadata. Maximum length is 1,024 characters. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description
@@ -71,7 +71,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("description", value); }
         }
 #endif
-        /// <summary>The displayName property</summary>
+        /// <summary>The display name extracted from the Rego policy&apos;s metadata.title. Maximum length is 128 characters. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DisplayName
@@ -87,7 +87,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("displayName", value); }
         }
 #endif
-        /// <summary>The lastModifiedDateTime property</summary>
+        /// <summary>The date and time the object was last modified, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).</summary>
         public DateTimeOffset? LastModifiedDateTime
         {
             get { return BackingStore?.Get<DateTimeOffset?>("lastModifiedDateTime"); }
@@ -109,7 +109,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("@odata.type", value); }
         }
 #endif
-        /// <summary>The paramsSchema property</summary>
+        /// <summary>The JSON parameter schema extracted from the Rego policy&apos;s metadata. Assignment parameter values are validated against this schema. Supports $select. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? ParamsSchema
@@ -125,7 +125,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("paramsSchema", value); }
         }
 #endif
-        /// <summary>The previousVersions property</summary>
+        /// <summary>The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Microsoft.Graph.Beta.Models.ResourcePolicyDefinitionVersion>? PreviousVersions
@@ -141,7 +141,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("previousVersions", value); }
         }
 #endif
-        /// <summary>The rule property</summary>
+        /// <summary>The Rego policy and its computed applicability information.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Microsoft.Graph.Beta.Models.ResourcePolicyRule? Rule
@@ -157,7 +157,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("rule", value); }
         }
 #endif
-        /// <summary>The uniqueName property</summary>
+        /// <summary>The immutable unique name and primary key, matching the name in the Rego package. Required in a JSON create request; derived from the package name in a plain-text create request. Must start with an ASCII letter, contain only ASCII letters, digits, or underscores, and have at most 128 characters. The prefixes microsoft and ms (including msft) and the exact names utils and input are reserved, regardless of case. Hyphens and non-ASCII characters aren&apos;t allowed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? UniqueName
@@ -173,7 +173,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("uniqueName", value); }
         }
 #endif
-        /// <summary>The version property</summary>
+        /// <summary>The three-part semantic version extracted from the Rego package name, such as 1.0.0 in package graph.requireapplicationname[&apos;1.0.0&apos;]. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Version

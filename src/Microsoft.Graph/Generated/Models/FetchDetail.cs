@@ -21,7 +21,7 @@ namespace Microsoft.Graph.Beta.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The durationMs property</summary>
+        /// <summary>The duration of the read, in milliseconds.</summary>
         public int? DurationMs
         {
             get { return BackingStore?.Get<int?>("durationMs"); }
@@ -43,7 +43,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("@odata.type", value); }
         }
 #endif
-        /// <summary>The path property</summary>
+        /// <summary>The Microsoft Graph path of the side-channel read.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Path
