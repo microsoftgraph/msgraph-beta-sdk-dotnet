@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project does NOT adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and packages shipped from the beta service library will always be in `preview` as changes to the API are for non production use and commonly ship breaking changes.
 
 
+## [6.12.0-preview](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet/compare/6.11.2-preview...6.12.0-preview) (2026-12-03)
+
+
+### Features
+
+* **generation:** update request builders and models ([#1207](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet/issues/1207)) ([c5a40d7](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet/commit/c5a40d71982eee7b0483c25b0d9e35bb183a71be))
+
 ## [6.11.2-preview](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet/compare/6.11.1-preview...6.11.2-preview) (2026-11-21)
 
 
