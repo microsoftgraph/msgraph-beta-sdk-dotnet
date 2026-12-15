@@ -189,7 +189,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("ownerIds", value); }
         }
 #endif
-        /// <summary>Original agent identifier from source system.</summary>
+        /// <summary>Original agent identifier from the source system.For Graph create requests, this property is required and must be a non-null,non-empty string containing a non-whitespace character. Legacy reads may return null.On PATCH, omission or null preserves the stored value; an empty string is applied.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SourceAgentId

@@ -57,7 +57,7 @@ namespace Microsoft.Graph.Beta.Security.HuntingSavedFunctions.Item
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get huntingSavedFunctions from security
+        /// Saved advanced hunting functions accessible to the caller. Application-only callers can access only shared organizational functions.
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.Security.HuntingSavedFunction"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -124,7 +124,7 @@ namespace Microsoft.Graph.Beta.Security.HuntingSavedFunctions.Item
             return requestInfo;
         }
         /// <summary>
-        /// Get huntingSavedFunctions from security
+        /// Saved advanced hunting functions accessible to the caller. Application-only callers can access only shared organizational functions.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -182,7 +182,7 @@ namespace Microsoft.Graph.Beta.Security.HuntingSavedFunctions.Item
         {
         }
         /// <summary>
-        /// Get huntingSavedFunctions from security
+        /// Saved advanced hunting functions accessible to the caller. Application-only callers can access only shared organizational functions.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class HuntingSavedFunctionItemRequestBuilderGetQueryParameters 

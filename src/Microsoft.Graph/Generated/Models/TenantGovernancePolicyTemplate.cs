@@ -94,6 +94,12 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("multiTenantApplicationsToProvision", value); }
         }
 #endif
+        /// <summary>The relationship lifetime in whole days, from 1 through 730, inclusive. Nullable.</summary>
+        public int? RelationshipLifetimeInDays
+        {
+            get { return BackingStore?.Get<int?>("relationshipLifetimeInDays"); }
+            set { BackingStore?.Set("relationshipLifetimeInDays", value); }
+        }
         /// <summary>The version of the policy template. Version count increased by 1 when updated. Supports $filter (lt, le, gt, ge, eq, ne) and $orderBy.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -135,6 +141,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "governedTenantCanTerminate", n => { GovernedTenantCanTerminate = n.GetBoolValue(); } },
                 { "lastModifiedDateTime", n => { LastModifiedDateTime = n.GetDateTimeOffsetValue(); } },
                 { "multiTenantApplicationsToProvision", n => { MultiTenantApplicationsToProvision = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.MultiTenantApplicationsToProvision>(global::Microsoft.Graph.Beta.Models.MultiTenantApplicationsToProvision.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "relationshipLifetimeInDays", n => { RelationshipLifetimeInDays = n.GetIntValue(); } },
                 { "version", n => { Version = n.GetStringValue(); } },
             };
         }
@@ -153,6 +160,7 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteBoolValue("governedTenantCanTerminate", GovernedTenantCanTerminate);
             writer.WriteDateTimeOffsetValue("lastModifiedDateTime", LastModifiedDateTime);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.MultiTenantApplicationsToProvision>("multiTenantApplicationsToProvision", MultiTenantApplicationsToProvision);
+            writer.WriteIntValue("relationshipLifetimeInDays", RelationshipLifetimeInDays);
             writer.WriteStringValue("version", Version);
         }
     }

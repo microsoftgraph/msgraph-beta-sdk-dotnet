@@ -33,6 +33,12 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<bool?>("coopEnforcement"); }
             set { BackingStore?.Set("coopEnforcement", value); }
         }
+        /// <summary>If true, the maximum refresh token lifetime is unlimited. Every new refresh token issued from an older refresh token receives a fresh 90-day lifetime. If false, the maximum refresh token lifetime is 7 days. After 7 days from the issuance of the first refresh token, refresh tokens can no longer extend their lifetime through re-issuance because the original request timestamp is preserved. If this flag is not set, the default behavior depends on the type: For applications, the maximum lifetime of refresh tokens is unlimited. For Agent Identities, the maximum lifetime of refresh tokens is limited to 7 days.</summary>
+        public bool? ExtendRefreshTokenLifetime
+        {
+            get { return BackingStore?.Get<bool?>("extendRefreshTokenLifetime"); }
+            set { BackingStore?.Set("extendRefreshTokenLifetime", value); }
+        }
         /// <summary>The OdataType property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -89,6 +95,7 @@ namespace Microsoft.Graph.Beta.Models
             {
                 { "blockAzureADGraphAccess", n => { BlockAzureADGraphAccess = n.GetBoolValue(); } },
                 { "coopEnforcement", n => { CoopEnforcement = n.GetBoolValue(); } },
+                { "extendRefreshTokenLifetime", n => { ExtendRefreshTokenLifetime = n.GetBoolValue(); } },
                 { "@odata.type", n => { OdataType = n.GetStringValue(); } },
                 { "removeUnverifiedEmailClaim", n => { RemoveUnverifiedEmailClaim = n.GetBoolValue(); } },
                 { "requireClientServicePrincipal", n => { RequireClientServicePrincipal = n.GetBoolValue(); } },
@@ -103,6 +110,7 @@ namespace Microsoft.Graph.Beta.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("blockAzureADGraphAccess", BlockAzureADGraphAccess);
             writer.WriteBoolValue("coopEnforcement", CoopEnforcement);
+            writer.WriteBoolValue("extendRefreshTokenLifetime", ExtendRefreshTokenLifetime);
             writer.WriteStringValue("@odata.type", OdataType);
             writer.WriteBoolValue("removeUnverifiedEmailClaim", RemoveUnverifiedEmailClaim);
             writer.WriteBoolValue("requireClientServicePrincipal", RequireClientServicePrincipal);

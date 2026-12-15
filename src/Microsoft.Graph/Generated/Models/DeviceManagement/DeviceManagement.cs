@@ -856,6 +856,22 @@ namespace Microsoft.Graph.Beta.Models.DeviceManagement
             set { BackingStore?.Set("deviceEnrollmentConfigurations", value); }
         }
 #endif
+        /// <summary>The collection of eSIM statuses for managed devices.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Microsoft.Graph.Beta.Models.DeviceESimStatus>? DeviceESimStatuses
+        {
+            get { return BackingStore?.Get<List<global::Microsoft.Graph.Beta.Models.DeviceESimStatus>?>("deviceESimStatuses"); }
+            set { BackingStore?.Set("deviceESimStatuses", value); }
+        }
+#nullable restore
+#else
+        public List<global::Microsoft.Graph.Beta.Models.DeviceESimStatus> DeviceESimStatuses
+        {
+            get { return BackingStore?.Get<List<global::Microsoft.Graph.Beta.Models.DeviceESimStatus>>("deviceESimStatuses"); }
+            set { BackingStore?.Set("deviceESimStatuses", value); }
+        }
+#endif
         /// <summary>The list of device health scripts associated with the tenant.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -3081,6 +3097,7 @@ namespace Microsoft.Graph.Beta.Models.DeviceManagement
                 { "deviceConfigurations", n => { DeviceConfigurations = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.DeviceConfiguration>(global::Microsoft.Graph.Beta.Models.DeviceConfiguration.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "deviceConfigurationsAllManagedDeviceCertificateStates", n => { DeviceConfigurationsAllManagedDeviceCertificateStates = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ManagedAllDeviceCertificateState>(global::Microsoft.Graph.Beta.Models.ManagedAllDeviceCertificateState.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "deviceCustomAttributeShellScripts", n => { DeviceCustomAttributeShellScripts = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.DeviceCustomAttributeShellScript>(global::Microsoft.Graph.Beta.Models.DeviceCustomAttributeShellScript.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "deviceESimStatuses", n => { DeviceESimStatuses = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.DeviceESimStatus>(global::Microsoft.Graph.Beta.Models.DeviceESimStatus.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "deviceEnrollmentConfigurations", n => { DeviceEnrollmentConfigurations = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.DeviceEnrollmentConfiguration>(global::Microsoft.Graph.Beta.Models.DeviceEnrollmentConfiguration.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "deviceHealthScripts", n => { DeviceHealthScripts = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.DeviceHealthScript>(global::Microsoft.Graph.Beta.Models.DeviceHealthScript.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "deviceManagementPartners", n => { DeviceManagementPartners = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.DeviceManagementPartner>(global::Microsoft.Graph.Beta.Models.DeviceManagementPartner.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -3284,6 +3301,7 @@ namespace Microsoft.Graph.Beta.Models.DeviceManagement
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.DeviceConfigurationUserStateSummary>("deviceConfigurationUserStateSummaries", DeviceConfigurationUserStateSummaries);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.DeviceCustomAttributeShellScript>("deviceCustomAttributeShellScripts", DeviceCustomAttributeShellScripts);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.DeviceEnrollmentConfiguration>("deviceEnrollmentConfigurations", DeviceEnrollmentConfigurations);
+            writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.DeviceESimStatus>("deviceESimStatuses", DeviceESimStatuses);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.DeviceHealthScript>("deviceHealthScripts", DeviceHealthScripts);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.DeviceManagementPartner>("deviceManagementPartners", DeviceManagementPartners);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.DeviceManagementScript>("deviceManagementScripts", DeviceManagementScripts);

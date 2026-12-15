@@ -24,6 +24,12 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<DateTimeOffset?>("creationDateTime"); }
             set { BackingStore?.Set("creationDateTime", value); }
         }
+        /// <summary>The date and time when the relationship expires, in ISO 8601 format and UTC. When the governed tenant accepts an initial or renewal request with a policy lifetime, the expiration is the acceptance time plus that lifetime. An early renewal replaces the prior expiration; it doesn&apos;t add time to it. This value is separate from the governance request&apos;s expiration. Nullable; older relationships might not have an expiration date. Read-only.</summary>
+        public DateTimeOffset? ExpirationDateTime
+        {
+            get { return BackingStore?.Get<DateTimeOffset?>("expirationDateTime"); }
+            set { BackingStore?.Set("expirationDateTime", value); }
+        }
         /// <summary>The Microsoft Entra tenant ID of the governed tenant. Supports $filter (eq, ne) and $orderBy.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -130,6 +136,7 @@ namespace Microsoft.Graph.Beta.Models
             {
                 { "createdType", n => { CreatedType = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.RelationshipCreationType>(); } },
                 { "creationDateTime", n => { CreationDateTime = n.GetDateTimeOffsetValue(); } },
+                { "expirationDateTime", n => { ExpirationDateTime = n.GetDateTimeOffsetValue(); } },
                 { "governedTenantId", n => { GovernedTenantId = n.GetStringValue(); } },
                 { "governedTenantName", n => { GovernedTenantName = n.GetStringValue(); } },
                 { "governingTenantId", n => { GoverningTenantId = n.GetStringValue(); } },

@@ -60,6 +60,22 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("tenantId", value); }
         }
 #endif
+        /// <summary>The signed-in user&apos;s assigned GDAP roles for this customer. Read-only. Nullable. Returned only when explicitly selected with $select. Populated by filterByCurrentUser; null when selected on ordinary customer list or get requests. Supports $filter (any with eq on unifiedRoles/roleDefinitionId) only through filterByCurrentUser.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Microsoft.Graph.Beta.Models.DelegatedAdminCustomerViewpoint? Viewpoint
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.DelegatedAdminCustomerViewpoint?>("viewpoint"); }
+            set { BackingStore?.Set("viewpoint", value); }
+        }
+#nullable restore
+#else
+        public global::Microsoft.Graph.Beta.Models.DelegatedAdminCustomerViewpoint Viewpoint
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.DelegatedAdminCustomerViewpoint>("viewpoint"); }
+            set { BackingStore?.Set("viewpoint", value); }
+        }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -81,6 +97,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "displayName", n => { DisplayName = n.GetStringValue(); } },
                 { "serviceManagementDetails", n => { ServiceManagementDetails = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.DelegatedAdminServiceManagementDetail>(global::Microsoft.Graph.Beta.Models.DelegatedAdminServiceManagementDetail.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "tenantId", n => { TenantId = n.GetStringValue(); } },
+                { "viewpoint", n => { Viewpoint = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.DelegatedAdminCustomerViewpoint>(global::Microsoft.Graph.Beta.Models.DelegatedAdminCustomerViewpoint.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>

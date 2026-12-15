@@ -238,6 +238,22 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<bool?>("isMembershipLimitedToOwners"); }
             set { BackingStore?.Set("isMembershipLimitedToOwners", value); }
         }
+        /// <summary>The joinRequests property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Microsoft.Graph.Beta.Models.TeamJoinRequest>? JoinRequests
+        {
+            get { return BackingStore?.Get<List<global::Microsoft.Graph.Beta.Models.TeamJoinRequest>?>("joinRequests"); }
+            set { BackingStore?.Set("joinRequests", value); }
+        }
+#nullable restore
+#else
+        public List<global::Microsoft.Graph.Beta.Models.TeamJoinRequest> JoinRequests
+        {
+            get { return BackingStore?.Get<List<global::Microsoft.Graph.Beta.Models.TeamJoinRequest>>("joinRequests"); }
+            set { BackingStore?.Set("joinRequests", value); }
+        }
+#endif
         /// <summary>Members and owners of the team.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -524,6 +540,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "internalId", n => { InternalId = n.GetStringValue(); } },
                 { "isArchived", n => { IsArchived = n.GetBoolValue(); } },
                 { "isMembershipLimitedToOwners", n => { IsMembershipLimitedToOwners = n.GetBoolValue(); } },
+                { "joinRequests", n => { JoinRequests = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.TeamJoinRequest>(global::Microsoft.Graph.Beta.Models.TeamJoinRequest.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "memberSettings", n => { MemberSettings = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.TeamMemberSettings>(global::Microsoft.Graph.Beta.Models.TeamMemberSettings.CreateFromDiscriminatorValue); } },
                 { "members", n => { Members = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ConversationMember>(global::Microsoft.Graph.Beta.Models.ConversationMember.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "messagingSettings", n => { MessagingSettings = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.TeamMessagingSettings>(global::Microsoft.Graph.Beta.Models.TeamMessagingSettings.CreateFromDiscriminatorValue); } },
@@ -567,6 +584,7 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteStringValue("internalId", InternalId);
             writer.WriteBoolValue("isArchived", IsArchived);
             writer.WriteBoolValue("isMembershipLimitedToOwners", IsMembershipLimitedToOwners);
+            writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.TeamJoinRequest>("joinRequests", JoinRequests);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ConversationMember>("members", Members);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.TeamMemberSettings>("memberSettings", MemberSettings);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.TeamMessagingSettings>("messagingSettings", MessagingSettings);

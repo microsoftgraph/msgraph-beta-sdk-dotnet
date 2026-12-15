@@ -92,6 +92,22 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("namedLocations", value); }
         }
 #endif
+        /// <summary>Read-only. Nullable. Returns a collection of Conditional Access policy plans.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Microsoft.Graph.Beta.Models.ConditionalAccessPolicyPlan>? Plans
+        {
+            get { return BackingStore?.Get<List<global::Microsoft.Graph.Beta.Models.ConditionalAccessPolicyPlan>?>("plans"); }
+            set { BackingStore?.Set("plans", value); }
+        }
+#nullable restore
+#else
+        public List<global::Microsoft.Graph.Beta.Models.ConditionalAccessPolicyPlan> Plans
+        {
+            get { return BackingStore?.Get<List<global::Microsoft.Graph.Beta.Models.ConditionalAccessPolicyPlan>>("plans"); }
+            set { BackingStore?.Set("plans", value); }
+        }
+#endif
         /// <summary>Read-only. Nullable. Returns a collection of the specified Conditional Access policies.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -163,6 +179,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "authenticationStrengths", n => { AuthenticationStrengths = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.AuthenticationStrengthRoot>(global::Microsoft.Graph.Beta.Models.AuthenticationStrengthRoot.CreateFromDiscriminatorValue); } },
                 { "deletedItems", n => { DeletedItems = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.CaPoliciesDeletableRoot>(global::Microsoft.Graph.Beta.Models.CaPoliciesDeletableRoot.CreateFromDiscriminatorValue); } },
                 { "namedLocations", n => { NamedLocations = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.NamedLocation>(global::Microsoft.Graph.Beta.Models.NamedLocation.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "plans", n => { Plans = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ConditionalAccessPolicyPlan>(global::Microsoft.Graph.Beta.Models.ConditionalAccessPolicyPlan.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "policies", n => { Policies = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ConditionalAccessPolicy>(global::Microsoft.Graph.Beta.Models.ConditionalAccessPolicy.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "settings", n => { Settings = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.ConditionalAccessSettings>(global::Microsoft.Graph.Beta.Models.ConditionalAccessSettings.CreateFromDiscriminatorValue); } },
                 { "templates", n => { Templates = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ConditionalAccessTemplate>(global::Microsoft.Graph.Beta.Models.ConditionalAccessTemplate.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -181,6 +198,7 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.AuthenticationStrengthRoot>("authenticationStrengths", AuthenticationStrengths);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.CaPoliciesDeletableRoot>("deletedItems", DeletedItems);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.NamedLocation>("namedLocations", NamedLocations);
+            writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ConditionalAccessPolicyPlan>("plans", Plans);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ConditionalAccessPolicy>("policies", Policies);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.ConditionalAccessSettings>("settings", Settings);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ConditionalAccessTemplate>("templates", Templates);

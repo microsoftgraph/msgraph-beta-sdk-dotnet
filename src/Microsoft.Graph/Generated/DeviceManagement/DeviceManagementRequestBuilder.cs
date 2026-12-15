@@ -48,6 +48,7 @@ using Microsoft.Graph.Beta.DeviceManagement.DeviceConfigurationUserStateSummarie
 using Microsoft.Graph.Beta.DeviceManagement.DeviceConfigurations;
 using Microsoft.Graph.Beta.DeviceManagement.DeviceConfigurationsAllManagedDeviceCertificateStates;
 using Microsoft.Graph.Beta.DeviceManagement.DeviceCustomAttributeShellScripts;
+using Microsoft.Graph.Beta.DeviceManagement.DeviceESimStatuses;
 using Microsoft.Graph.Beta.DeviceManagement.DeviceEnrollmentConfigurations;
 using Microsoft.Graph.Beta.DeviceManagement.DeviceHealthScripts;
 using Microsoft.Graph.Beta.DeviceManagement.DeviceManagementPartners;
@@ -456,6 +457,11 @@ namespace Microsoft.Graph.Beta.DeviceManagement
         public global::Microsoft.Graph.Beta.DeviceManagement.DeviceEnrollmentConfigurations.DeviceEnrollmentConfigurationsRequestBuilder DeviceEnrollmentConfigurations
         {
             get => new global::Microsoft.Graph.Beta.DeviceManagement.DeviceEnrollmentConfigurations.DeviceEnrollmentConfigurationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Provides operations to manage the deviceESimStatuses property of the microsoft.graph.deviceManagement entity.</summary>
+        public global::Microsoft.Graph.Beta.DeviceManagement.DeviceESimStatuses.DeviceESimStatusesRequestBuilder DeviceESimStatuses
+        {
+            get => new global::Microsoft.Graph.Beta.DeviceManagement.DeviceESimStatuses.DeviceESimStatusesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Provides operations to manage the deviceHealthScripts property of the microsoft.graph.deviceManagement entity.</summary>
         public global::Microsoft.Graph.Beta.DeviceManagement.DeviceHealthScripts.DeviceHealthScriptsRequestBuilder DeviceHealthScripts

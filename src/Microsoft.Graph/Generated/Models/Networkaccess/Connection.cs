@@ -236,6 +236,22 @@ namespace Microsoft.Graph.Beta.Models.Networkaccess
             set { BackingStore?.Set("privateAccessDetails", value); }
         }
 #endif
+        /// <summary>The privateSourceIp property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PrivateSourceIp
+        {
+            get { return BackingStore?.Get<string?>("privateSourceIp"); }
+            set { BackingStore?.Set("privateSourceIp", value); }
+        }
+#nullable restore
+#else
+        public string PrivateSourceIp
+        {
+            get { return BackingStore?.Get<string>("privateSourceIp"); }
+            set { BackingStore?.Set("privateSourceIp", value); }
+        }
+#endif
         /// <summary>Accumulative bytes received.</summary>
         public long? ReceivedBytes
         {
@@ -385,6 +401,7 @@ namespace Microsoft.Graph.Beta.Models.Networkaccess
                 { "networkProtocol", n => { NetworkProtocol = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.Networkaccess.NetworkingProtocol>(); } },
                 { "popProcessingRegion", n => { PopProcessingRegion = n.GetStringValue(); } },
                 { "privateAccessDetails", n => { PrivateAccessDetails = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.Networkaccess.PrivateAccessDetails>(global::Microsoft.Graph.Beta.Models.Networkaccess.PrivateAccessDetails.CreateFromDiscriminatorValue); } },
+                { "privateSourceIp", n => { PrivateSourceIp = n.GetStringValue(); } },
                 { "receivedBytes", n => { ReceivedBytes = n.GetLongValue(); } },
                 { "sentBytes", n => { SentBytes = n.GetLongValue(); } },
                 { "sourceIp", n => { SourceIp = n.GetStringValue(); } },
@@ -426,6 +443,7 @@ namespace Microsoft.Graph.Beta.Models.Networkaccess
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.Networkaccess.NetworkingProtocol>("networkProtocol", NetworkProtocol);
             writer.WriteStringValue("popProcessingRegion", PopProcessingRegion);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.Networkaccess.PrivateAccessDetails>("privateAccessDetails", PrivateAccessDetails);
+            writer.WriteStringValue("privateSourceIp", PrivateSourceIp);
             writer.WriteLongValue("receivedBytes", ReceivedBytes);
             writer.WriteLongValue("sentBytes", SentBytes);
             writer.WriteStringValue("sourceIp", SourceIp);
