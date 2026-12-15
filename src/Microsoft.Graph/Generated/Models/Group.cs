@@ -229,7 +229,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("description", value); }
         }
 #endif
-        /// <summary>Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can&apos;t be added as members. You can set this property only for security groups that have isAssignableToRole set to false. The property is read-only for Microsoft 365 groups and groups that have isAssignableToRole set to true. Not nullable. Requires $select to retrieve. Supports $filter (eq). The least privileged permission to read or write this property is Group-NestingSupport.ReadWrite.All.</summary>
+        /// <summary>Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can&apos;t be added as members. You can set this property only when you create a security group that has isAssignableToRole set to false. After the group is created, this property is read-only. Not nullable. Requires $select to retrieve. Supports $filter (eq).</summary>
         public bool? DisableNesting
         {
             get { return BackingStore?.Get<bool?>("disableNesting"); }

@@ -12,7 +12,7 @@ namespace Microsoft.Graph.Beta.Models
     public partial class Chat : global::Microsoft.Graph.Beta.Models.Entity, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>The channelMigrationDetails property</summary>
+        /// <summary>Details about the migration of the chat to a channel, including the destination channel and team, when the migration occurred, and who initiated it. null if the chat wasn&apos;t migrated. Read-only. Returned by the Get chat and List chats operations. Supports $select. Doesn&apos;t support $filter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Microsoft.Graph.Beta.Models.ChatToChannelMigrationDetails? ChannelMigrationDetails
