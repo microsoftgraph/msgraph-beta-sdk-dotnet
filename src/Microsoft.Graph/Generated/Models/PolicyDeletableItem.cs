@@ -66,6 +66,7 @@ namespace Microsoft.Graph.Beta.Models
                 "#microsoft.graph.authenticationStrengthPolicy" => new global::Microsoft.Graph.Beta.Models.AuthenticationStrengthPolicy(),
                 "#microsoft.graph.compliantNetworkNamedLocation" => new global::Microsoft.Graph.Beta.Models.CompliantNetworkNamedLocation(),
                 "#microsoft.graph.conditionalAccessPolicy" => new global::Microsoft.Graph.Beta.Models.ConditionalAccessPolicy(),
+                "#microsoft.graph.conditionalAccessPolicyPlan" => new global::Microsoft.Graph.Beta.Models.ConditionalAccessPolicyPlan(),
                 "#microsoft.graph.countryNamedLocation" => new global::Microsoft.Graph.Beta.Models.CountryNamedLocation(),
                 "#microsoft.graph.crossTenantAccessPolicyConfigurationPartner" => new global::Microsoft.Graph.Beta.Models.CrossTenantAccessPolicyConfigurationPartner(),
                 "#microsoft.graph.crossTenantIdentitySyncPolicyPartner" => new global::Microsoft.Graph.Beta.Models.CrossTenantIdentitySyncPolicyPartner(),

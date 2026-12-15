@@ -240,7 +240,7 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.ChatMessageType?>("messageType"); }
             set { BackingStore?.Set("messageType", value); }
         }
-        /// <summary>The migrationDetails property</summary>
+        /// <summary>Details of a migration that this message took part in, such as when the message was copied to a channel because the chat that contained it was converted to a channel. null if the message wasn&apos;t migrated. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Microsoft.Graph.Beta.Models.MigrationDetails? MigrationDetails

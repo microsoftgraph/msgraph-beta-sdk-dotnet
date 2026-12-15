@@ -8,6 +8,7 @@ using Microsoft.Graph.Beta.Groups.Item.Team.CompleteMigration;
 using Microsoft.Graph.Beta.Groups.Item.Team.Group;
 using Microsoft.Graph.Beta.Groups.Item.Team.IncomingChannels;
 using Microsoft.Graph.Beta.Groups.Item.Team.InstalledApps;
+using Microsoft.Graph.Beta.Groups.Item.Team.JoinRequests;
 using Microsoft.Graph.Beta.Groups.Item.Team.Members;
 using Microsoft.Graph.Beta.Groups.Item.Team.Operations;
 using Microsoft.Graph.Beta.Groups.Item.Team.Owners;
@@ -78,6 +79,11 @@ namespace Microsoft.Graph.Beta.Groups.Item.Team
         public global::Microsoft.Graph.Beta.Groups.Item.Team.InstalledApps.InstalledAppsRequestBuilder InstalledApps
         {
             get => new global::Microsoft.Graph.Beta.Groups.Item.Team.InstalledApps.InstalledAppsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Provides operations to manage the joinRequests property of the microsoft.graph.team entity.</summary>
+        public global::Microsoft.Graph.Beta.Groups.Item.Team.JoinRequests.JoinRequestsRequestBuilder JoinRequests
+        {
+            get => new global::Microsoft.Graph.Beta.Groups.Item.Team.JoinRequests.JoinRequestsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Provides operations to manage the members property of the microsoft.graph.team entity.</summary>
         public global::Microsoft.Graph.Beta.Groups.Item.Team.Members.MembersRequestBuilder Members

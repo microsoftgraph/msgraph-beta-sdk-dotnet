@@ -6,6 +6,7 @@ using Microsoft.Graph.Beta.Groups.Item.Team.PrimaryChannel.CompleteMigration;
 using Microsoft.Graph.Beta.Groups.Item.Team.PrimaryChannel.DoesUserHaveAccessuserIdUserIdTenantIdTenantIdUserPrincipalNameUserPrincipalName;
 using Microsoft.Graph.Beta.Groups.Item.Team.PrimaryChannel.EnabledApps;
 using Microsoft.Graph.Beta.Groups.Item.Team.PrimaryChannel.FilesFolder;
+using Microsoft.Graph.Beta.Groups.Item.Team.PrimaryChannel.JoinRequests;
 using Microsoft.Graph.Beta.Groups.Item.Team.PrimaryChannel.JoinedUsers;
 using Microsoft.Graph.Beta.Groups.Item.Team.PrimaryChannel.Members;
 using Microsoft.Graph.Beta.Groups.Item.Team.PrimaryChannel.Messages;
@@ -69,6 +70,11 @@ namespace Microsoft.Graph.Beta.Groups.Item.Team.PrimaryChannel
         public global::Microsoft.Graph.Beta.Groups.Item.Team.PrimaryChannel.JoinedUsers.JoinedUsersRequestBuilder JoinedUsers
         {
             get => new global::Microsoft.Graph.Beta.Groups.Item.Team.PrimaryChannel.JoinedUsers.JoinedUsersRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Provides operations to manage the joinRequests property of the microsoft.graph.channel entity.</summary>
+        public global::Microsoft.Graph.Beta.Groups.Item.Team.PrimaryChannel.JoinRequests.JoinRequestsRequestBuilder JoinRequests
+        {
+            get => new global::Microsoft.Graph.Beta.Groups.Item.Team.PrimaryChannel.JoinRequests.JoinRequestsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Provides operations to manage the members property of the microsoft.graph.channel entity.</summary>
         public global::Microsoft.Graph.Beta.Groups.Item.Team.PrimaryChannel.Members.MembersRequestBuilder Members

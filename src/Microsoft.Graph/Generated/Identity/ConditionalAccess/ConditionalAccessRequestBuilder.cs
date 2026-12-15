@@ -6,6 +6,7 @@ using Microsoft.Graph.Beta.Identity.ConditionalAccess.AuthenticationStrengths;
 using Microsoft.Graph.Beta.Identity.ConditionalAccess.DeletedItems;
 using Microsoft.Graph.Beta.Identity.ConditionalAccess.Evaluate;
 using Microsoft.Graph.Beta.Identity.ConditionalAccess.NamedLocations;
+using Microsoft.Graph.Beta.Identity.ConditionalAccess.Plans;
 using Microsoft.Graph.Beta.Identity.ConditionalAccess.Policies;
 using Microsoft.Graph.Beta.Identity.ConditionalAccess.Settings;
 using Microsoft.Graph.Beta.Identity.ConditionalAccess.Templates;
@@ -53,6 +54,11 @@ namespace Microsoft.Graph.Beta.Identity.ConditionalAccess
         public global::Microsoft.Graph.Beta.Identity.ConditionalAccess.NamedLocations.NamedLocationsRequestBuilder NamedLocations
         {
             get => new global::Microsoft.Graph.Beta.Identity.ConditionalAccess.NamedLocations.NamedLocationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Provides operations to manage the plans property of the microsoft.graph.conditionalAccessRoot entity.</summary>
+        public global::Microsoft.Graph.Beta.Identity.ConditionalAccess.Plans.PlansRequestBuilder Plans
+        {
+            get => new global::Microsoft.Graph.Beta.Identity.ConditionalAccess.Plans.PlansRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Provides operations to manage the policies property of the microsoft.graph.conditionalAccessRoot entity.</summary>
         public global::Microsoft.Graph.Beta.Identity.ConditionalAccess.Policies.PoliciesRequestBuilder Policies

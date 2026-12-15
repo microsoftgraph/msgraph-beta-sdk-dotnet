@@ -120,6 +120,12 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<DateTimeOffset?>("requestDateTime"); }
             set { BackingStore?.Set("requestDateTime", value); }
         }
+        /// <summary>The requestType property</summary>
+        public global::Microsoft.Graph.Beta.Models.GovernanceRequestType? RequestType
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.GovernanceRequestType?>("requestType"); }
+            set { BackingStore?.Set("requestType", value); }
+        }
         /// <summary>The status property</summary>
         public global::Microsoft.Graph.Beta.Models.RequestStatus? Status
         {
@@ -152,6 +158,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "governingTenantName", n => { GoverningTenantName = n.GetStringValue(); } },
                 { "policySnapshot", n => { PolicySnapshot = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.RelationshipPolicy>(global::Microsoft.Graph.Beta.Models.RelationshipPolicy.CreateFromDiscriminatorValue); } },
                 { "requestDateTime", n => { RequestDateTime = n.GetDateTimeOffsetValue(); } },
+                { "requestType", n => { RequestType = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.GovernanceRequestType>(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.RequestStatus>(); } },
             };
         }
@@ -171,6 +178,7 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteStringValue("governingTenantName", GoverningTenantName);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.RelationshipPolicy>("policySnapshot", PolicySnapshot);
             writer.WriteDateTimeOffsetValue("requestDateTime", RequestDateTime);
+            writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.GovernanceRequestType>("requestType", RequestType);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.RequestStatus>("status", Status);
         }
     }

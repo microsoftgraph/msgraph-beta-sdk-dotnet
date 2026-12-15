@@ -87,7 +87,7 @@ namespace Microsoft.Graph.Beta.DirectoryNamespace.TenantGovernance.GovernanceReq
             return await RequestAdapter.SendAsync<global::Microsoft.Graph.Beta.Models.GovernanceRequest>(requestInfo, global::Microsoft.Graph.Beta.Models.GovernanceRequest.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status.
+        /// Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status. Accepting an initial request creates a governance relationship. Accepting a renewal request renews the existing relationship. If the policy defines a lifetime, the relationship expiration is calculated from the time of acceptance, not the previous expiration. To read the expiration, get the governance relationship.
         /// Find more info here <see href="https://learn.microsoft.com/graph/api/tenantgovernanceservices-governancerequest-update?view=graph-rest-beta" />
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.GovernanceRequest"/></returns>
@@ -151,7 +151,7 @@ namespace Microsoft.Graph.Beta.DirectoryNamespace.TenantGovernance.GovernanceReq
             return requestInfo;
         }
         /// <summary>
-        /// Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status.
+        /// Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status. Accepting an initial request creates a governance relationship. Accepting a renewal request renews the existing relationship. If the policy defines a lifetime, the relationship expiration is calculated from the time of acceptance, not the previous expiration. To read the expiration, get the governance relationship.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

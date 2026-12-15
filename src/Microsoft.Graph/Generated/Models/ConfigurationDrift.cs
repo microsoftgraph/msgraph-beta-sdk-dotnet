@@ -134,7 +134,12 @@ namespace Microsoft.Graph.Beta.Models
         public static new global::Microsoft.Graph.Beta.Models.ConfigurationDrift CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Microsoft.Graph.Beta.Models.ConfigurationDrift();
+            var mappingValue = parseNode.GetChildNode("@odata.type")?.GetStringValue();
+            return mappingValue switch
+            {
+                "#microsoft.graph.externalConfigurationDrift" => new global::Microsoft.Graph.Beta.Models.ExternalConfigurationDrift(),
+                _ => new global::Microsoft.Graph.Beta.Models.ConfigurationDrift(),
+            };
         }
         /// <summary>
         /// The deserialization information for the current model

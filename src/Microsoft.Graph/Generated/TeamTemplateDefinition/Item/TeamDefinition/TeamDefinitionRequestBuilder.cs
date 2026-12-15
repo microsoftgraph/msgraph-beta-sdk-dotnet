@@ -10,6 +10,7 @@ using Microsoft.Graph.Beta.TeamTemplateDefinition.Item.TeamDefinition.CompleteMi
 using Microsoft.Graph.Beta.TeamTemplateDefinition.Item.TeamDefinition.Group;
 using Microsoft.Graph.Beta.TeamTemplateDefinition.Item.TeamDefinition.IncomingChannels;
 using Microsoft.Graph.Beta.TeamTemplateDefinition.Item.TeamDefinition.InstalledApps;
+using Microsoft.Graph.Beta.TeamTemplateDefinition.Item.TeamDefinition.JoinRequests;
 using Microsoft.Graph.Beta.TeamTemplateDefinition.Item.TeamDefinition.Members;
 using Microsoft.Graph.Beta.TeamTemplateDefinition.Item.TeamDefinition.Operations;
 using Microsoft.Graph.Beta.TeamTemplateDefinition.Item.TeamDefinition.Owners;
@@ -78,6 +79,11 @@ namespace Microsoft.Graph.Beta.TeamTemplateDefinition.Item.TeamDefinition
         public global::Microsoft.Graph.Beta.TeamTemplateDefinition.Item.TeamDefinition.InstalledApps.InstalledAppsRequestBuilder InstalledApps
         {
             get => new global::Microsoft.Graph.Beta.TeamTemplateDefinition.Item.TeamDefinition.InstalledApps.InstalledAppsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Provides operations to manage the joinRequests property of the microsoft.graph.team entity.</summary>
+        public global::Microsoft.Graph.Beta.TeamTemplateDefinition.Item.TeamDefinition.JoinRequests.JoinRequestsRequestBuilder JoinRequests
+        {
+            get => new global::Microsoft.Graph.Beta.TeamTemplateDefinition.Item.TeamDefinition.JoinRequests.JoinRequestsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Provides operations to manage the members property of the microsoft.graph.team entity.</summary>
         public global::Microsoft.Graph.Beta.TeamTemplateDefinition.Item.TeamDefinition.Members.MembersRequestBuilder Members

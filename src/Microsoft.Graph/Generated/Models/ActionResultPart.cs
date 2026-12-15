@@ -73,7 +73,9 @@ namespace Microsoft.Graph.Beta.Models
             return mappingValue switch
             {
                 "#microsoft.graph.aadUserConversationMemberResult" => new global::Microsoft.Graph.Beta.Models.AadUserConversationMemberResult(),
+                "#microsoft.graph.channelJoinRequestActionResult" => new global::Microsoft.Graph.Beta.Models.ChannelJoinRequestActionResult(),
                 "#microsoft.graph.forwardToChatResult" => new global::Microsoft.Graph.Beta.Models.ForwardToChatResult(),
+                "#microsoft.graph.teamJoinRequestActionResult" => new global::Microsoft.Graph.Beta.Models.TeamJoinRequestActionResult(),
                 _ => new global::Microsoft.Graph.Beta.Models.ActionResultPart(),
             };
         }

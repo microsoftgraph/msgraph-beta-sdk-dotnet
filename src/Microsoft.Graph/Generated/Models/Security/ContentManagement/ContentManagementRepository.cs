@@ -13,7 +13,7 @@ namespace Microsoft.Graph.Beta.Models.Security.ContentManagement
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ContentManagementRepository : global::Microsoft.Graph.Beta.Models.Entity, IParsable
     {
-        /// <summary>Content kinds this repository is configured to deploy. The possible values are: customDetection, unknownFutureValue, defenderWorkbook. Use the Prefer: include-unknown-enum-members request header to get defenderWorkbook.</summary>
+        /// <summary>Content kinds this repository is configured to deploy. The possible values are: customDetection, unknownFutureValue, defenderWorkbook, defenderAutomationRule, defenderAutomationPlaybook, defenderAutomationIntegration. Use the Prefer: include-unknown-enum-members request header to get the following value or values in this evolvable enum: defenderWorkbook, defenderAutomationRule, defenderAutomationPlaybook, defenderAutomationIntegration.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Microsoft.Graph.Beta.Models.Security.ContentManagement.RepositoryContentType?>? ContentTypes

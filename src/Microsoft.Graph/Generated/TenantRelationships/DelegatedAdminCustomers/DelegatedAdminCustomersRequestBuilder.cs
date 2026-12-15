@@ -3,6 +3,7 @@
 using Microsoft.Graph.Beta.Models.ODataErrors;
 using Microsoft.Graph.Beta.Models;
 using Microsoft.Graph.Beta.TenantRelationships.DelegatedAdminCustomers.Count;
+using Microsoft.Graph.Beta.TenantRelationships.DelegatedAdminCustomers.FilterByCurrentUser;
 using Microsoft.Graph.Beta.TenantRelationships.DelegatedAdminCustomers.Item;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
@@ -24,6 +25,11 @@ namespace Microsoft.Graph.Beta.TenantRelationships.DelegatedAdminCustomers
         public global::Microsoft.Graph.Beta.TenantRelationships.DelegatedAdminCustomers.Count.CountRequestBuilder Count
         {
             get => new global::Microsoft.Graph.Beta.TenantRelationships.DelegatedAdminCustomers.Count.CountRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Provides operations to call the filterByCurrentUser method.</summary>
+        public global::Microsoft.Graph.Beta.TenantRelationships.DelegatedAdminCustomers.FilterByCurrentUser.FilterByCurrentUserRequestBuilder FilterByCurrentUser
+        {
+            get => new global::Microsoft.Graph.Beta.TenantRelationships.DelegatedAdminCustomers.FilterByCurrentUser.FilterByCurrentUserRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Provides operations to manage the delegatedAdminCustomers property of the microsoft.graph.tenantRelationship entity.</summary>
         /// <param name="position">The unique identifier of delegatedAdminCustomer</param>

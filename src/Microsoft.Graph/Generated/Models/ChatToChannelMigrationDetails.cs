@@ -21,7 +21,7 @@ namespace Microsoft.Graph.Beta.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The initiator property</summary>
+        /// <summary>Identity of the user who initiated the migration. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Microsoft.Graph.Beta.Models.IdentitySet? Initiator
@@ -37,7 +37,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("initiator", value); }
         }
 #endif
-        /// <summary>The migratedAtDateTime property</summary>
+        /// <summary>Date and time when the chat was migrated, in UTC. The timestamp uses ISO 8601 format. Read-only.</summary>
         public DateTimeOffset? MigratedAtDateTime
         {
             get { return BackingStore?.Get<DateTimeOffset?>("migratedAtDateTime"); }
@@ -59,7 +59,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("@odata.type", value); }
         }
 #endif
-        /// <summary>The targetChannel property</summary>
+        /// <summary>Identity of the channel that the chat was migrated to, and the team that contains it. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Microsoft.Graph.Beta.Models.ChannelIdentity? TargetChannel

@@ -226,7 +226,12 @@ namespace Microsoft.Graph.Beta.Models
         public static new global::Microsoft.Graph.Beta.Models.ConfigurationMonitor CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Microsoft.Graph.Beta.Models.ConfigurationMonitor();
+            var mappingValue = parseNode.GetChildNode("@odata.type")?.GetStringValue();
+            return mappingValue switch
+            {
+                "#microsoft.graph.externalConfigurationMonitor" => new global::Microsoft.Graph.Beta.Models.ExternalConfigurationMonitor(),
+                _ => new global::Microsoft.Graph.Beta.Models.ConfigurationMonitor(),
+            };
         }
         /// <summary>
         /// The deserialization information for the current model
