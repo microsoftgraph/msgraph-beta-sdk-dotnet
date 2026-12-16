@@ -12,7 +12,7 @@ namespace Microsoft.Graph.Beta.Models
     public partial class CloudPCUserSettingsPersistenceDetail : global::Microsoft.Graph.Beta.Models.Entity, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>The autoCleanupDetail property</summary>
+        /// <summary>The specific settings which enables auto cleanup inactive detached profiles for user settings persistence. The default value is null</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Microsoft.Graph.Beta.Models.CloudPCUserSettingsPersistenceAutoCleanupDetail? AutoCleanupDetail
@@ -34,7 +34,7 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<DateTimeOffset?>("gracePeriodEndDateTime"); }
             set { BackingStore?.Set("gracePeriodEndDateTime", value); }
         }
-        /// <summary>The snapshotConfiguration property</summary>
+        /// <summary>The specific settings for automatic snapshots of user settings persistence profiles. The default value is null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Microsoft.Graph.Beta.Models.CloudPcUserSettingsPersistenceSnapshotConfiguration? SnapshotConfiguration
@@ -50,7 +50,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("snapshotConfiguration", value); }
         }
 #endif
-        /// <summary>The storageConfiguration property</summary>
+        /// <summary>Configures the storage behavior for persisted user settings. When storageSizingType is fixed, allocatedStorageSizeCategory determines the hard storage cap. When dynamic, allocatedStorageSizeCategory represents the maximum the profile can grow to based on usage. Only applicable for sharedByEntraGroup provisioning policies.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Microsoft.Graph.Beta.Models.CloudPcStorageConfiguration? StorageConfiguration
@@ -66,7 +66,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("storageConfiguration", value); }
         }
 #endif
-        /// <summary>The userProfileSnapshots property</summary>
+        /// <summary>The collection of point-in-time snapshots of user settings persistence cloud profiles for this assignment. Snapshots are created either automatically by the background service based on snapshotConfiguration, or manually triggered by an IT admin via the bulkCreateUserProfileSnapshot action.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Microsoft.Graph.Beta.Models.CloudPcUserProfileSnapshot>? UserProfileSnapshots

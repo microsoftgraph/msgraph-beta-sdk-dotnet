@@ -60,6 +60,22 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("agentPlatform", value); }
         }
 #endif
+        /// <summary>The agentTypeId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AgentTypeId
+        {
+            get { return BackingStore?.Get<string?>("agentTypeId"); }
+            set { BackingStore?.Set("agentTypeId", value); }
+        }
+#nullable restore
+#else
+        public string AgentTypeId
+        {
+            get { return BackingStore?.Get<string>("agentTypeId"); }
+            set { BackingStore?.Set("agentTypeId", value); }
+        }
+#endif
         /// <summary>The associatedUserId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -265,6 +281,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "additionalInfo", n => { AdditionalInfo = n.GetStringValue(); } },
                 { "agentDisplayName", n => { AgentDisplayName = n.GetStringValue(); } },
                 { "agentPlatform", n => { AgentPlatform = n.GetStringValue(); } },
+                { "agentTypeId", n => { AgentTypeId = n.GetStringValue(); } },
                 { "associatedUserId", n => { AssociatedUserId = n.GetStringValue(); } },
                 { "blastRadiusRisk", n => { BlastRadiusRisk = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.BlastRadiusRisk>(global::Microsoft.Graph.Beta.Models.BlastRadiusRisk.CreateFromDiscriminatorValue); } },
                 { "blueprintId", n => { BlueprintId = n.GetStringValue(); } },
@@ -294,6 +311,7 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteStringValue("additionalInfo", AdditionalInfo);
             writer.WriteStringValue("agentDisplayName", AgentDisplayName);
             writer.WriteStringValue("agentPlatform", AgentPlatform);
+            writer.WriteStringValue("agentTypeId", AgentTypeId);
             writer.WriteStringValue("associatedUserId", AssociatedUserId);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.BlastRadiusRisk>("blastRadiusRisk", BlastRadiusRisk);
             writer.WriteStringValue("blueprintId", BlueprintId);

@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Graph.Beta.Models.ODataErrors;
 using Microsoft.Graph.Beta.Models;
+using Microsoft.Graph.Beta.Users.Item.AccessibleTenants;
 using Microsoft.Graph.Beta.Users.Item.Activities;
 using Microsoft.Graph.Beta.Users.Item.AdhocCalls;
 using Microsoft.Graph.Beta.Users.Item.AgreementAcceptances;
@@ -61,6 +62,7 @@ using Microsoft.Graph.Beta.Users.Item.GetManagedDevicesWithFailedOrPendingApps;
 using Microsoft.Graph.Beta.Users.Item.GetMemberGroups;
 using Microsoft.Graph.Beta.Users.Item.GetMemberObjects;
 using Microsoft.Graph.Beta.Users.Item.GetPasswordSingleSignOnCredentials;
+using Microsoft.Graph.Beta.Users.Item.IdentityVerificationStatus;
 using Microsoft.Graph.Beta.Users.Item.InferenceClassification;
 using Microsoft.Graph.Beta.Users.Item.InformationProtection;
 using Microsoft.Graph.Beta.Users.Item.Insights;
@@ -146,6 +148,11 @@ namespace Microsoft.Graph.Beta.Users.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class UserItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>Provides operations to manage the accessibleTenants property of the microsoft.graph.user entity.</summary>
+        public global::Microsoft.Graph.Beta.Users.Item.AccessibleTenants.AccessibleTenantsRequestBuilder AccessibleTenants
+        {
+            get => new global::Microsoft.Graph.Beta.Users.Item.AccessibleTenants.AccessibleTenantsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>Provides operations to manage the activities property of the microsoft.graph.user entity.</summary>
         public global::Microsoft.Graph.Beta.Users.Item.Activities.ActivitiesRequestBuilder Activities
         {
@@ -420,6 +427,11 @@ namespace Microsoft.Graph.Beta.Users.Item
         public global::Microsoft.Graph.Beta.Users.Item.GetPasswordSingleSignOnCredentials.GetPasswordSingleSignOnCredentialsRequestBuilder GetPasswordSingleSignOnCredentials
         {
             get => new global::Microsoft.Graph.Beta.Users.Item.GetPasswordSingleSignOnCredentials.GetPasswordSingleSignOnCredentialsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Provides operations to manage the identityVerificationStatus property of the microsoft.graph.user entity.</summary>
+        public global::Microsoft.Graph.Beta.Users.Item.IdentityVerificationStatus.IdentityVerificationStatusRequestBuilder IdentityVerificationStatus
+        {
+            get => new global::Microsoft.Graph.Beta.Users.Item.IdentityVerificationStatus.IdentityVerificationStatusRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Provides operations to manage the inferenceClassification property of the microsoft.graph.user entity.</summary>
         public global::Microsoft.Graph.Beta.Users.Item.InferenceClassification.InferenceClassificationRequestBuilder InferenceClassification

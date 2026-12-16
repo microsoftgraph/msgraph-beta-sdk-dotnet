@@ -13,6 +13,18 @@ namespace Microsoft.Graph.Beta.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CloudCertificationAuthorityLeafCertificate : global::Microsoft.Graph.Beta.Models.Entity, IParsable
     {
+        /// <summary>The certificateAlgorithm property</summary>
+        public global::Microsoft.Graph.Beta.Models.CloudCertificationAuthorityCertificateAlgorithm? CertificateAlgorithm
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.CloudCertificationAuthorityCertificateAlgorithm?>("certificateAlgorithm"); }
+            set { BackingStore?.Set("certificateAlgorithm", value); }
+        }
+        /// <summary>Enum of possible cloud certification authority certificate cryptography and key size combinations.</summary>
+        public global::Microsoft.Graph.Beta.Models.CloudCertificationAuthorityCertificateKeySize? CertificateKeySize
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.CloudCertificationAuthorityCertificateKeySize?>("certificateKeySize"); }
+            set { BackingStore?.Set("certificateKeySize", value); }
+        }
         /// <summary>Enum type of possible leaf certificate statuses. These statuses indicate whether certificates are active and usable or unusable if they have been revoked or expired.</summary>
         public global::Microsoft.Graph.Beta.Models.CloudCertificationAuthorityLeafCertificateStatus? CertificateStatus
         {
@@ -137,6 +149,12 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("extendedKeyUsages", value); }
         }
 #endif
+        /// <summary>Enum type of possible certificate hashing algorithms used by the certification authority to create certificates.</summary>
+        public global::Microsoft.Graph.Beta.Models.CloudCertificationAuthorityHashingAlgorithm? HashingAlgorithm
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.CloudCertificationAuthorityHashingAlgorithm?>("hashingAlgorithm"); }
+            set { BackingStore?.Set("hashingAlgorithm", value); }
+        }
         /// <summary>The globally unique identifier of the certification authority that issued the leaf certificate. Read-only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -317,6 +335,8 @@ namespace Microsoft.Graph.Beta.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
+                { "certificateAlgorithm", n => { CertificateAlgorithm = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.CloudCertificationAuthorityCertificateAlgorithm>(); } },
+                { "certificateKeySize", n => { CertificateKeySize = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.CloudCertificationAuthorityCertificateKeySize>(); } },
                 { "certificateStatus", n => { CertificateStatus = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.CloudCertificationAuthorityLeafCertificateStatus>(); } },
                 { "certificationAuthorityIssuerUri", n => { CertificationAuthorityIssuerUri = n.GetStringValue(); } },
                 { "certificationAuthorityVersionNumber", n => { CertificationAuthorityVersionNumber = n.GetIntValue(); } },
@@ -326,6 +346,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "deviceName", n => { DeviceName = n.GetStringValue(); } },
                 { "devicePlatform", n => { DevicePlatform = n.GetStringValue(); } },
                 { "extendedKeyUsages", n => { ExtendedKeyUsages = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "hashingAlgorithm", n => { HashingAlgorithm = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.CloudCertificationAuthorityHashingAlgorithm>(); } },
                 { "issuerId", n => { IssuerId = n.GetStringValue(); } },
                 { "issuerName", n => { IssuerName = n.GetStringValue(); } },
                 { "keyUsages", n => { KeyUsages = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -348,6 +369,8 @@ namespace Microsoft.Graph.Beta.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
+            writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.CloudCertificationAuthorityCertificateAlgorithm>("certificateAlgorithm", CertificateAlgorithm);
+            writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.CloudCertificationAuthorityCertificateKeySize>("certificateKeySize", CertificateKeySize);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.CloudCertificationAuthorityLeafCertificateStatus>("certificateStatus", CertificateStatus);
             writer.WriteStringValue("certificationAuthorityIssuerUri", CertificationAuthorityIssuerUri);
             writer.WriteIntValue("certificationAuthorityVersionNumber", CertificationAuthorityVersionNumber);
@@ -357,6 +380,7 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteStringValue("deviceName", DeviceName);
             writer.WriteStringValue("devicePlatform", DevicePlatform);
             writer.WriteCollectionOfPrimitiveValues<string>("extendedKeyUsages", ExtendedKeyUsages);
+            writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.CloudCertificationAuthorityHashingAlgorithm>("hashingAlgorithm", HashingAlgorithm);
             writer.WriteStringValue("issuerId", IssuerId);
             writer.WriteStringValue("issuerName", IssuerName);
             writer.WriteCollectionOfPrimitiveValues<string>("keyUsages", KeyUsages);

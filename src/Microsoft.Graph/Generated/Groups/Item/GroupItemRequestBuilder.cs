@@ -41,6 +41,7 @@ using Microsoft.Graph.Beta.Groups.Item.RetryServiceProvisioning;
 using Microsoft.Graph.Beta.Groups.Item.ServiceProvisioningErrors;
 using Microsoft.Graph.Beta.Groups.Item.Settings;
 using Microsoft.Graph.Beta.Groups.Item.Sites;
+using Microsoft.Graph.Beta.Groups.Item.SponsorOf;
 using Microsoft.Graph.Beta.Groups.Item.SubscribeByMail;
 using Microsoft.Graph.Beta.Groups.Item.Team;
 using Microsoft.Graph.Beta.Groups.Item.Threads;
@@ -270,6 +271,11 @@ namespace Microsoft.Graph.Beta.Groups.Item
         public global::Microsoft.Graph.Beta.Groups.Item.Sites.SitesRequestBuilder Sites
         {
             get => new global::Microsoft.Graph.Beta.Groups.Item.Sites.SitesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Provides operations to manage the sponsorOf property of the microsoft.graph.group entity.</summary>
+        public global::Microsoft.Graph.Beta.Groups.Item.SponsorOf.SponsorOfRequestBuilder SponsorOf
+        {
+            get => new global::Microsoft.Graph.Beta.Groups.Item.SponsorOf.SponsorOfRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Provides operations to call the subscribeByMail method.</summary>
         public global::Microsoft.Graph.Beta.Groups.Item.SubscribeByMail.SubscribeByMailRequestBuilder SubscribeByMail

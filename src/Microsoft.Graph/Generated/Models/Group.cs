@@ -229,7 +229,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("description", value); }
         }
 #endif
-        /// <summary>Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can&apos;t be added as members. You can set this property only for security groups that have isAssignableToRole set to false. The property is read-only for Microsoft 365 groups and groups that have isAssignableToRole set to true. Not nullable. Requires $select to retrieve. Supports $filter (eq). The least privileged permission to read or write this property is Group-NestingSupport.ReadWrite.All.</summary>
+        /// <summary>Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can&apos;t be added as members. You can set this property only when you create a security group that has isAssignableToRole set to false. After the group is created, this property is read-only. Not nullable. Requires $select to retrieve. Supports $filter (eq).</summary>
         public bool? DisableNesting
         {
             get { return BackingStore?.Get<bool?>("disableNesting"); }
@@ -420,6 +420,12 @@ namespace Microsoft.Graph.Beta.Models
         {
             get { return BackingStore?.Get<bool?>("isFavorite"); }
             set { BackingStore?.Set("isFavorite", value); }
+        }
+        /// <summary>Indicates whether hard deletion protection is enabled for the group. Supported for cloud-only groups. When true, permanent deletion is blocked for seven days after soft deletion. The group can still be soft deleted and restored. Once enabled, protection can&apos;t be disabled or set to null. Enable protection on an existing group by using Update group; enabling it during creation isn&apos;t supported. Setting this property to true requires the Microsoft Entra Backup Administrator role. Nullable. Requires $select to retrieve. Supports $filter (eq).</summary>
+        public bool? IsHardDeleteProtectionEnabled
+        {
+            get { return BackingStore?.Get<bool?>("isHardDeleteProtectionEnabled"); }
+            set { BackingStore?.Set("isHardDeleteProtectionEnabled", value); }
         }
         /// <summary>Indicates whether the group is a member of a restricted management administrative unit. If not set, the default value is null and the default behavior is false. Read-only.  To manage a group member of a restricted management administrative unit, the administrator or calling app must be assigned a Microsoft Entra role at the scope of the restricted management administrative unit.</summary>
         public bool? IsManagementRestricted
@@ -1007,6 +1013,22 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("sites", value); }
         }
 #endif
+        /// <summary>The directory objects that the group directly sponsors. Can include applications, service principals, users, and their derived types. Doesn&apos;t include objects sponsored separately by group members. Read-only.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Microsoft.Graph.Beta.Models.DirectoryObject>? SponsorOf
+        {
+            get { return BackingStore?.Get<List<global::Microsoft.Graph.Beta.Models.DirectoryObject>?>("sponsorOf"); }
+            set { BackingStore?.Set("sponsorOf", value); }
+        }
+#nullable restore
+#else
+        public List<global::Microsoft.Graph.Beta.Models.DirectoryObject> SponsorOf
+        {
+            get { return BackingStore?.Get<List<global::Microsoft.Graph.Beta.Models.DirectoryObject>>("sponsorOf"); }
+            set { BackingStore?.Set("sponsorOf", value); }
+        }
+#endif
         /// <summary>The team associated with this group.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -1217,6 +1239,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "isArchived", n => { IsArchived = n.GetBoolValue(); } },
                 { "isAssignableToRole", n => { IsAssignableToRole = n.GetBoolValue(); } },
                 { "isFavorite", n => { IsFavorite = n.GetBoolValue(); } },
+                { "isHardDeleteProtectionEnabled", n => { IsHardDeleteProtectionEnabled = n.GetBoolValue(); } },
                 { "isManagementRestricted", n => { IsManagementRestricted = n.GetBoolValue(); } },
                 { "isSubscribedByMail", n => { IsSubscribedByMail = n.GetBoolValue(); } },
                 { "licenseProcessingState", n => { LicenseProcessingState = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.LicenseProcessingState>(global::Microsoft.Graph.Beta.Models.LicenseProcessingState.CreateFromDiscriminatorValue); } },
@@ -1258,6 +1281,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "serviceProvisioningErrors", n => { ServiceProvisioningErrors = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ServiceProvisioningError>(global::Microsoft.Graph.Beta.Models.ServiceProvisioningError.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "settings", n => { Settings = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.DirectorySetting>(global::Microsoft.Graph.Beta.Models.DirectorySetting.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "sites", n => { Sites = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.Site>(global::Microsoft.Graph.Beta.Models.Site.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "sponsorOf", n => { SponsorOf = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.DirectoryObject>(global::Microsoft.Graph.Beta.Models.DirectoryObject.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "team", n => { Team = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.Team>(global::Microsoft.Graph.Beta.Models.Team.CreateFromDiscriminatorValue); } },
                 { "theme", n => { Theme = n.GetStringValue(); } },
                 { "threads", n => { Threads = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ConversationThread>(global::Microsoft.Graph.Beta.Models.ConversationThread.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -1313,6 +1337,7 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteBoolValue("isArchived", IsArchived);
             writer.WriteBoolValue("isAssignableToRole", IsAssignableToRole);
             writer.WriteBoolValue("isFavorite", IsFavorite);
+            writer.WriteBoolValue("isHardDeleteProtectionEnabled", IsHardDeleteProtectionEnabled);
             writer.WriteBoolValue("isManagementRestricted", IsManagementRestricted);
             writer.WriteBoolValue("isSubscribedByMail", IsSubscribedByMail);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.LicenseProcessingState>("licenseProcessingState", LicenseProcessingState);
@@ -1354,6 +1379,7 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ServiceProvisioningError>("serviceProvisioningErrors", ServiceProvisioningErrors);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.DirectorySetting>("settings", Settings);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.Site>("sites", Sites);
+            writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.DirectoryObject>("sponsorOf", SponsorOf);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.Team>("team", Team);
             writer.WriteStringValue("theme", Theme);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ConversationThread>("threads", Threads);

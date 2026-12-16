@@ -34,7 +34,8 @@ namespace Microsoft.Graph.Beta.DeviceManagement.VirtualEndpoint.ProvisioningPoli
         {
         }
         /// <summary>
-        /// Invoke action restore
+        /// Restore a user settings persistence profile from the bound snapshot as a long-running operation. This action is bound to a single cloudPcUserProfileSnapshot entity, identified by its id in the URL. This API overwrites the current profile data with the snapshot&apos;s data. Restore can happen within the same policy or across different policies.
+        /// Find more info here <see href="https://learn.microsoft.com/graph/api/cloudpcuserprofilesnapshot-restore?view=graph-rest-beta" />
         /// </summary>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -58,7 +59,7 @@ namespace Microsoft.Graph.Beta.DeviceManagement.VirtualEndpoint.ProvisioningPoli
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Invoke action restore
+        /// Restore a user settings persistence profile from the bound snapshot as a long-running operation. This action is bound to a single cloudPcUserProfileSnapshot entity, identified by its id in the URL. This API overwrites the current profile data with the snapshot&apos;s data. Restore can happen within the same policy or across different policies.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

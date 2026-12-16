@@ -78,7 +78,7 @@ namespace Microsoft.Graph.Beta.DirectoryNamespace.TenantGovernance.GovernanceReq
             return await RequestAdapter.SendAsync<global::Microsoft.Graph.Beta.Models.GovernanceRequestCollectionResponse>(requestInfo, global::Microsoft.Graph.Beta.Models.GovernanceRequestCollectionResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new governanceRequest to establish a governance relationship with a governed tenant. The governed tenant can then accept or reject the request.
+        /// Create a governanceRequest to establish a governance relationship with a governed tenant or request renewal of an active relationship. The governed tenant can then accept or reject the request.
         /// Find more info here <see href="https://learn.microsoft.com/graph/api/tenantgovernanceservices-post-governancerequests?view=graph-rest-beta" />
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.GovernanceRequest"/></returns>
@@ -123,7 +123,7 @@ namespace Microsoft.Graph.Beta.DirectoryNamespace.TenantGovernance.GovernanceReq
             return requestInfo;
         }
         /// <summary>
-        /// Create a new governanceRequest to establish a governance relationship with a governed tenant. The governed tenant can then accept or reject the request.
+        /// Create a governanceRequest to establish a governance relationship with a governed tenant or request renewal of an active relationship. The governed tenant can then accept or reject the request.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

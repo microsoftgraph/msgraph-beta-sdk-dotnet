@@ -52,6 +52,38 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<DateTimeOffset?>("lastSeenDateTime"); }
             set { BackingStore?.Set("lastSeenDateTime", value); }
         }
+        /// <summary>The printerProvidedReleaseSupport property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Microsoft.Graph.Beta.Models.PrinterProvidedReleaseSupport? PrinterProvidedReleaseSupport
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.PrinterProvidedReleaseSupport?>("printerProvidedReleaseSupport"); }
+            set { BackingStore?.Set("printerProvidedReleaseSupport", value); }
+        }
+#nullable restore
+#else
+        public global::Microsoft.Graph.Beta.Models.PrinterProvidedReleaseSupport PrinterProvidedReleaseSupport
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.PrinterProvidedReleaseSupport>("printerProvidedReleaseSupport"); }
+            set { BackingStore?.Set("printerProvidedReleaseSupport", value); }
+        }
+#endif
+        /// <summary>The pull print printers that this printer is a member of.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Microsoft.Graph.Beta.Models.PullPrintPrinter>? PullPrintPrinters
+        {
+            get { return BackingStore?.Get<List<global::Microsoft.Graph.Beta.Models.PullPrintPrinter>?>("pullPrintPrinters"); }
+            set { BackingStore?.Set("pullPrintPrinters", value); }
+        }
+#nullable restore
+#else
+        public List<global::Microsoft.Graph.Beta.Models.PullPrintPrinter> PullPrintPrinters
+        {
+            get { return BackingStore?.Get<List<global::Microsoft.Graph.Beta.Models.PullPrintPrinter>>("pullPrintPrinters"); }
+            set { BackingStore?.Set("pullPrintPrinters", value); }
+        }
+#endif
         /// <summary>The DateTimeOffset when the printer was registered. Read-only.</summary>
         public DateTimeOffset? RegisteredDateTime
         {
@@ -136,6 +168,8 @@ namespace Microsoft.Graph.Beta.Models
                 { "hasPhysicalDevice", n => { HasPhysicalDevice = n.GetBoolValue(); } },
                 { "isShared", n => { IsShared = n.GetBoolValue(); } },
                 { "lastSeenDateTime", n => { LastSeenDateTime = n.GetDateTimeOffsetValue(); } },
+                { "printerProvidedReleaseSupport", n => { PrinterProvidedReleaseSupport = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.PrinterProvidedReleaseSupport>(global::Microsoft.Graph.Beta.Models.PrinterProvidedReleaseSupport.CreateFromDiscriminatorValue); } },
+                { "pullPrintPrinters", n => { PullPrintPrinters = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.PullPrintPrinter>(global::Microsoft.Graph.Beta.Models.PullPrintPrinter.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "registeredDateTime", n => { RegisteredDateTime = n.GetDateTimeOffsetValue(); } },
                 { "share", n => { Share = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.PrinterShare>(global::Microsoft.Graph.Beta.Models.PrinterShare.CreateFromDiscriminatorValue); } },
                 { "shares", n => { Shares = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.PrinterShare>(global::Microsoft.Graph.Beta.Models.PrinterShare.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -155,6 +189,8 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteBoolValue("hasPhysicalDevice", HasPhysicalDevice);
             writer.WriteBoolValue("isShared", IsShared);
             writer.WriteDateTimeOffsetValue("lastSeenDateTime", LastSeenDateTime);
+            writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.PrinterProvidedReleaseSupport>("printerProvidedReleaseSupport", PrinterProvidedReleaseSupport);
+            writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.PullPrintPrinter>("pullPrintPrinters", PullPrintPrinters);
             writer.WriteDateTimeOffsetValue("registeredDateTime", RegisteredDateTime);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.PrinterShare>("share", Share);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.PrinterShare>("shares", Shares);

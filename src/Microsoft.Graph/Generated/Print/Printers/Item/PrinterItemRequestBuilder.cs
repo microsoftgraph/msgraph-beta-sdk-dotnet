@@ -5,6 +5,7 @@ using Microsoft.Graph.Beta.Models;
 using Microsoft.Graph.Beta.Print.Printers.Item.Connectors;
 using Microsoft.Graph.Beta.Print.Printers.Item.GetCapabilities;
 using Microsoft.Graph.Beta.Print.Printers.Item.Jobs;
+using Microsoft.Graph.Beta.Print.Printers.Item.PullPrintPrinters;
 using Microsoft.Graph.Beta.Print.Printers.Item.ResetDefaults;
 using Microsoft.Graph.Beta.Print.Printers.Item.RestoreFactoryDefaults;
 using Microsoft.Graph.Beta.Print.Printers.Item.Share;
@@ -41,6 +42,11 @@ namespace Microsoft.Graph.Beta.Print.Printers.Item
         public global::Microsoft.Graph.Beta.Print.Printers.Item.Jobs.JobsRequestBuilder Jobs
         {
             get => new global::Microsoft.Graph.Beta.Print.Printers.Item.Jobs.JobsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Provides operations to manage the pullPrintPrinters property of the microsoft.graph.printer entity.</summary>
+        public global::Microsoft.Graph.Beta.Print.Printers.Item.PullPrintPrinters.PullPrintPrintersRequestBuilder PullPrintPrinters
+        {
+            get => new global::Microsoft.Graph.Beta.Print.Printers.Item.PullPrintPrinters.PullPrintPrintersRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Provides operations to call the resetDefaults method.</summary>
         [Obsolete("The resetDefaults API is deprecated and will stop returning data on July 31, 2023. Please use the restoreFactoryDefaults API instead of this. as of 2023-06/Tasks_And_Plans on 2023-06-13 and will be removed 2023-07-31")]

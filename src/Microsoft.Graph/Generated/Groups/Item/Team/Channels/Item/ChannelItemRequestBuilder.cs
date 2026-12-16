@@ -6,6 +6,7 @@ using Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.CompleteMigration;
 using Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.DoesUserHaveAccessuserIdUserIdTenantIdTenantIdUserPrincipalNameUserPrincipalName;
 using Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.EnabledApps;
 using Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.FilesFolder;
+using Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.JoinRequests;
 using Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.JoinedUsers;
 using Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.Members;
 using Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.Messages;
@@ -15,6 +16,7 @@ using Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.RemoveEmail;
 using Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.SharedWithTeams;
 using Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.StartMigration;
 using Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.Tabs;
+using Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.Tags;
 using Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.Unarchive;
 using Microsoft.Graph.Beta.Models.ODataErrors;
 using Microsoft.Graph.Beta.Models;
@@ -69,6 +71,11 @@ namespace Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item
         {
             get => new global::Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.JoinedUsers.JoinedUsersRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>Provides operations to manage the joinRequests property of the microsoft.graph.channel entity.</summary>
+        public global::Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.JoinRequests.JoinRequestsRequestBuilder JoinRequests
+        {
+            get => new global::Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.JoinRequests.JoinRequestsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>Provides operations to manage the members property of the microsoft.graph.channel entity.</summary>
         public global::Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.Members.MembersRequestBuilder Members
         {
@@ -108,6 +115,11 @@ namespace Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item
         public global::Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.Tabs.TabsRequestBuilder Tabs
         {
             get => new global::Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.Tabs.TabsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Provides operations to manage the tags property of the microsoft.graph.channel entity.</summary>
+        public global::Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.Tags.TagsRequestBuilder Tags
+        {
+            get => new global::Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.Tags.TagsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Provides operations to call the unarchive method.</summary>
         public global::Microsoft.Graph.Beta.Groups.Item.Team.Channels.Item.Unarchive.UnarchiveRequestBuilder Unarchive

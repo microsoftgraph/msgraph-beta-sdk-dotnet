@@ -175,6 +175,7 @@ namespace Microsoft.Graph.Beta.Models
             {
                 "#microsoft.graph.printer" => new global::Microsoft.Graph.Beta.Models.Printer(),
                 "#microsoft.graph.printerShare" => new global::Microsoft.Graph.Beta.Models.PrinterShare(),
+                "#microsoft.graph.pullPrintPrinter" => new global::Microsoft.Graph.Beta.Models.PullPrintPrinter(),
                 _ => new global::Microsoft.Graph.Beta.Models.PrinterBase(),
             };
         }

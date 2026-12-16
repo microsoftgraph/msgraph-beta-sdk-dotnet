@@ -68,6 +68,7 @@ namespace Microsoft.Graph.Beta.Models
                 "#microsoft.graph.channelSharingUpdatedEventMessageDetail" => new global::Microsoft.Graph.Beta.Models.ChannelSharingUpdatedEventMessageDetail(),
                 "#microsoft.graph.channelUnsetAsFavoriteByDefaultEventMessageDetail" => new global::Microsoft.Graph.Beta.Models.ChannelUnsetAsFavoriteByDefaultEventMessageDetail(),
                 "#microsoft.graph.chatRenamedEventMessageDetail" => new global::Microsoft.Graph.Beta.Models.ChatRenamedEventMessageDetail(),
+                "#microsoft.graph.chatToChannelMigrationEventMessageDetail" => new global::Microsoft.Graph.Beta.Models.ChatToChannelMigrationEventMessageDetail(),
                 "#microsoft.graph.conversationMemberRoleUpdatedEventMessageDetail" => new global::Microsoft.Graph.Beta.Models.ConversationMemberRoleUpdatedEventMessageDetail(),
                 "#microsoft.graph.meetingPolicyUpdatedEventMessageDetail" => new global::Microsoft.Graph.Beta.Models.MeetingPolicyUpdatedEventMessageDetail(),
                 "#microsoft.graph.membersAddedEventMessageDetail" => new global::Microsoft.Graph.Beta.Models.MembersAddedEventMessageDetail(),

@@ -64,5 +64,8 @@ namespace Microsoft.Graph.Beta.Models
         /// <summary>Indicates Template Family for Maintenance Windows templates</summary>
         [EnumMember(Value = "maintenanceWindows")]
         MaintenanceWindows,
+        /// <summary>Identifies policy templates that let Intune administrators exclude targeted devices from Defender Shielding mitigation recommendations and enforcement</summary>
+        [EnumMember(Value = "endpointSecurityShieldingExclusions")]
+        EndpointSecurityShieldingExclusions,
     }
 }

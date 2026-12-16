@@ -12,7 +12,7 @@ namespace Microsoft.Graph.Beta.Models
     public partial class CloudPcUserProfileSnapshotCreateBulkActionResult : global::Microsoft.Graph.Beta.Models.CloudPcUserProfileBulkActionResult, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>The failedCloudProfileIds property</summary>
+        /// <summary>Indicates the cloud profile IDs that were rejected by the backend service due to input validation and did not launch. The collection is always present but is empty when no cloud profile IDs failed. Read-Only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? FailedCloudProfileIds

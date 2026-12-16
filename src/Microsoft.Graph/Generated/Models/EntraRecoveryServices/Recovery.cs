@@ -12,6 +12,22 @@ namespace Microsoft.Graph.Beta.Models.EntraRecoveryServices
     public partial class Recovery : global::Microsoft.Graph.Beta.Models.Entity, IParsable
     #pragma warning restore CS1591
     {
+        /// <summary>The configuration property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryConfiguration? Configuration
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryConfiguration?>("configuration"); }
+            set { BackingStore?.Set("configuration", value); }
+        }
+#nullable restore
+#else
+        public global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryConfiguration Configuration
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryConfiguration>("configuration"); }
+            set { BackingStore?.Set("configuration", value); }
+        }
+#endif
         /// <summary>Collection of all recovery jobs (both preview and recovery) for the tenant.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -62,6 +78,7 @@ namespace Microsoft.Graph.Beta.Models.EntraRecoveryServices
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
+                { "configuration", n => { Configuration = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryConfiguration>(global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryConfiguration.CreateFromDiscriminatorValue); } },
                 { "jobs", n => { Jobs = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryJobBase>(global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryJobBase.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "snapshots", n => { Snapshots = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.Snapshot>(global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.Snapshot.CreateFromDiscriminatorValue)?.AsList(); } },
             };
@@ -74,6 +91,7 @@ namespace Microsoft.Graph.Beta.Models.EntraRecoveryServices
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
+            writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryConfiguration>("configuration", Configuration);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.RecoveryJobBase>("jobs", Jobs);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.EntraRecoveryServices.Snapshot>("snapshots", Snapshots);
         }

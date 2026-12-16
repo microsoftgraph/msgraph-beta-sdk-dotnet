@@ -21,7 +21,7 @@ namespace Microsoft.Graph.Beta.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The lastUsedSizeSyncDateTime property</summary>
+        /// <summary>The last time the user settings persistence profile size was synchronized. For example, midnight UTC on Jan 1, 2025 looks like this: 2025-01-01T00:00:00Z. Read-Only.</summary>
         public DateTimeOffset? LastUsedSizeSyncDateTime
         {
             get { return BackingStore?.Get<DateTimeOffset?>("lastUsedSizeSyncDateTime"); }
@@ -43,7 +43,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("@odata.type", value); }
         }
 #endif
-        /// <summary>The profileUsedSizeInGB property</summary>
+        /// <summary>Indicates the size in gigabytes of the cloud profile for a specific user. For example, 10 GB used size returns 10 as a response. Read-Only.</summary>
         public double? ProfileUsedSizeInGB
         {
             get { return BackingStore?.Get<double?>("profileUsedSizeInGB"); }

@@ -12,7 +12,7 @@ namespace Microsoft.Graph.Beta.Models
     public partial class CloudPcUserProfileSnapshotExportBulkActionResult : global::Microsoft.Graph.Beta.Models.CloudPcUserProfileBulkActionResult, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>The failedSnapshotIds property</summary>
+        /// <summary>Indicates the snapshot IDs that were rejected by the backend service due to input validation and didn&apos;t launch. The collection is always present but is empty when no snapshot IDs failed. Read-Only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? FailedSnapshotIds

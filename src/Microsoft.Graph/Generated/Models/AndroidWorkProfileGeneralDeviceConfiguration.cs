@@ -35,6 +35,12 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<bool?>("blockUnifiedPasswordForWorkProfile"); }
             set { BackingStore?.Set("blockUnifiedPasswordForWorkProfile", value); }
         }
+        /// <summary>Indicates whether Intune collects and reports inventory for apps installed in the work profile. When true, Intune collects work profile app inventory and system or OEM-preinstalled apps exposed by Android. Apps installed in the personal profile are never collected. The default is false.</summary>
+        public bool? IsAppInventoryCollectionEnabled
+        {
+            get { return BackingStore?.Get<bool?>("isAppInventoryCollectionEnabled"); }
+            set { BackingStore?.Set("isAppInventoryCollectionEnabled", value); }
+        }
         /// <summary>Indicates whether or not to block face unlock.</summary>
         public bool? PasswordBlockFaceUnlock
         {
@@ -128,6 +134,12 @@ namespace Microsoft.Graph.Beta.Models
         {
             get { return BackingStore?.Get<bool?>("vpnEnableAlwaysOnLockdownMode"); }
             set { BackingStore?.Set("vpnEnableAlwaysOnLockdownMode", value); }
+        }
+        /// <summary>Indicates the authentication requirement for the user&apos;s Google Workspace account on an Android Work Profile device.</summary>
+        public global::Microsoft.Graph.Beta.Models.AndroidWorkProfileWorkAccountSetupConfigAuthenticationType? WorkAccountSetupConfigAuthenticationType
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.AndroidWorkProfileWorkAccountSetupConfigAuthenticationType?>("workAccountSetupConfigAuthenticationType"); }
+            set { BackingStore?.Set("workAccountSetupConfigAuthenticationType", value); }
         }
         /// <summary>An enum representing possible values for account use in work profile.</summary>
         public global::Microsoft.Graph.Beta.Models.AndroidWorkProfileAccountUse? WorkProfileAccountUse
@@ -348,6 +360,7 @@ namespace Microsoft.Graph.Beta.Models
             {
                 { "allowedGoogleAccountDomains", n => { AllowedGoogleAccountDomains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "blockUnifiedPasswordForWorkProfile", n => { BlockUnifiedPasswordForWorkProfile = n.GetBoolValue(); } },
+                { "isAppInventoryCollectionEnabled", n => { IsAppInventoryCollectionEnabled = n.GetBoolValue(); } },
                 { "passwordBlockFaceUnlock", n => { PasswordBlockFaceUnlock = n.GetBoolValue(); } },
                 { "passwordBlockFingerprintUnlock", n => { PasswordBlockFingerprintUnlock = n.GetBoolValue(); } },
                 { "passwordBlockIrisUnlock", n => { PasswordBlockIrisUnlock = n.GetBoolValue(); } },
@@ -362,6 +375,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "securityRequireVerifyApps", n => { SecurityRequireVerifyApps = n.GetBoolValue(); } },
                 { "vpnAlwaysOnPackageIdentifier", n => { VpnAlwaysOnPackageIdentifier = n.GetStringValue(); } },
                 { "vpnEnableAlwaysOnLockdownMode", n => { VpnEnableAlwaysOnLockdownMode = n.GetBoolValue(); } },
+                { "workAccountSetupConfigAuthenticationType", n => { WorkAccountSetupConfigAuthenticationType = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.AndroidWorkProfileWorkAccountSetupConfigAuthenticationType>(); } },
                 { "workProfileAccountUse", n => { WorkProfileAccountUse = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.AndroidWorkProfileAccountUse>(); } },
                 { "workProfileAllowAppInstallsFromUnknownSources", n => { WorkProfileAllowAppInstallsFromUnknownSources = n.GetBoolValue(); } },
                 { "workProfileAllowWidgets", n => { WorkProfileAllowWidgets = n.GetBoolValue(); } },
@@ -406,6 +420,7 @@ namespace Microsoft.Graph.Beta.Models
             base.Serialize(writer);
             writer.WriteCollectionOfPrimitiveValues<string>("allowedGoogleAccountDomains", AllowedGoogleAccountDomains);
             writer.WriteBoolValue("blockUnifiedPasswordForWorkProfile", BlockUnifiedPasswordForWorkProfile);
+            writer.WriteBoolValue("isAppInventoryCollectionEnabled", IsAppInventoryCollectionEnabled);
             writer.WriteBoolValue("passwordBlockFaceUnlock", PasswordBlockFaceUnlock);
             writer.WriteBoolValue("passwordBlockFingerprintUnlock", PasswordBlockFingerprintUnlock);
             writer.WriteBoolValue("passwordBlockIrisUnlock", PasswordBlockIrisUnlock);
@@ -420,6 +435,7 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteBoolValue("securityRequireVerifyApps", SecurityRequireVerifyApps);
             writer.WriteStringValue("vpnAlwaysOnPackageIdentifier", VpnAlwaysOnPackageIdentifier);
             writer.WriteBoolValue("vpnEnableAlwaysOnLockdownMode", VpnEnableAlwaysOnLockdownMode);
+            writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.AndroidWorkProfileWorkAccountSetupConfigAuthenticationType>("workAccountSetupConfigAuthenticationType", WorkAccountSetupConfigAuthenticationType);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.AndroidWorkProfileAccountUse>("workProfileAccountUse", WorkProfileAccountUse);
             writer.WriteBoolValue("workProfileAllowAppInstallsFromUnknownSources", WorkProfileAllowAppInstallsFromUnknownSources);
             writer.WriteBoolValue("workProfileAllowWidgets", WorkProfileAllowWidgets);

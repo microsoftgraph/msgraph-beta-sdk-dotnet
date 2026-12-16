@@ -19,5 +19,8 @@ namespace Microsoft.Graph.Beta.Models
         /// <summary>WPA-Enterprise/WPA2-Enterprise. Must use AndroidDeviceOwnerEnterpriseWifiConfiguration type to configure enterprise options.</summary>
         [EnumMember(Value = "wpaEnterprise")]
         WpaEnterprise,
+        /// <summary>Indicates the Wi-Fi Security Type is set to WPA3-Enterprise 192-bit mode. Must use AndroidDeviceOwnerEnterpriseWifiConfiguration type to configure enterprise options.</summary>
+        [EnumMember(Value = "wpa3Enterprise192Bit")]
+        Wpa3Enterprise192Bit,
     }
 }

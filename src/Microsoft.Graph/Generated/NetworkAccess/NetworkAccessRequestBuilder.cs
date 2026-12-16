@@ -17,6 +17,7 @@ using Microsoft.Graph.Beta.NetworkAccess.TenantStatus;
 using Microsoft.Graph.Beta.NetworkAccess.ThreatIntelligencePolicies;
 using Microsoft.Graph.Beta.NetworkAccess.Tls;
 using Microsoft.Graph.Beta.NetworkAccess.TlsInspectionPolicies;
+using Microsoft.Graph.Beta.NetworkAccess.WebFilteringPolicies;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
@@ -107,6 +108,11 @@ namespace Microsoft.Graph.Beta.NetworkAccess
         public global::Microsoft.Graph.Beta.NetworkAccess.TlsInspectionPolicies.TlsInspectionPoliciesRequestBuilder TlsInspectionPolicies
         {
             get => new global::Microsoft.Graph.Beta.NetworkAccess.TlsInspectionPolicies.TlsInspectionPoliciesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Provides operations to manage the webFilteringPolicies property of the microsoft.graph.networkaccess.networkAccessRoot entity.</summary>
+        public global::Microsoft.Graph.Beta.NetworkAccess.WebFilteringPolicies.WebFilteringPoliciesRequestBuilder WebFilteringPolicies
+        {
+            get => new global::Microsoft.Graph.Beta.NetworkAccess.WebFilteringPolicies.WebFilteringPoliciesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Microsoft.Graph.Beta.NetworkAccess.NetworkAccessRequestBuilder"/> and sets the default values.

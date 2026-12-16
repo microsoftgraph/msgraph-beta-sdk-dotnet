@@ -214,6 +214,7 @@ namespace Microsoft.Graph.Beta.Models
                 "#microsoft.graph.windows10MobileCompliancePolicy" => new global::Microsoft.Graph.Beta.Models.Windows10MobileCompliancePolicy(),
                 "#microsoft.graph.windows81CompliancePolicy" => new global::Microsoft.Graph.Beta.Models.Windows81CompliancePolicy(),
                 "#microsoft.graph.windowsPhone81CompliancePolicy" => new global::Microsoft.Graph.Beta.Models.WindowsPhone81CompliancePolicy(),
+                "#microsoft.graph.windowsSoftwareCompliancePolicy" => new global::Microsoft.Graph.Beta.Models.WindowsSoftwareCompliancePolicy(),
                 _ => new global::Microsoft.Graph.Beta.Models.DeviceCompliancePolicy(),
             };
         }

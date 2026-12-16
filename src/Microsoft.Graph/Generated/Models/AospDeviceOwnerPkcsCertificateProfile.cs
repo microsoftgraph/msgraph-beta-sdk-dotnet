@@ -89,6 +89,12 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("customSubjectAlternativeNames", value); }
         }
 #endif
+        /// <summary>Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.</summary>
+        public global::Microsoft.Graph.Beta.Models.CertificateProfileKeyAlgorithm? KeyAlgorithm
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.CertificateProfileKeyAlgorithm?>("keyAlgorithm"); }
+            set { BackingStore?.Set("keyAlgorithm", value); }
+        }
         /// <summary>Certificate state for devices. This collection can contain a maximum of 2147483647 elements.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -168,6 +174,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "certificationAuthorityName", n => { CertificationAuthorityName = n.GetStringValue(); } },
                 { "certificationAuthorityType", n => { CertificationAuthorityType = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.DeviceManagementCertificationAuthority>(); } },
                 { "customSubjectAlternativeNames", n => { CustomSubjectAlternativeNames = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.CustomSubjectAlternativeName>(global::Microsoft.Graph.Beta.Models.CustomSubjectAlternativeName.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "keyAlgorithm", n => { KeyAlgorithm = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.CertificateProfileKeyAlgorithm>(); } },
                 { "managedDeviceCertificateStates", n => { ManagedDeviceCertificateStates = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ManagedDeviceCertificateState>(global::Microsoft.Graph.Beta.Models.ManagedDeviceCertificateState.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "subjectAlternativeNameFormatString", n => { SubjectAlternativeNameFormatString = n.GetStringValue(); } },
                 { "subjectNameFormatString", n => { SubjectNameFormatString = n.GetStringValue(); } },
@@ -187,6 +194,7 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteStringValue("certificationAuthorityName", CertificationAuthorityName);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.DeviceManagementCertificationAuthority>("certificationAuthorityType", CertificationAuthorityType);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.CustomSubjectAlternativeName>("customSubjectAlternativeNames", CustomSubjectAlternativeNames);
+            writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.CertificateProfileKeyAlgorithm>("keyAlgorithm", KeyAlgorithm);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ManagedDeviceCertificateState>("managedDeviceCertificateStates", ManagedDeviceCertificateStates);
             writer.WriteStringValue("subjectAlternativeNameFormatString", SubjectAlternativeNameFormatString);
             writer.WriteStringValue("subjectNameFormatString", SubjectNameFormatString);

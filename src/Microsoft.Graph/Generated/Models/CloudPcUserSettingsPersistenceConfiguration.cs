@@ -43,7 +43,7 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<bool?>("userSettingsPersistenceEnabled"); }
             set { BackingStore?.Set("userSettingsPersistenceEnabled", value); }
         }
-        /// <summary>Indicates the storage size for persisting user application settings. The possible values are: fourGB, eightGB, sixteenGB, thirtyTwoGB, sixtyFourGB, unknownFutureValue. The default value is fourGB.</summary>
+        /// <summary>Indicates the storage size for persisting user application settings. The possible values are: fourGB, eightGB, sixteenGB, thirtyTwoGB, sixtyFourGB, unknownFutureValue. The default value is fourGB. This property is deprecated. After December 11, 2026, don&apos;t set the storage size through the userSettingsPersistenceConfiguration property of cloudPcProvisioningPolicy. Instead, update the userSettingsPersistenceDetail relationship of cloudPcProvisioningPolicyAssignment, and set the allocatedStorageSizeCategory property of cloudPcStorageConfiguration.</summary>
         public global::Microsoft.Graph.Beta.Models.CloudPcUserSettingsPersistenceStorageSizeCategory? UserSettingsPersistenceStorageSizeCategory
         {
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.CloudPcUserSettingsPersistenceStorageSizeCategory?>("userSettingsPersistenceStorageSizeCategory"); }

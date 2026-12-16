@@ -31,5 +31,8 @@ namespace Microsoft.Graph.Beta.Models
         /// <summary>Indicates Wi-Fi security type is associated with WPA3-Personal. Provides stronger encryption using Simultaneous Authentication of Equals (SAE).</summary>
         [EnumMember(Value = "wpa3Personal")]
         Wpa3Personal,
+        /// <summary>Indicates the Wi-Fi Security Type is set to WPA3-Enterprise 192-bit mode. Must use an enterprise Wi-Fi configuration type with EAP-TLS.</summary>
+        [EnumMember(Value = "wpa3Enterprise192Bit")]
+        Wpa3Enterprise192Bit,
     }
 }

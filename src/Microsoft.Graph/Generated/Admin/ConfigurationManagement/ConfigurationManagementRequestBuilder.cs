@@ -5,6 +5,8 @@ using Microsoft.Graph.Beta.Admin.ConfigurationManagement.ConfigurationMonitoring
 using Microsoft.Graph.Beta.Admin.ConfigurationManagement.ConfigurationMonitors;
 using Microsoft.Graph.Beta.Admin.ConfigurationManagement.ConfigurationSnapshotJobs;
 using Microsoft.Graph.Beta.Admin.ConfigurationManagement.ConfigurationSnapshots;
+using Microsoft.Graph.Beta.Admin.ConfigurationManagement.ConfigurationTemplates;
+using Microsoft.Graph.Beta.Admin.ConfigurationManagement.ExternalTenants;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
@@ -43,6 +45,16 @@ namespace Microsoft.Graph.Beta.Admin.ConfigurationManagement
         public global::Microsoft.Graph.Beta.Admin.ConfigurationManagement.ConfigurationSnapshots.ConfigurationSnapshotsRequestBuilder ConfigurationSnapshots
         {
             get => new global::Microsoft.Graph.Beta.Admin.ConfigurationManagement.ConfigurationSnapshots.ConfigurationSnapshotsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Provides operations to manage the configurationTemplates property of the microsoft.graph.configurationManagement entity.</summary>
+        public global::Microsoft.Graph.Beta.Admin.ConfigurationManagement.ConfigurationTemplates.ConfigurationTemplatesRequestBuilder ConfigurationTemplates
+        {
+            get => new global::Microsoft.Graph.Beta.Admin.ConfigurationManagement.ConfigurationTemplates.ConfigurationTemplatesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Provides operations to manage the externalTenants property of the microsoft.graph.configurationManagement entity.</summary>
+        public global::Microsoft.Graph.Beta.Admin.ConfigurationManagement.ExternalTenants.ExternalTenantsRequestBuilder ExternalTenants
+        {
+            get => new global::Microsoft.Graph.Beta.Admin.ConfigurationManagement.ExternalTenants.ExternalTenantsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Microsoft.Graph.Beta.Admin.ConfigurationManagement.ConfigurationManagementRequestBuilder"/> and sets the default values.

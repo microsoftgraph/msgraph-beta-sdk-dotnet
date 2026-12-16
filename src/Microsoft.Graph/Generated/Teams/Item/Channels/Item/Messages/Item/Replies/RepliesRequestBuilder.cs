@@ -72,7 +72,7 @@ namespace Microsoft.Graph.Beta.Teams.Item.Channels.Item.Messages.Item.Replies
         {
         }
         /// <summary>
-        /// List all the replies to a message in a channel of a team. This method lists only the replies of the specified message, if any. To get the message itself, call get channel message.
+        /// List all the replies to a message in a channel of a team or in a chat. This method lists only the replies of the specified message, if any. To get the message itself, call Get chatMessage.
         /// Find more info here <see href="https://learn.microsoft.com/graph/api/chatmessage-list-replies?view=graph-rest-beta" />
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.ChatMessageCollectionResponse"/></returns>
@@ -96,7 +96,7 @@ namespace Microsoft.Graph.Beta.Teams.Item.Channels.Item.Messages.Item.Replies
             return await RequestAdapter.SendAsync<global::Microsoft.Graph.Beta.Models.ChatMessageCollectionResponse>(requestInfo, global::Microsoft.Graph.Beta.Models.ChatMessageCollectionResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Send a new reply to a chatMessage in a specified channel.
+        /// Send a new reply to a chatMessage in a specified channel or chat.
         /// Find more info here <see href="https://learn.microsoft.com/graph/api/chatmessage-post-replies?view=graph-rest-beta" />
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.ChatMessage"/></returns>
@@ -122,7 +122,7 @@ namespace Microsoft.Graph.Beta.Teams.Item.Channels.Item.Messages.Item.Replies
             return await RequestAdapter.SendAsync<global::Microsoft.Graph.Beta.Models.ChatMessage>(requestInfo, global::Microsoft.Graph.Beta.Models.ChatMessage.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List all the replies to a message in a channel of a team. This method lists only the replies of the specified message, if any. To get the message itself, call get channel message.
+        /// List all the replies to a message in a channel of a team or in a chat. This method lists only the replies of the specified message, if any. To get the message itself, call Get chatMessage.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -141,7 +141,7 @@ namespace Microsoft.Graph.Beta.Teams.Item.Channels.Item.Messages.Item.Replies
             return requestInfo;
         }
         /// <summary>
-        /// Send a new reply to a chatMessage in a specified channel.
+        /// Send a new reply to a chatMessage in a specified channel or chat.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -172,7 +172,7 @@ namespace Microsoft.Graph.Beta.Teams.Item.Channels.Item.Messages.Item.Replies
             return new global::Microsoft.Graph.Beta.Teams.Item.Channels.Item.Messages.Item.Replies.RepliesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// List all the replies to a message in a channel of a team. This method lists only the replies of the specified message, if any. To get the message itself, call get channel message.
+        /// List all the replies to a message in a channel of a team or in a chat. This method lists only the replies of the specified message, if any. To get the message itself, call Get chatMessage.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class RepliesRequestBuilderGetQueryParameters 

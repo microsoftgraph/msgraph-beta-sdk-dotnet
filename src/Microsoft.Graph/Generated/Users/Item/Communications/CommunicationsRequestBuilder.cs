@@ -63,7 +63,7 @@ namespace Microsoft.Graph.Beta.Users.Item.Communications
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The user&apos;s communications settings on Teams.
+        /// The user&apos;s communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.UserCloudCommunication"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -130,7 +130,7 @@ namespace Microsoft.Graph.Beta.Users.Item.Communications
             return requestInfo;
         }
         /// <summary>
-        /// The user&apos;s communications settings on Teams.
+        /// The user&apos;s communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -188,7 +188,7 @@ namespace Microsoft.Graph.Beta.Users.Item.Communications
         {
         }
         /// <summary>
-        /// The user&apos;s communications settings on Teams.
+        /// The user&apos;s communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CommunicationsRequestBuilderGetQueryParameters 

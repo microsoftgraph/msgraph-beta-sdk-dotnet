@@ -232,6 +232,12 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("owner", value); }
         }
 #endif
+        /// <summary>The effective level of calendar event information visible to the current share recipient. This value doesn&apos;t indicate edit or delegate rights. The canViewPrivateItems property controls visibility of private event details separately. Read-only.</summary>
+        public global::Microsoft.Graph.Beta.Models.SharingLevelOfDetails? SharingLevel
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.SharingLevelOfDetails?>("sharingLevel"); }
+            set { BackingStore?.Set("sharingLevel", value); }
+        }
         /// <summary>The collection of single-value extended properties defined for the calendar. Read-only. Nullable.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -286,6 +292,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "multiValueExtendedProperties", n => { MultiValueExtendedProperties = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.MultiValueLegacyExtendedProperty>(global::Microsoft.Graph.Beta.Models.MultiValueLegacyExtendedProperty.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "owner", n => { Owner = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.EmailAddress>(global::Microsoft.Graph.Beta.Models.EmailAddress.CreateFromDiscriminatorValue); } },
+                { "sharingLevel", n => { SharingLevel = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.SharingLevelOfDetails>(); } },
                 { "singleValueExtendedProperties", n => { SingleValueExtendedProperties = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.SingleValueLegacyExtendedProperty>(global::Microsoft.Graph.Beta.Models.SingleValueLegacyExtendedProperty.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -317,6 +324,7 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.MultiValueLegacyExtendedProperty>("multiValueExtendedProperties", MultiValueExtendedProperties);
             writer.WriteStringValue("name", Name);
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.EmailAddress>("owner", Owner);
+            writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.SharingLevelOfDetails>("sharingLevel", SharingLevel);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.SingleValueLegacyExtendedProperty>("singleValueExtendedProperties", SingleValueExtendedProperties);
         }
     }

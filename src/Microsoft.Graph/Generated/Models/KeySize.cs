@@ -16,5 +16,8 @@ namespace Microsoft.Graph.Beta.Models
         /// <summary>4096 Bits.</summary>
         [EnumMember(Value = "size4096")]
         Size4096,
+        /// <summary>3072 Bits.</summary>
+        [EnumMember(Value = "size3072")]
+        Size3072,
     }
 }

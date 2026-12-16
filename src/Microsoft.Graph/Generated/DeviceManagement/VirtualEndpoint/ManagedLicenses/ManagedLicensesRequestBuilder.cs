@@ -2,6 +2,8 @@
 #pragma warning disable CS0618
 using Microsoft.Graph.Beta.DeviceManagement.VirtualEndpoint.ManagedLicenses.Count;
 using Microsoft.Graph.Beta.DeviceManagement.VirtualEndpoint.ManagedLicenses.Item;
+using Microsoft.Graph.Beta.DeviceManagement.VirtualEndpoint.ManagedLicenses.RetrieveManagedLicenseOperationWithOperationRequestId;
+using Microsoft.Graph.Beta.DeviceManagement.VirtualEndpoint.ManagedLicenses.SubmitManagedLicenseOperation;
 using Microsoft.Graph.Beta.Models.ODataErrors;
 using Microsoft.Graph.Beta.Models;
 using Microsoft.Kiota.Abstractions.Extensions;
@@ -24,6 +26,11 @@ namespace Microsoft.Graph.Beta.DeviceManagement.VirtualEndpoint.ManagedLicenses
         public global::Microsoft.Graph.Beta.DeviceManagement.VirtualEndpoint.ManagedLicenses.Count.CountRequestBuilder Count
         {
             get => new global::Microsoft.Graph.Beta.DeviceManagement.VirtualEndpoint.ManagedLicenses.Count.CountRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Provides operations to call the submitManagedLicenseOperation method.</summary>
+        public global::Microsoft.Graph.Beta.DeviceManagement.VirtualEndpoint.ManagedLicenses.SubmitManagedLicenseOperation.SubmitManagedLicenseOperationRequestBuilder SubmitManagedLicenseOperation
+        {
+            get => new global::Microsoft.Graph.Beta.DeviceManagement.VirtualEndpoint.ManagedLicenses.SubmitManagedLicenseOperation.SubmitManagedLicenseOperationRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Provides operations to manage the managedLicenses property of the microsoft.graph.virtualEndpoint entity.</summary>
         /// <param name="position">The unique identifier of cloudPcManagedLicense</param>
@@ -101,6 +108,16 @@ namespace Microsoft.Graph.Beta.DeviceManagement.VirtualEndpoint.ManagedLicenses
                 { "XXX", global::Microsoft.Graph.Beta.Models.ODataErrors.ODataError.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Microsoft.Graph.Beta.Models.CloudPcManagedLicense>(requestInfo, global::Microsoft.Graph.Beta.Models.CloudPcManagedLicense.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Provides operations to call the retrieveManagedLicenseOperation method.
+        /// </summary>
+        /// <returns>A <see cref="global::Microsoft.Graph.Beta.DeviceManagement.VirtualEndpoint.ManagedLicenses.RetrieveManagedLicenseOperationWithOperationRequestId.RetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilder"/></returns>
+        /// <param name="operationRequestId">Usage: operationRequestId=&apos;{operationRequestId}&apos;</param>
+        public global::Microsoft.Graph.Beta.DeviceManagement.VirtualEndpoint.ManagedLicenses.RetrieveManagedLicenseOperationWithOperationRequestId.RetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilder RetrieveManagedLicenseOperationWithOperationRequestId(string operationRequestId)
+        {
+            if(string.IsNullOrEmpty(operationRequestId)) throw new ArgumentNullException(nameof(operationRequestId));
+            return new global::Microsoft.Graph.Beta.DeviceManagement.VirtualEndpoint.ManagedLicenses.RetrieveManagedLicenseOperationWithOperationRequestId.RetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilder(PathParameters, RequestAdapter, operationRequestId);
         }
         /// <summary>
         /// Get information about cloudPcManagedLicense objects that the Cloud PC service manages directly.

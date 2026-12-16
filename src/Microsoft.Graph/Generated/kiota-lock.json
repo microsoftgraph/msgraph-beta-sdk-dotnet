@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "8AA582FE4B60D25C145EE809EAA343C62171E8F7D3149F1BC02B3CC894AD469871CBDA43130C8DB5BCD51EE6F3E1422FB7B3F5EB0B05F570C311177EC33B0F90",
+  "descriptionHash": "CC8391220CEFC474AA61DC7835211E3D81A0E9897B990BB6D762A244E99714EECF4CF2BC3B014A81E9FFECC1F1AD756D847ED4353435DA258E3A27B4E1DC9054",
   "descriptionLocation": "../../msgraph-metadata/clean_beta_openapi/openapi.yaml",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.38.0",
+  "kiotaVersion": "1.39.0",
   "clientClassName": "BaseGraphServiceClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Microsoft.Graph.Beta",

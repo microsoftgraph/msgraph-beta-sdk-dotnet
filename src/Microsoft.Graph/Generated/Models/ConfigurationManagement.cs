@@ -92,6 +92,38 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("configurationSnapshots", value); }
         }
 #endif
+        /// <summary>A container for reusable, versioned configuration templates.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Microsoft.Graph.Beta.Models.ConfigurationTemplate>? ConfigurationTemplates
+        {
+            get { return BackingStore?.Get<List<global::Microsoft.Graph.Beta.Models.ConfigurationTemplate>?>("configurationTemplates"); }
+            set { BackingStore?.Set("configurationTemplates", value); }
+        }
+#nullable restore
+#else
+        public List<global::Microsoft.Graph.Beta.Models.ConfigurationTemplate> ConfigurationTemplates
+        {
+            get { return BackingStore?.Get<List<global::Microsoft.Graph.Beta.Models.ConfigurationTemplate>>("configurationTemplates"); }
+            set { BackingStore?.Set("configurationTemplates", value); }
+        }
+#endif
+        /// <summary>The externalTenants property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Microsoft.Graph.Beta.Models.ExternalTenants? ExternalTenants
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.ExternalTenants?>("externalTenants"); }
+            set { BackingStore?.Set("externalTenants", value); }
+        }
+#nullable restore
+#else
+        public global::Microsoft.Graph.Beta.Models.ExternalTenants ExternalTenants
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.ExternalTenants>("externalTenants"); }
+            set { BackingStore?.Set("externalTenants", value); }
+        }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -115,6 +147,8 @@ namespace Microsoft.Graph.Beta.Models
                 { "configurationMonitors", n => { ConfigurationMonitors = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ConfigurationMonitor>(global::Microsoft.Graph.Beta.Models.ConfigurationMonitor.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "configurationSnapshotJobs", n => { ConfigurationSnapshotJobs = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ConfigurationSnapshotJob>(global::Microsoft.Graph.Beta.Models.ConfigurationSnapshotJob.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "configurationSnapshots", n => { ConfigurationSnapshots = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ConfigurationBaseline>(global::Microsoft.Graph.Beta.Models.ConfigurationBaseline.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "configurationTemplates", n => { ConfigurationTemplates = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ConfigurationTemplate>(global::Microsoft.Graph.Beta.Models.ConfigurationTemplate.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "externalTenants", n => { ExternalTenants = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.ExternalTenants>(global::Microsoft.Graph.Beta.Models.ExternalTenants.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -130,6 +164,8 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ConfigurationMonitor>("configurationMonitors", ConfigurationMonitors);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ConfigurationSnapshotJob>("configurationSnapshotJobs", ConfigurationSnapshotJobs);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ConfigurationBaseline>("configurationSnapshots", ConfigurationSnapshots);
+            writer.WriteCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.ConfigurationTemplate>("configurationTemplates", ConfigurationTemplates);
+            writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.ExternalTenants>("externalTenants", ExternalTenants);
         }
     }
 }

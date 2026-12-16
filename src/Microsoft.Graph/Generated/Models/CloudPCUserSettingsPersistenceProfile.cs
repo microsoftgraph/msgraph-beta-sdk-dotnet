@@ -43,7 +43,7 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("@odata.type", value); }
         }
 #endif
-        /// <summary>The profileDiskEncryptionType property</summary>
+        /// <summary>The cloud profile disk encryption type of this cloud profile. Possible values: platformManagedKey, customerManagedKey. Default: platformManagedKey. Read-Only.</summary>
         public global::Microsoft.Graph.Beta.Models.CloudPcDiskEncryptionType? ProfileDiskEncryptionType
         {
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.CloudPcDiskEncryptionType?>("profileDiskEncryptionType"); }
@@ -77,7 +77,7 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.CloudPCUserSettingsPersistenceProfileStatus?>("status"); }
             set { BackingStore?.Set("status", value); }
         }
-        /// <summary>The usageDetail property</summary>
+        /// <summary>The usage detail of the cloud profile for a specific user, including the current used size and the last sync time. Read-Only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Microsoft.Graph.Beta.Models.CloudPCUserSettingsPersistenceProfileUsageDetail? UsageDetail

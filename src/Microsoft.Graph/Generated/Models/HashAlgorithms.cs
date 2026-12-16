@@ -14,5 +14,11 @@ namespace Microsoft.Graph.Beta.Models
         /// <summary>SHA-2 Hash Algorithm.</summary>
         [EnumMember(Value = "sha2")]
         Sha2 = 2,
+        /// <summary>SHA-384 Hash Algorithm.</summary>
+        [EnumMember(Value = "sha384")]
+        Sha384 = 4,
+        /// <summary>SHA-512 Hash Algorithm.</summary>
+        [EnumMember(Value = "sha512")]
+        Sha512 = 8,
     }
 }

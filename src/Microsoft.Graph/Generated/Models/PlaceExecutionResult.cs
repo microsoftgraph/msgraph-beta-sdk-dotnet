@@ -69,6 +69,12 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("@odata.type", value); }
         }
 #endif
+        /// <summary>The operationType property</summary>
+        public global::Microsoft.Graph.Beta.Models.PlaceOperationType? OperationType
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.PlaceOperationType?>("operationType"); }
+            set { BackingStore?.Set("operationType", value); }
+        }
         /// <summary>The succeededPlace property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -83,6 +89,22 @@ namespace Microsoft.Graph.Beta.Models
         {
             get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.Place>("succeededPlace"); }
             set { BackingStore?.Set("succeededPlace", value); }
+        }
+#endif
+        /// <summary>The targetId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TargetId
+        {
+            get { return BackingStore?.Get<string?>("targetId"); }
+            set { BackingStore?.Set("targetId", value); }
+        }
+#nullable restore
+#else
+        public string TargetId
+        {
+            get { return BackingStore?.Get<string>("targetId"); }
+            set { BackingStore?.Set("targetId", value); }
         }
 #endif
         /// <summary>
@@ -114,7 +136,9 @@ namespace Microsoft.Graph.Beta.Models
                 { "children", n => { Children = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.PlaceExecutionResult>(global::Microsoft.Graph.Beta.Models.PlaceExecutionResult.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "error", n => { Error = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.PublicError>(global::Microsoft.Graph.Beta.Models.PublicError.CreateFromDiscriminatorValue); } },
                 { "@odata.type", n => { OdataType = n.GetStringValue(); } },
+                { "operationType", n => { OperationType = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.PlaceOperationType>(); } },
                 { "succeededPlace", n => { SucceededPlace = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.Place>(global::Microsoft.Graph.Beta.Models.Place.CreateFromDiscriminatorValue); } },
+                { "targetId", n => { TargetId = n.GetStringValue(); } },
             };
         }
         /// <summary>

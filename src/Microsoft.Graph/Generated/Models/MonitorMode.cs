@@ -12,6 +12,10 @@ namespace Microsoft.Graph.Beta.Models
         #pragma warning disable CS1591
         MonitorOnly,
         #pragma warning restore CS1591
+        [EnumMember(Value = "applyOnce")]
+        #pragma warning disable CS1591
+        ApplyOnce,
+        #pragma warning restore CS1591
         /// <summary>A marker value for members added after the release of this API.</summary>
         [EnumMember(Value = "unknownFutureValue")]
         UnknownFutureValue,

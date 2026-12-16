@@ -6,6 +6,41 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project does NOT adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and packages shipped from the beta service library will always be in `preview` as changes to the API are for non production use and commonly ship breaking changes.
 
 
+## [6.13.0-preview](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet/compare/6.12.0-preview...6.13.0-preview) (2026-12-15)
+
+
+### Features
+
+* update beta generated models and request builders ([#1212](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet/issues/1212)) ([51f201a](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet/commit/51f201a5774bccb7470393142a900473efe8b33d))
+
+## [6.12.0-preview](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet/compare/6.11.2-preview...6.12.0-preview) (2026-12-03)
+
+
+### Features
+
+* **generation:** update request builders and models ([#1207](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet/issues/1207)) ([c5a40d7](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet/commit/c5a40d71982eee7b0483c25b0d9e35bb183a71be))
+
+## [6.11.2-preview](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet/compare/6.11.1-preview...6.11.2-preview) (2026-11-21)
+
+
+### Bug Fixes
+
+* **ci:** remove unused latest commit lookup ([#1202](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet/issues/1202)) ([f9354da](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet/commit/f9354da550f5a4f56ba5ed943c4d8f0a57200681))
+
+## [6.11.1-preview](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet/compare/6.11.0-preview...6.11.1-preview) (2026-11-20)
+
+
+### Bug Fixes
+
+* **ci:** publish beta NuGet packages through ESRP ([#1166](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet/issues/1166)) ([aa9c396](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet/commit/aa9c396a7a413ad187bf0ffe1385c8b0db954e52))
+
+## [6.11.0-preview](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet/compare/6.10.0-preview...6.11.0-preview) (2026-11-20)
+
+
+### Features
+
+* **generation:** update request builders and models ([#1199](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet/issues/1199)) ([5fede19](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet/commit/5fede1970ea0cee57b93332a0264115fa61d36a7))
+
 ## [6.10.0-preview](https://github.com/microsoftgraph/msgraph-beta-sdk-dotnet/compare/6.9.0-preview...6.10.0-preview) (2026-11-05)
 
 

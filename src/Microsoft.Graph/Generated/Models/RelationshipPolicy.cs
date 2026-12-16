@@ -91,6 +91,12 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("policyId", value); }
         }
 #endif
+        /// <summary>The relationship lifetime in whole days captured from the policy template when the snapshot was taken. Nullable. Read-only.</summary>
+        public int? RelationshipLifetimeInDays
+        {
+            get { return BackingStore?.Get<int?>("relationshipLifetimeInDays"); }
+            set { BackingStore?.Set("relationshipLifetimeInDays", value); }
+        }
         /// <summary>The version property</summary>
         public int? Version
         {
@@ -128,6 +134,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "multiTenantApplicationsToProvision", n => { MultiTenantApplicationsToProvision = n.GetCollectionOfObjectValues<global::Microsoft.Graph.Beta.Models.MultiTenantApplicationsToProvisionSnapshot>(global::Microsoft.Graph.Beta.Models.MultiTenantApplicationsToProvisionSnapshot.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "@odata.type", n => { OdataType = n.GetStringValue(); } },
                 { "policyId", n => { PolicyId = n.GetStringValue(); } },
+                { "relationshipLifetimeInDays", n => { RelationshipLifetimeInDays = n.GetIntValue(); } },
                 { "version", n => { Version = n.GetIntValue(); } },
             };
         }

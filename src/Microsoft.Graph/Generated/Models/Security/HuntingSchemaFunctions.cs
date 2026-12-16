@@ -53,7 +53,7 @@ namespace Microsoft.Graph.Beta.Models.Security
             set { BackingStore?.Set("@odata.type", value); }
         }
 #endif
-        /// <summary>Custom functions created by users, including shared functions accessible to all tenant users and personal functions visible only to their creator.</summary>
+        /// <summary>Custom functions available to the caller. Delegated access includes tenant-shared functions and the signed-in user&apos;s personal functions. Application-only access includes tenant-shared functions, not private user functions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Microsoft.Graph.Beta.Models.Security.HuntingSchemaSavedFunction>? SavedFunctions
