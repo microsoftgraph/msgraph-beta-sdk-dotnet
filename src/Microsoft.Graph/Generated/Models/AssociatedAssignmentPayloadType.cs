@@ -43,5 +43,14 @@ namespace Microsoft.Graph.Beta.Models
         /// <summary>Indicates that this filter is associated with a configuration or compliance policy on Device Configuration v2 Infrastructure payload type</summary>
         [EnumMember(Value = "deviceManagmentConfigurationAndCompliancePolicy")]
         DeviceManagmentConfigurationAndCompliancePolicy,
+        /// <summary>Indicates that this filter is associated with a deployment plan payload type</summary>
+        [EnumMember(Value = "deploymentPlan")]
+        DeploymentPlan,
+        /// <summary>Indicates that this filter is associated with a deployment payload type</summary>
+        [EnumMember(Value = "deployment")]
+        Deployment,
+        /// <summary>Evolvable enumeration sentinel value. Do not use.</summary>
+        [EnumMember(Value = "unknownFutureValue")]
+        UnknownFutureValue,
     }
 }

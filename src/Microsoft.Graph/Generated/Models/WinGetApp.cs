@@ -61,6 +61,28 @@ namespace Microsoft.Graph.Beta.Models
             set { BackingStore?.Set("packageIdentifier", value); }
         }
 #endif
+        /// <summary>Additional repository-specific information interpreted according to repositoryType. For microsoftStore, this is a two-character market code, such as US. For windowsPackageManagerCommunity, this property is not used and is null.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RepositoryDetail
+        {
+            get { return BackingStore?.Get<string?>("repositoryDetail"); }
+            set { BackingStore?.Set("repositoryDetail", value); }
+        }
+#nullable restore
+#else
+        public string RepositoryDetail
+        {
+            get { return BackingStore?.Get<string>("repositoryDetail"); }
+            set { BackingStore?.Set("repositoryDetail", value); }
+        }
+#endif
+        /// <summary>The source repository type for a WinGet app.</summary>
+        public global::Microsoft.Graph.Beta.Models.WinGetRepositoryType? RepositoryType
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.WinGetRepositoryType?>("repositoryType"); }
+            set { BackingStore?.Set("repositoryType", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Microsoft.Graph.Beta.Models.WinGetApp"/> and sets the default values.
         /// </summary>
@@ -89,6 +111,8 @@ namespace Microsoft.Graph.Beta.Models
                 { "installExperience", n => { InstallExperience = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.WinGetAppInstallExperience>(global::Microsoft.Graph.Beta.Models.WinGetAppInstallExperience.CreateFromDiscriminatorValue); } },
                 { "manifestHash", n => { ManifestHash = n.GetStringValue(); } },
                 { "packageIdentifier", n => { PackageIdentifier = n.GetStringValue(); } },
+                { "repositoryDetail", n => { RepositoryDetail = n.GetStringValue(); } },
+                { "repositoryType", n => { RepositoryType = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.WinGetRepositoryType>(); } },
             };
         }
         /// <summary>
@@ -102,6 +126,8 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.WinGetAppInstallExperience>("installExperience", InstallExperience);
             writer.WriteStringValue("manifestHash", ManifestHash);
             writer.WriteStringValue("packageIdentifier", PackageIdentifier);
+            writer.WriteStringValue("repositoryDetail", RepositoryDetail);
+            writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.WinGetRepositoryType>("repositoryType", RepositoryType);
         }
     }
 }

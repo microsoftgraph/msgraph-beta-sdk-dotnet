@@ -116,6 +116,22 @@ namespace Microsoft.Graph.Beta.Models
             get { return BackingStore?.Get<bool?>("isTeamsEnabled"); }
             set { BackingStore?.Set("isTeamsEnabled", value); }
         }
+        /// <summary>The mode property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Microsoft.Graph.Beta.Models.PlaceMode? Mode
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.PlaceMode?>("mode"); }
+            set { BackingStore?.Set("mode", value); }
+        }
+#nullable restore
+#else
+        public global::Microsoft.Graph.Beta.Models.PlaceMode Mode
+        {
+            get { return BackingStore?.Get<global::Microsoft.Graph.Beta.Models.PlaceMode>("mode"); }
+            set { BackingStore?.Set("mode", value); }
+        }
+#endif
         /// <summary>A short, friendly name for the room, often used for easier identification or display in UI.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -188,6 +204,7 @@ namespace Microsoft.Graph.Beta.Models
                 { "floorLabel", n => { FloorLabel = n.GetStringValue(); } },
                 { "floorNumber", n => { FloorNumber = n.GetIntValue(); } },
                 { "isTeamsEnabled", n => { IsTeamsEnabled = n.GetBoolValue(); } },
+                { "mode", n => { Mode = n.GetObjectValue<global::Microsoft.Graph.Beta.Models.PlaceMode>(global::Microsoft.Graph.Beta.Models.PlaceMode.CreateFromDiscriminatorValue); } },
                 { "nickname", n => { Nickname = n.GetStringValue(); } },
                 { "teamsEnabledState", n => { TeamsEnabledState = n.GetEnumValue<global::Microsoft.Graph.Beta.Models.PlaceFeatureEnablement>(); } },
                 { "videoDeviceName", n => { VideoDeviceName = n.GetStringValue(); } },
@@ -210,6 +227,7 @@ namespace Microsoft.Graph.Beta.Models
             writer.WriteStringValue("floorLabel", FloorLabel);
             writer.WriteIntValue("floorNumber", FloorNumber);
             writer.WriteBoolValue("isTeamsEnabled", IsTeamsEnabled);
+            writer.WriteObjectValue<global::Microsoft.Graph.Beta.Models.PlaceMode>("mode", Mode);
             writer.WriteStringValue("nickname", Nickname);
             writer.WriteEnumValue<global::Microsoft.Graph.Beta.Models.PlaceFeatureEnablement>("teamsEnabledState", TeamsEnabledState);
             writer.WriteStringValue("videoDeviceName", VideoDeviceName);

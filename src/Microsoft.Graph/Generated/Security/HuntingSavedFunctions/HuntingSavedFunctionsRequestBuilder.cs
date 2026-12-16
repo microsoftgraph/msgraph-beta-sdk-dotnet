@@ -54,7 +54,8 @@ namespace Microsoft.Graph.Beta.Security.HuntingSavedFunctions
         {
         }
         /// <summary>
-        /// Get huntingSavedFunctions from security
+        /// Get the huntingSavedFunction objects accessible to the caller. The collection contains saved-function metadata without body. To retrieve a function&apos;s Kusto Query Language (KQL) body before editing, get the function by ID. Delegated calls respect the signed-in user&apos;s existing Defender hunting access. Application-only callers can retrieve only shared organizational functions.
+        /// Find more info here <see href="https://learn.microsoft.com/graph/api/security-list-huntingsavedfunctions?view=graph-rest-beta" />
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.Security.HuntingSavedFunctionCollectionResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -77,7 +78,8 @@ namespace Microsoft.Graph.Beta.Security.HuntingSavedFunctions
             return await RequestAdapter.SendAsync<global::Microsoft.Graph.Beta.Models.Security.HuntingSavedFunctionCollectionResponse>(requestInfo, global::Microsoft.Graph.Beta.Models.Security.HuntingSavedFunctionCollectionResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create new navigation property to huntingSavedFunctions for security
+        /// Create a huntingSavedFunction with a caller-provided, immutable ID. Delegated calls respect the signed-in user&apos;s existing Defender hunting access. Application-only callers can create only shared organizational functions and must set isShared to true.
+        /// Find more info here <see href="https://learn.microsoft.com/graph/api/security-post-huntingsavedfunctions?view=graph-rest-beta" />
         /// </summary>
         /// <returns>A <see cref="global::Microsoft.Graph.Beta.Models.Security.HuntingSavedFunction"/></returns>
         /// <param name="body">The request body</param>
@@ -102,7 +104,7 @@ namespace Microsoft.Graph.Beta.Security.HuntingSavedFunctions
             return await RequestAdapter.SendAsync<global::Microsoft.Graph.Beta.Models.Security.HuntingSavedFunction>(requestInfo, global::Microsoft.Graph.Beta.Models.Security.HuntingSavedFunction.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get huntingSavedFunctions from security
+        /// Get the huntingSavedFunction objects accessible to the caller. The collection contains saved-function metadata without body. To retrieve a function&apos;s Kusto Query Language (KQL) body before editing, get the function by ID. Delegated calls respect the signed-in user&apos;s existing Defender hunting access. Application-only callers can retrieve only shared organizational functions.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -121,7 +123,7 @@ namespace Microsoft.Graph.Beta.Security.HuntingSavedFunctions
             return requestInfo;
         }
         /// <summary>
-        /// Create new navigation property to huntingSavedFunctions for security
+        /// Create a huntingSavedFunction with a caller-provided, immutable ID. Delegated calls respect the signed-in user&apos;s existing Defender hunting access. Application-only callers can create only shared organizational functions and must set isShared to true.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -152,7 +154,7 @@ namespace Microsoft.Graph.Beta.Security.HuntingSavedFunctions
             return new global::Microsoft.Graph.Beta.Security.HuntingSavedFunctions.HuntingSavedFunctionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get huntingSavedFunctions from security
+        /// Get the huntingSavedFunction objects accessible to the caller. The collection contains saved-function metadata without body. To retrieve a function&apos;s Kusto Query Language (KQL) body before editing, get the function by ID. Delegated calls respect the signed-in user&apos;s existing Defender hunting access. Application-only callers can retrieve only shared organizational functions.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class HuntingSavedFunctionsRequestBuilderGetQueryParameters 
